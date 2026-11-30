@@ -4,7 +4,7 @@
     <div class="dd-hero">
         <h1>每日一签</h1>
         <p>择一法起课 · 观今日之象</p>
-        <div class="dd-ornament">☯ · ☯ · ☯</div>
+        <div class="dd-ornament" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
 
     @if(count($methods) === 0)
@@ -42,7 +42,7 @@
         </div>
     @endif
 
-    <div class="dd-quota-line" style="margin-top:22px">
+    <div class="dd-quota-line dd-quota-note">
         每日每法各有免费一签，超出可登录后以积分续签
     </div>
 @endsection

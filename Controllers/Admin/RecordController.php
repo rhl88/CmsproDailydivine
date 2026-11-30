@@ -5,6 +5,7 @@ namespace App\Apps\CmsproDailydivine\Controllers\Admin;
 use App\Apps\CmsproDailydivine\Models\Method;
 use App\Apps\CmsproDailydivine\Models\Record;
 use App\Http\Controllers\Controller;
+use App\Http\Responses\ApiResponse;
 use Illuminate\Http\Request;
 
 /**
@@ -43,7 +44,7 @@ class RecordController extends Controller
         $paginator = $query->orderByDesc('id')->paginate($perPage);
         $methodNames = Method::pluck('name', 'method_key')->all();
 
-        $items = array_map(function (Record $record) use ($methodNames) {
+        $paginator->through(function (Record $record) use ($methodNames) {
             $result = (array) $record->result;
 
             return [
@@ -58,15 +59,10 @@ class RecordController extends Controller
                 'point_cost' => (int) $record->point_cost,
                 'ip' => $record->ip,
                 'draw_date' => (string) $record->draw_date,
-                'create_time' => $record->create_time?->format('Y-m-d H:i:s'),
+                'create_time' => $record->create_time,
             ];
-        }, $paginator->items());
+        });
 
-        return response()->json([
-            'code' => 0,
-            'msg' => 'success',
-            'count' => $paginator->total(),
-            'data' => $items,
-        ]);
+        return ApiResponse::paginate($paginator);
     }
 }

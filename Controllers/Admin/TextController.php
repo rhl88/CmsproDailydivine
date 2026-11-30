@@ -7,6 +7,7 @@ use App\Apps\CmsproDailydivine\Models\Text;
 use App\Http\Controllers\Controller;
 use App\Http\Responses\ApiResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
 /**
@@ -72,20 +73,15 @@ class TextController extends Controller
 
         $paginator = $query->orderBy('method_key')->orderBy('sort')->orderBy('id')->paginate($perPage);
         $methodNames = Method::pluck('name', 'method_key')->all();
-        $items = array_map(function (Text $text) use ($methodNames) {
+        $paginator->through(function (Text $text) use ($methodNames) {
             $arr = $text->toArray();
             $arr['method_name'] = $methodNames[$text->method_key] ?? $text->method_key;
             $arr['status_name'] = $text->status === 1 ? '启用' : '禁用';
 
             return $arr;
-        }, $paginator->items());
+        });
 
-        return response()->json([
-            'code' => 0,
-            'msg' => 'success',
-            'count' => $paginator->total(),
-            'data' => $items,
-        ]);
+        return ApiResponse::paginate($paginator);
     }
 
     public function show($id)
@@ -100,7 +96,12 @@ class TextController extends Controller
 
     public function store(Request $request)
     {
-        $data = $this->validateData($request);
+        $validator = Validator::make($request->all(), $this->rules());
+        if ($validator->fails()) {
+            return ApiResponse::error(40001, (string) $validator->errors()->first());
+        }
+        $data = $this->normalize($validator->validated());
+
         $exists = Text::where('method_key', $data['method_key'])->where('code', $data['code'])->exists();
         if ($exists) {
             return ApiResponse::error(40002, '同一玩法下签文编号已存在');
@@ -118,7 +119,12 @@ class TextController extends Controller
             return ApiResponse::error(40401, '签文不存在');
         }
 
-        $data = $this->validateData($request);
+        $validator = Validator::make($request->all(), $this->rules());
+        if ($validator->fails()) {
+            return ApiResponse::error(40001, (string) $validator->errors()->first());
+        }
+        $data = $this->normalize($validator->validated());
+
         $exists = Text::where('method_key', $data['method_key'])
             ->where('code', $data['code'])
             ->where('id', '<>', $text->id)
@@ -151,17 +157,26 @@ class TextController extends Controller
             return ApiResponse::error(40401, '签文不存在');
         }
 
-        $text->status = (int) $request->input('status', 0) === 1 ? 1 : 0;
+        $validator = Validator::make($request->all(), [
+            'status' => ['required', 'integer', 'in:0,1'],
+        ]);
+        if ($validator->fails()) {
+            return ApiResponse::error(40001, (string) $validator->errors()->first());
+        }
+
+        $text->status = (int) $request->input('status') === 1 ? 1 : 0;
         $text->save();
 
         return ApiResponse::success(null, '状态已更新');
     }
 
-    protected function validateData(Request $request): array
+    /**
+     * 字段校验规则
+     */
+    protected function rules(): array
     {
-        $methodKeys = Method::pluck('method_key')->all();
-        $data = $request->validate([
-            'method_key' => ['required', 'string', 'max:40', Rule::in($methodKeys)],
+        return [
+            'method_key' => ['required', 'string', 'max:40', Rule::in(Method::pluck('method_key')->all())],
             'code' => ['required', 'string', 'max:60'],
             'title' => ['required', 'string', 'max:100'],
             'subtitle' => ['nullable', 'string', 'max:150'],
@@ -171,8 +186,14 @@ class TextController extends Controller
             'extra_text' => ['nullable', 'string'],
             'sort' => ['nullable', 'integer', 'min:0', 'max:99999'],
             'status' => ['nullable', 'integer', 'in:0,1'],
-        ]);
+        ];
+    }
 
+    /**
+     * 空值规范化并解析扩展数据（F29）
+     */
+    protected function normalize(array $data): array
+    {
         $extra = null;
         if (! empty($data['extra_text'])) {
             $decoded = json_decode((string) $data['extra_text'], true);

@@ -6,6 +6,7 @@ use App\Apps\CmsproDailydivine\Models\Method;
 use App\Http\Controllers\Controller;
 use App\Http\Responses\ApiResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
 /**
@@ -64,19 +65,14 @@ class MethodController extends Controller
         }
 
         $paginator = $query->orderBy('sort')->orderBy('id')->paginate($perPage);
-        $items = array_map(function (Method $method) {
+        $paginator->through(function (Method $method) {
             $arr = $method->toArray();
             $arr['status_name'] = $method->status === Method::STATUS_ENABLED ? '启用' : '禁用';
 
             return $arr;
-        }, $paginator->items());
+        });
 
-        return response()->json([
-            'code' => 0,
-            'msg' => 'success',
-            'count' => $paginator->total(),
-            'data' => $items,
-        ]);
+        return ApiResponse::paginate($paginator);
     }
 
     public function show($id)
@@ -91,8 +87,12 @@ class MethodController extends Controller
 
     public function store(Request $request)
     {
-        $data = $this->validateData($request, null);
-        $method = Method::create($data);
+        $validator = Validator::make($request->all(), $this->rules(null));
+        if ($validator->fails()) {
+            return ApiResponse::error(40001, (string) $validator->errors()->first());
+        }
+
+        $method = Method::create($this->withDefaults($validator->validated()));
 
         return ApiResponse::success(['id' => $method->id], '创建成功');
     }
@@ -104,7 +104,12 @@ class MethodController extends Controller
             return ApiResponse::error(40401, '玩法不存在');
         }
 
-        $method->update($this->validateData($request, $method));
+        $validator = Validator::make($request->all(), $this->rules($method));
+        if ($validator->fails()) {
+            return ApiResponse::error(40001, (string) $validator->errors()->first());
+        }
+
+        $method->update($this->withDefaults($validator->validated()));
 
         return ApiResponse::success(null, '保存成功');
     }
@@ -128,16 +133,23 @@ class MethodController extends Controller
             return ApiResponse::error(40401, '玩法不存在');
         }
 
-        $method->status = (int) $request->input('status', 0) === 1 ? 1 : 0;
+        $validator = Validator::make($request->all(), [
+            'status' => ['required', 'integer', 'in:0,1'],
+        ]);
+        if ($validator->fails()) {
+            return ApiResponse::error(40001, (string) $validator->errors()->first());
+        }
+
+        $method->status = (int) $request->input('status') === 1 ? 1 : 0;
         $method->save();
 
         return ApiResponse::success(null, '状态已更新');
     }
 
     /**
-     * 字段校验（method_key 创建后不可修改）
+     * 字段校验规则（method_key 创建后不可修改）
      */
-    protected function validateData(Request $request, ?Method $method): array
+    protected function rules(?Method $method): array
     {
         $rules = [
             'name' => ['required', 'string', 'max:50'],
@@ -155,8 +167,14 @@ class MethodController extends Controller
             $rules['method_key'] = ['required', 'string', 'max:40', Rule::in(self::KNOWN_KEYS)];
         }
 
-        $data = $request->validate($rules);
+        return $rules;
+    }
 
+    /**
+     * 空值规范化并补默认值（F29）
+     */
+    protected function withDefaults(array $data): array
+    {
         return array_merge($data, [
             'daily_free_limit' => (int) ($data['daily_free_limit'] ?? 0),
             'point_cost' => (int) ($data['point_cost'] ?? 0),

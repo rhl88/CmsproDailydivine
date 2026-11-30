@@ -14,14 +14,14 @@ class HexagramService
      * 先天八卦：序号 => 名称、爻线（自下而上）、五行、象
      */
     public const TRIGRAMS = [
-        1 => ['name' => '乾', 'lines' => [1, 1, 1], 'element' => '金', 'nature' => '天', 'symbol' => '☰'],
-        2 => ['name' => '兑', 'lines' => [1, 1, 0], 'element' => '金', 'nature' => '泽', 'symbol' => '☱'],
-        3 => ['name' => '离', 'lines' => [1, 0, 1], 'element' => '火', 'nature' => '火', 'symbol' => '☲'],
-        4 => ['name' => '震', 'lines' => [1, 0, 0], 'element' => '木', 'nature' => '雷', 'symbol' => '☳'],
-        5 => ['name' => '巽', 'lines' => [0, 1, 1], 'element' => '木', 'nature' => '风', 'symbol' => '☴'],
-        6 => ['name' => '坎', 'lines' => [0, 1, 0], 'element' => '水', 'nature' => '水', 'symbol' => '☵'],
-        7 => ['name' => '艮', 'lines' => [0, 0, 1], 'element' => '土', 'nature' => '山', 'symbol' => '☶'],
-        8 => ['name' => '坤', 'lines' => [0, 0, 0], 'element' => '土', 'nature' => '地', 'symbol' => '☷'],
+        1 => ['name' => '乾', 'lines' => [1, 1, 1], 'element' => '金', 'nature' => '天'],
+        2 => ['name' => '兑', 'lines' => [1, 1, 0], 'element' => '金', 'nature' => '泽'],
+        3 => ['name' => '离', 'lines' => [1, 0, 1], 'element' => '火', 'nature' => '火'],
+        4 => ['name' => '震', 'lines' => [1, 0, 0], 'element' => '木', 'nature' => '雷'],
+        5 => ['name' => '巽', 'lines' => [0, 1, 1], 'element' => '木', 'nature' => '风'],
+        6 => ['name' => '坎', 'lines' => [0, 1, 0], 'element' => '水', 'nature' => '水'],
+        7 => ['name' => '艮', 'lines' => [0, 0, 1], 'element' => '土', 'nature' => '山'],
+        8 => ['name' => '坤', 'lines' => [0, 0, 0], 'element' => '土', 'nature' => '地'],
     ];
 
     /**

@@ -9,13 +9,17 @@
     <link rel="stylesheet" href="{{ asset('Admin/css/admin.css') }}">
     <link rel="stylesheet" href="{{ asset('Admin/css/variables.css') }}">
     <link rel="stylesheet" href="{{ asset('Admin/css/reset.css') }}">
+    <style>
+        .dd-input-160 { width: 160px; }
+        .dd-input-190 { width: 190px; }
+    </style>
     @include('admin.partials.permission-script')
 </head>
 <body>
 <div class="pear-container">
     <div class="layui-card">
         <div class="layui-card-body">
-            <form class="layui-form" action="">
+            <form class="layui-form" action="" autocomplete="off">
                 <div class="layui-inline">
                     <select name="method_key">
                         <option value="">全部玩法</option>
@@ -25,7 +29,7 @@
                     </select>
                 </div>
                 <div class="layui-inline">
-                    <input type="date" name="date" class="layui-input" style="width:160px">
+                    <input type="date" name="date" class="layui-input dd-input-160">
                 </div>
                 <div class="layui-inline">
                     <button class="layui-btn layui-btn-md" lay-submit lay-filter="stat-query"><i class="layui-icon layui-icon-search"></i> 查询</button>
@@ -39,14 +43,14 @@
         <div class="layui-card-body"><table id="stat-table" lay-filter="stat-table"></table></div>
     </div>
 </div>
+@include('cmspro.dailydivine::Admin.partials.common')
 <script src="{{ asset('CmsProUi/component/layui/layui.js') }}"></script>
 <script src="{{ asset('CmsProUi/component/pear/pear.js') }}"></script>
 <script>
 layui.use(['table', 'form', 'layer', 'jquery'], function () {
     var table = layui.table, form = layui.form, layer = layui.layer, $ = layui.jquery;
     var API = '/api/admin/cmspro/dailydivine';
-    $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
-        statusCode: { 401: function () { top.location.href = '/admin/login'; } } });
+    ddAdminAjaxSetup($);
 
     table.render({
         elem: '#stat-table',
@@ -62,7 +66,8 @@ layui.use(['table', 'form', 'layer', 'jquery'], function () {
             { title: '消耗积分', field: 'point_total', width: 120, align: 'center' }
         ]],
         skin: false, defaultToolbar: ['refresh'],
-        parseData: function (res) { return { code: res.code === 0 ? 0 : 1, msg: res.msg || '', count: res.count || 0, data: res.data || [] }; }
+        done: function () { if (window.hidePermButtons) { window.hidePermButtons(); } },
+        parseData: function (res) { var p = (res.data && res.data.pagination) || {}; return { code: res.code === 0 ? 0 : 1, msg: res.message || '', count: p.total || 0, data: (res.data && res.data.items) || [] }; }
     });
 
     form.on('submit(stat-query)', function (data) {

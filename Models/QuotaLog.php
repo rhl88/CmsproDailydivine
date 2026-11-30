@@ -17,7 +17,7 @@ class QuotaLog extends BaseModel
 
     protected $fillable = [
         'quota_key', 'user_id', 'visitor_id', 'method_key', 'draw_date',
-        'free_used', 'paid_count',
+        'free_used', 'paid_count', 'status',
     ];
 
     protected $casts = [
@@ -26,5 +26,6 @@ class QuotaLog extends BaseModel
         'free_used' => 'integer',
         'paid_count' => 'integer',
         'user_id' => 'integer',
+        'status' => 'integer',
     ];
 }

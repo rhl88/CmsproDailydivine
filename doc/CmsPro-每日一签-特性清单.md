@@ -2,7 +2,7 @@
 
 > 应用标识：`cmspro.dailydivine`
 > 目录：`app/Apps/CmsproDailydivine`
-> 当前版本：1.0.0
+> 当前版本：1.0.1
 > 依赖：`points`（积分应用，超出免费次数续签时使用）
 
 ## 一、应用定位
@@ -58,8 +58,8 @@
 | --- | --- | --- |
 | `app_cmspro_dailydivine_methods` | 玩法定义 | `method_key`（唯一）、`status`、`sort`、`daily_free_limit`、`point_cost` |
 | `app_cmspro_dailydivine_texts` | 签文库 | `method_key` + `code`（联合唯一）、`title`、`level`、`content`、`detail`、`extra`(json) |
-| `app_cmspro_dailydivine_records` | 起课记录 | `user_id`、`visitor_id`、`method_key`、`result`(json)、`is_free`、`point_cost`、`ip`、`draw_date` |
-| `app_cmspro_dailydivine_quota_logs` | 每日额度流水 | `quota_key` + `method_key` + `draw_date`（联合唯一）、`free_used`、`paid_count` |
+| `app_cmspro_dailydivine_records` | 起课记录 | `user_id`、`visitor_id`、`method_key`、`result`(json)、`is_free`、`point_cost`、`ip`、`draw_date`、`status` |
+| `app_cmspro_dailydivine_quota_logs` | 每日额度流水 | `quota_key` + `method_key` + `draw_date`（联合唯一）、`free_used`、`paid_count`、`status` |
 
 ## 六、终端与入口
 
@@ -83,7 +83,25 @@
 | `cmspro.dailydivine.stat.view` | 每日统计查看 |
 | `cmspro.dailydivine.setting.manage` | 应用设置管理 |
 
-## 八、已知限制（务请知悉）
+## 八、接口与鉴权约定（1.0.1）
+
+- 后台 API 全部返回 `App\Http\Responses\ApiResponse` 结构（`code` / `message` / `data` / `timestamp`），列表接口用 `ApiResponse::paginate()`，数据位于 `data.items` 与 `data.pagination`；前端 `parseData` 按此取值。
+- 后台 API 按 5 个权限码分组，经 `Http/Middleware/RequireAppPermission` 校验当前管理员权限，无权限返回 `40101`，未登录返回 `40003`。
+- 参数校验失败统一返回业务码 `40001`（HTTP 200），不返回 422，避免前端拿到框架异常页。
+- 时间字段统一输出模型 casts 值（`Y-m-d H:i:s`），前后端均不做二次 `format()`。
+- 起课成功、积分扣减失败、额度拦截写入 `Log` 通道（`[cmspro.dailydivine][draw]`），不记录用户隐私字段。
+- 额度读取改为批量：首页与玩法列表一次 `whereIn` 查出全部玩法额度，避免 8 次 N+1 查询。
+
+## 九、前台界面规范（1.0.1）
+
+- 字体回归系统字体栈（`-apple-system` / `PingFang SC` / `Microsoft YaHei` 等），不再自定义衬线字体族。
+- 字号收敛为 24 / 18 / 14 / 12 四级；间距统一取 5 的倍数变量（`--gap-xs`～`--gap-xl`）。
+- 四级断点：`<360` 单列、`360–767` 双列、`≥768` 三列、`≥1024` 四列；容器 640 / 720 / 920px。
+- 触控目标 ≥44px，输入框字号 16px（避免 iOS 聚焦缩放）；固定 Toast 底部叠加 `env(safe-area-inset-bottom)`。
+- 起课与回看等待期使用静态骨架屏，不使用无限循环动画；已补 `prefers-reduced-motion` 降级。
+- 图标全部改用 Font Awesome 或汉字文案（圣／笑／阴），不使用 Unicode 卦象符号作图标。
+
+## 十、已知限制（务请知悉）
 
 1. **未做公历转农历**：小六壬与梅花时间起卦按「农历月／日／时辰」推算，默认取当前公历月日近似，页面上由用户自行校准；如需精确，应在后台或前端补充农历选择。
 2. **六爻为简式**：只排六爻阴阳、动爻与变卦，未排纳甲、六亲、世应；结果 meta 中已明确标注。

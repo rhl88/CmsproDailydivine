@@ -274,23 +274,7 @@ class DivinationService
      */
     protected function castLiuyao(int $seed): array
     {
-        $lines = [];
-        $moving = [];
-
-        for ($i = 1; $i <= 6; $i++) {
-            // 每次三枚，背面数 0-3
-            $backs = 0;
-            for ($j = 0; $j < 3; $j++) {
-                $backs += $this->pick($seed, 2, $i * 10 + $j);
-            }
-            // 3背为老阳(动)、2背为少阴、1背为少阳、0背为老阴(动)
-            $isYang = $backs === 3 || $backs === 1;
-            $isMoving = $backs === 3 || $backs === 0;
-            $lines[] = $isYang ? 1 : 0;
-            if ($isMoving) {
-                $moving[] = $i;
-            }
-        }
+        [$lines, $moving] = $this->tossSixLines($seed);
 
         $linesStr = implode('', $lines);
         $texts = $this->texts('zhouyi');
@@ -320,6 +304,34 @@ class DivinationService
                 '说明' => '简式六爻：排六爻阴阳与动爻，不排纳甲六亲',
             ],
         ]);
+    }
+
+    /**
+     * 六爻揲蓍：三枚铜钱摇六次，返回 [六爻阴阳序列, 动爻位]
+     *
+     * @return array{0:array<int,string|int>,1:array<int,int>}
+     */
+    protected function tossSixLines(int $seed): array
+    {
+        $lines = [];
+        $moving = [];
+
+        for ($i = 1; $i <= 6; $i++) {
+            // 每次三枚，背面数 0-3
+            $backs = 0;
+            for ($j = 0; $j < 3; $j++) {
+                $backs += $this->pick($seed, 2, $i * 10 + $j);
+            }
+            // 3背为老阳(动)、2背为少阴、1背为少阳、0背为老阴(动)
+            $isYang = $backs === 3 || $backs === 1;
+            $isMoving = $backs === 3 || $backs === 0;
+            $lines[] = $isYang ? 1 : 0;
+            if ($isMoving) {
+                $moving[] = $i;
+            }
+        }
+
+        return [$lines, $moving];
     }
 
     /**
@@ -378,30 +390,7 @@ class DivinationService
         }
 
         $count = (int) ($input['count'] ?? 0) === 3 ? 3 : 1;
-        $positions = $count === 3 ? ['过去', '现在', '未来'] : ['当下'];
-        $draws = [];
-        $used = [];
-
-        for ($i = 0; $i < $count; $i++) {
-            $index = $this->pick($seed, count($pool), 200 + $i);
-            while (in_array($index, $used, true) && count($used) < count($pool)) {
-                $index = ($index + 1) % count($pool);
-            }
-            $used[] = $index;
-            $card = $pool[$index];
-            $reversed = $this->pick($seed, 2, 300 + $i) === 1;
-            $draws[] = [
-                'position' => $positions[$i],
-                'code' => $card['code'],
-                'title' => $card['title'],
-                'subtitle' => $card['subtitle'],
-                'reversed' => $reversed,
-                'level' => $reversed ? '逆位' : '正位',
-                'meaning' => $reversed
-                    ? (string) ($card['extra']['reversed'] ?? $card['detail'])
-                    : (string) ($card['extra']['upright'] ?? $card['detail']),
-            ];
-        }
+        $draws = $this->drawTarotCards($pool, $count, $seed);
 
         $main = $draws[0];
         $text = $pool[$this->indexByCode($pool, $main['code'])] ?? $pool[0];
@@ -427,6 +416,42 @@ class DivinationService
                 '抽牌' => implode('、', array_map(fn ($d) => $d['title'] . '（' . $d['level'] . '）', $draws)),
             ],
         ];
+    }
+
+    /**
+     * 塔罗抽牌：按牌阵位抽牌并判定正逆位
+     *
+     * @param  array<int,array>  $pool
+     * @return array<int,array>
+     */
+    protected function drawTarotCards(array $pool, int $count, int $seed): array
+    {
+        $positions = $count === 3 ? ['过去', '现在', '未来'] : ['当下'];
+        $draws = [];
+        $used = [];
+
+        for ($i = 0; $i < $count; $i++) {
+            $index = $this->pick($seed, count($pool), 200 + $i);
+            while (in_array($index, $used, true) && count($used) < count($pool)) {
+                $index = ($index + 1) % count($pool);
+            }
+            $used[] = $index;
+            $card = $pool[$index];
+            $reversed = $this->pick($seed, 2, 300 + $i) === 1;
+            $draws[] = [
+                'position' => $positions[$i],
+                'code' => $card['code'],
+                'title' => $card['title'],
+                'subtitle' => $card['subtitle'],
+                'reversed' => $reversed,
+                'level' => $reversed ? '逆位' : '正位',
+                'meaning' => $reversed
+                    ? (string) ($card['extra']['reversed'] ?? $card['detail'])
+                    : (string) ($card['extra']['upright'] ?? $card['detail']),
+            ];
+        }
+
+        return $draws;
     }
 
     /**

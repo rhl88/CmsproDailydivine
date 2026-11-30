@@ -2,6 +2,8 @@
 
 面向二次开发的开发者。所有改动限定在 `app/Apps/CmsproDailydivine/` 内，勿改框架保护区。
 
+> 1.0.1 起：后台 API 统一由 `Http/Middleware/RequireAppPermission` 按 5 个权限码分组鉴权；后台列表统一用 `ApiResponse::paginate()`，前端 `parseData` 取 `data.items` / `data.pagination.total`；公共后台脚本在 `Views/Admin/partials/common.blade.php`（CSRF、401 回跳、统一弹层与错误提示）。
+
 ## 一、目录结构
 
 ```

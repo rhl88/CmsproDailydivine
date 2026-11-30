@@ -5,8 +5,9 @@ namespace App\Apps\CmsproDailydivine\Controllers\Admin;
 use App\Apps\CmsproDailydivine\Models\Method;
 use App\Apps\CmsproDailydivine\Models\Record;
 use App\Http\Controllers\Controller;
+use App\Http\Responses\ApiResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * 后台 · 每日统计
@@ -55,11 +56,10 @@ class StatController extends Controller
             ];
         })->all();
 
-        return response()->json([
-            'code' => 0,
-            'msg' => 'success',
-            'count' => $total,
-            'data' => $data,
+        $paginator = new LengthAwarePaginator($data, $total, $perPage, $page, [
+            'path' => $request->url(),
         ]);
+
+        return ApiResponse::paginate($paginator);
     }
 }

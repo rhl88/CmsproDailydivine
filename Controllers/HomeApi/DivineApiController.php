@@ -9,6 +9,7 @@ use App\Apps\CmsproDailydivine\Services\VisitorResolver;
 use App\Http\Controllers\Controller;
 use App\Http\Responses\ApiResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use RuntimeException;
 
@@ -31,9 +32,10 @@ class DivineApiController extends Controller
     {
         [$userId, $visitorId] = $this->identity($request);
 
-        $items = Method::enabled()->orderBy('sort')->orderBy('id')->get()->map(function (Method $method) use ($userId, $visitorId) {
-            $quota = $this->drawService->quota($method, $userId, $visitorId);
+        $methods = Method::enabled()->orderBy('sort')->orderBy('id')->get();
+        $quotaMap = $this->drawService->quotaMap($methods->all(), $userId, $visitorId);
 
+        $items = $methods->map(function (Method $method) use ($quotaMap) {
             return [
                 'method_key' => $method->method_key,
                 'name' => $method->name,
@@ -41,7 +43,7 @@ class DivineApiController extends Controller
                 'icon' => $method->icon,
                 'description' => $method->description,
                 'intro' => $method->intro,
-                'quota' => $quota,
+                'quota' => $quotaMap[$method->method_key] ?? [],
                 'url' => cmspro_dailydivine_url('method/' . $method->method_key),
             ];
         })->values()->all();
@@ -71,7 +73,7 @@ class DivineApiController extends Controller
      */
     public function draw(Request $request)
     {
-        $data = $request->validate([
+        $validator = Validator::make($request->all(), [
             'method_key' => ['required', 'string', 'max:40'],
             'numbers' => ['nullable', 'array', 'max:3'],
             'numbers.*' => ['nullable', 'integer', 'min:1', 'max:999'],
@@ -81,6 +83,10 @@ class DivineApiController extends Controller
             'count' => ['nullable', 'integer', 'in:1,3'],
             'no' => ['nullable', 'integer', 'min:1', 'max:200'],
         ]);
+        if ($validator->fails()) {
+            return response()->json(ApiResponse::error(40001, (string) $validator->errors()->first()));
+        }
+        $data = $validator->validated();
 
         [$userId, $visitorId] = $this->identity($request);
         $method = Method::where('method_key', $data['method_key'])->where('status', 1)->first();
@@ -132,7 +138,7 @@ class DivineApiController extends Controller
         return response()->json(ApiResponse::success([
             'record_id' => $record->id,
             'method_key' => $record->method_key,
-            'created_at' => $record->create_time?->format('Y-m-d H:i:s'),
+            'create_time' => $record->create_time,
             'result' => $record->result,
         ]));
     }
@@ -153,7 +159,7 @@ class DivineApiController extends Controller
         }
 
         $paginator = $query->orderByDesc('id')->paginate($perPage);
-        $items = array_map(function (Record $record) {
+        $paginator->through(function (Record $record) {
             $result = (array) $record->result;
 
             return [
@@ -163,24 +169,11 @@ class DivineApiController extends Controller
                 'subtitle' => (string) ($result['subtitle'] ?? ''),
                 'level' => (string) ($result['level'] ?? ''),
                 'is_free' => (int) $record->is_free,
-                'created_at' => $record->create_time?->format('Y-m-d H:i:s'),
+                'create_time' => $record->create_time,
             ];
-        }, $paginator->items());
+        });
 
-        return response()->json([
-            'code' => 0,
-            'message' => 'success',
-            'data' => [
-                'items' => $items,
-                'pagination' => [
-                    'current_page' => $paginator->currentPage(),
-                    'per_page' => $paginator->perPage(),
-                    'total' => $paginator->total(),
-                    'last_page' => $paginator->lastPage(),
-                ],
-            ],
-            'timestamp' => time(),
-        ]);
+        return response()->json(ApiResponse::paginate($paginator));
     }
 
     /**

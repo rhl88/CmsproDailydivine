@@ -9,13 +9,16 @@
     <link rel="stylesheet" href="{{ asset('Admin/css/admin.css') }}">
     <link rel="stylesheet" href="{{ asset('Admin/css/variables.css') }}">
     <link rel="stylesheet" href="{{ asset('Admin/css/reset.css') }}">
+    <style>
+        .dd-search-input { width: 220px; }
+    </style>
     @include('admin.partials.permission-script')
 </head>
 <body>
 <div class="pear-container">
     <div class="layui-card">
         <div class="layui-card-body">
-            <form class="layui-form" action="">
+            <form class="layui-form" action="" autocomplete="off">
                 <div class="layui-inline">
                     <select name="method_key">
                         <option value="">全部玩法</option>
@@ -25,7 +28,7 @@
                     </select>
                 </div>
                 <div class="layui-inline">
-                    <input type="text" name="keyword" placeholder="编号 / 标题 / 签文内容" class="layui-input" style="width:220px">
+                    <input type="text" name="keyword" placeholder="编号 / 标题 / 签文内容" class="layui-input dd-search-input" autocomplete="off">
                 </div>
                 <div class="layui-inline">
                     <select name="status">
@@ -64,14 +67,14 @@
 @endverbatim
     </script>
 </div>
+@include('cmspro.dailydivine::Admin.partials.common')
 <script src="{{ asset('CmsProUi/component/layui/layui.js') }}"></script>
 <script src="{{ asset('CmsProUi/component/pear/pear.js') }}"></script>
 <script>
 layui.use(['table', 'form', 'layer', 'jquery'], function () {
     var table = layui.table, form = layui.form, layer = layui.layer, $ = layui.jquery;
     var API = '/api/admin/cmspro/dailydivine';
-    $.ajaxSetup({ headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
-        statusCode: { 401: function () { top.location.href = '/admin/login'; } } });
+    ddAdminAjaxSetup($);
 
     table.render({
         elem: '#text-table',
@@ -91,7 +94,8 @@ layui.use(['table', 'form', 'layer', 'jquery'], function () {
             { title: '操作', toolbar: '#text-rowbar', width: 190, align: 'center', fixed: 'right' }
         ]],
         skin: false, toolbar: '#text-toolbar', defaultToolbar: ['refresh'],
-        parseData: function (res) { return { code: res.code === 0 ? 0 : 1, msg: res.msg || '', count: res.count || 0, data: res.data || [] }; }
+        parseData: function (res) { var p = (res.data && res.data.pagination) || {}; return { code: res.code === 0 ? 0 : 1, msg: res.message || '', count: p.total || 0, data: (res.data && res.data.items) || [] }; },
+        done: function () { if (window.hidePermButtons) { window.hidePermButtons(); } }
     });
 
     form.on('submit(text-query)', function (data) {
@@ -99,54 +103,57 @@ layui.use(['table', 'form', 'layer', 'jquery'], function () {
         return false;
     });
 
-    function reloadTable() {
-        if (window.layui && layui.table) { layui.table.reload('text-table'); }
-    }
-
     table.on('toolbar(text-table)', function (obj) {
         if (obj.event === 'add') {
             var mk = $('select[name=method_key]').val();
-            layer.open({ type: 2, title: '新增签文', area: ['90%', '90%'],
+            ddAdminOpen(layer, {
+                title: '新增签文',
                 content: '/admin/cmspro/dailydivine/texts/form' + (mk ? '?method_key=' + mk : ''),
-                end: function () { reloadTable(); } });
+                end: function () { table.reload('text-table'); }
+            });
         }
     });
 
     table.on('tool(text-table)', function (obj) {
         var d = obj.data;
         if (obj.event === 'edit') {
-            layer.open({ type: 2, title: '编辑签文', area: ['90%', '90%'], content: '/admin/cmspro/dailydivine/texts/' + d.id + '/edit',
-                end: function () { reloadTable(); } });
+            ddAdminOpen(layer, {
+                title: '编辑签文',
+                content: '/admin/cmspro/dailydivine/texts/' + d.id + '/edit',
+                end: function () { table.reload('text-table'); }
+            });
         } else if (obj.event === 'status') {
+            var newStatus = d.status === 1 ? 0 : 1;
             $.ajax({ url: API + '/texts/' + d.id + '/status', type: 'POST',
                 contentType: 'application/json',
-                data: JSON.stringify({ status: d.status === 1 ? 0 : 1 }),
+                data: JSON.stringify({ status: newStatus }),
                 success: function (res) {
                     layer.msg(res.message, { icon: res.code === 0 ? 1 : 2 });
-                    if (res.code === 0) reloadTable();
+                    if (res.code !== 0) { return; }
+                    var rowIndex = ddRowIndex($, obj.tr);
+                    if (rowIndex === null) { table.reload('text-table'); return; }
+                    table.updateRow('text-table', {
+                        LAY_INDEX: rowIndex,
+                        id: d.id,
+                        status: newStatus,
+                        status_name: newStatus === 1 ? '启用' : '禁用'
+                    });
                 },
-                error: function (xhr) { handleError(xhr); }
+                error: function (xhr) { ddAdminError(layer, xhr); }
             });
         } else if (obj.event === 'del') {
-            layer.confirm('确认删除该条签文？', function (index) {
+            layer.confirm('确认删除该条签文？', { icon: 3, title: '提示' }, function (index) {
                 $.ajax({ url: API + '/texts/' + d.id, type: 'DELETE',
                     success: function (res) {
                         layer.msg(res.message, { icon: res.code === 0 ? 1 : 2 });
-                        if (res.code === 0) reloadTable();
+                        if (res.code === 0) { table.reload('text-table'); }
                     },
-                    error: function (xhr) { handleError(xhr); }
+                    error: function (xhr) { ddAdminError(layer, xhr); }
                 });
                 layer.close(index);
             });
         }
     });
-
-    function handleError(xhr) {
-        if (xhr.status === 401) { return; }
-        var msg = '请求失败';
-        try { msg = JSON.parse(xhr.responseText).message || msg; } catch (e) {}
-        layer.msg(msg, { icon: 2 });
-    }
 });
 </script>
 </body>

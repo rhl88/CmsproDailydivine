@@ -17,7 +17,7 @@ class Record extends BaseModel
 
     protected $fillable = [
         'user_id', 'visitor_id', 'method_key', 'text_code', 'result',
-        'is_free', 'point_cost', 'ip', 'draw_date',
+        'is_free', 'point_cost', 'ip', 'draw_date', 'status',
     ];
 
     protected $casts = [
@@ -27,6 +27,7 @@ class Record extends BaseModel
         'is_free' => 'integer',
         'point_cost' => 'integer',
         'user_id' => 'integer',
+        'status' => 'integer',
     ];
 
     /**

@@ -4,19 +4,33 @@
     var DD = window.DD || {};
     var toastEl = null;
     var toastTimer = null;
+    var toastLast = { message: '', type: '', at: 0 };
 
-    function toast(message, duration) {
+    /**
+     * 轻提示
+     * @param {string} message 文案
+     * @param {string} [type] success | error
+     */
+    function toast(message, type) {
+        var key = String(message || '');
+        var now = Date.now();
+        // 同文案同类型 1 秒内不重复弹出
+        if (key === toastLast.message && (type || '') === toastLast.type && now - toastLast.at < 1000) {
+            return;
+        }
+        toastLast = { message: key, type: type || '', at: now };
+
         if (!toastEl) {
             toastEl = document.createElement('div');
             toastEl.className = 'dd-toast';
             document.body.appendChild(toastEl);
         }
         toastEl.textContent = message;
-        toastEl.classList.add('is-on');
+        toastEl.className = 'dd-toast is-on' + (type ? ' is-' + type : '');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
             toastEl.classList.remove('is-on');
-        }, duration || 2400);
+        }, 2400);
     }
 
     function escapeHtml(value) {
@@ -92,7 +106,7 @@
             var cls = 'dd-line-item' + (item.moving ? ' is-moving' : '');
             var note = item.moving ? '动' : item.label.replace('第', '');
 
-            return '<div class="' + cls + '" style="opacity:0;transform:translateY(6px);transition:all .35s ease" data-delay="' + (index * 90) + '">' +
+            return '<div class="' + cls + '" style="opacity:0;transform:translateY(6px);transition:opacity .35s ease, transform .35s ease" data-delay="' + (index * 90) + '">' +
                 '<div class="dd-line-note">' + escapeHtml(note) + '</div>' +
                 '<div class="dd-line-mark">' + bars + '</div>' +
                 '<div class="dd-line-note">' + escapeHtml(item.label) + '</div>' +
@@ -131,12 +145,12 @@
 
     function renderThrows(extra) {
         if (!extra || !Array.isArray(extra.throws)) return '';
-        var icons = { sheng: '☯', xiao: '☴', yin: '☰' };
+        var icons = { sheng: '圣', xiao: '笑', yin: '阴' };
 
         return '<div class="dd-block"><h3>掷杯结果</h3><div class="dd-throws">' +
             extra.throws.map(function (item) {
                 return '<div class="dd-throw">' +
-                    '<div class="dd-throw-icon">' + (icons[item.key] || '☯') + '</div>' +
+                    '<div class="dd-throw-icon">' + escapeHtml(icons[item.key] || '') + '</div>' +
                     '<div class="dd-throw-name">' + escapeHtml(item.name) + '</div>' +
                     '<div class="dd-throw-desc">' + escapeHtml(item.desc) + '</div>' +
                     '</div>';
@@ -215,7 +229,12 @@
         box.innerHTML = html;
         box.classList.add('is-on');
         revealLines(box);
-        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // 避开 sticky 顶栏滚动定位
+        var header = document.querySelector('.dd-topbar');
+        var offset = (header ? header.offsetHeight : 0) + 8;
+        var top = box.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: top > 0 ? top : 0, behavior: 'smooth' });
     }
 
     /* ---------------- 表单 ---------------- */
@@ -252,12 +271,16 @@
     function setBusy(busy, form) {
         var button = form.querySelector('[data-dd-submit]');
         var loading = document.getElementById('dd-loading');
+        var result = document.getElementById('dd-result');
         if (button) {
             button.disabled = busy;
             button.textContent = busy ? '起课中…' : (button.getAttribute('data-label') || '起 课');
         }
         if (loading) {
             loading.classList.toggle('is-on', busy);
+        }
+        if (busy && result) {
+            result.classList.remove('is-on');
         }
     }
 
@@ -267,10 +290,10 @@
         var quotaLine = document.querySelector('[data-dd-quota]:not([data-dd-method])');
         if (quotaLine && quotaLine.getAttribute('data-can-draw') === '0') {
             if (DD.needLogin) {
-                toast('免费次数已用完，登录后可续签');
+                toast('免费次数已用完，登录后可续签', 'error');
                 setTimeout(function () { window.location.href = DD.loginUrl; }, 1200);
             } else {
-                toast('免费次数已用完，本次将消耗积分续签');
+                toast('免费次数已用完，本次将消耗积分续签', 'error');
             }
         }
 
@@ -279,7 +302,7 @@
         request('/draw', { method: 'POST', body: payload }).then(function (res) {
             setBusy(false, form);
             if (res.code !== 0) {
-                toast(res.message || '起课失败');
+                toast(res.message || '起课失败', 'error');
                 return;
             }
             renderResult(res.data);
@@ -293,7 +316,7 @@
             }
         }).catch(function () {
             setBusy(false, form);
-            toast('网络异常，请稍后重试');
+            toast('网络异常，请稍后重试', 'error');
         });
     }
 
@@ -302,7 +325,7 @@
      */
     function switchArea(nodes, hide) {
         nodes.forEach(function (area) {
-            area.style.display = hide ? 'none' : '';
+            area.classList.toggle('is-hidden', hide);
             area.querySelectorAll('input,select').forEach(function (field) {
                 field.disabled = hide;
             });

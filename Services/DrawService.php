@@ -6,6 +6,7 @@ use App\Apps\CmsproDailydivine\Models\Method;
 use App\Apps\CmsproDailydivine\Models\QuotaLog;
 use App\Apps\CmsproDailydivine\Models\Record;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
 /**
@@ -27,13 +28,47 @@ class DrawService
      */
     public function quota(Method $method, int $userId, string $visitorId): array
     {
-        $freeLimit = $method->effectiveFreeLimit((int) cmspro_dailydivine_config('daily_free_limit', 1));
-        $pointCost = $method->effectivePointCost((int) cmspro_dailydivine_config('extra_point_cost', 10));
-
         $log = QuotaLog::where('quota_key', $this->quotaKey($userId, $visitorId))
             ->where('method_key', $method->method_key)
             ->where('draw_date', today()->toDateString())
             ->first();
+
+        return $this->buildQuota($method, $userId, $log);
+    }
+
+    /**
+     * 批量计算今日额度（一次查询覆盖全部玩法，避免 N+1）
+     *
+     * @param  Method[]  $methods
+     * @return array<string,array> method_key => 额度状态
+     */
+    public function quotaMap(array $methods, int $userId, string $visitorId): array
+    {
+        if ($methods === []) {
+            return [];
+        }
+
+        $logs = QuotaLog::where('quota_key', $this->quotaKey($userId, $visitorId))
+            ->where('draw_date', today()->toDateString())
+            ->whereIn('method_key', array_map(fn (Method $m) => $m->method_key, $methods))
+            ->get()
+            ->keyBy('method_key');
+
+        $map = [];
+        foreach ($methods as $method) {
+            $map[$method->method_key] = $this->buildQuota($method, $userId, $logs->get($method->method_key));
+        }
+
+        return $map;
+    }
+
+    /**
+     * 由台账行计算额度状态
+     */
+    protected function buildQuota(Method $method, int $userId, ?QuotaLog $log): array
+    {
+        $freeLimit = $method->effectiveFreeLimit((int) cmspro_dailydivine_config('daily_free_limit', 1));
+        $pointCost = $method->effectivePointCost((int) cmspro_dailydivine_config('extra_point_cost', 10));
 
         $freeUsed = $log ? (int) $log->free_used : 0;
         $paidCount = $log ? (int) $log->paid_count : 0;
@@ -95,6 +130,11 @@ class DrawService
         }
 
         if (! $isFree && $userId <= 0) {
+            Log::info('[cmspro.dailydivine][draw] 额度拦截', [
+                'method_key' => $method->method_key,
+                'user_id' => $userId,
+            ]);
+
             throw new RuntimeException('免费次数已用完，登录后可续签');
         }
 
@@ -148,6 +188,14 @@ class DrawService
             return $record;
         });
 
+        Log::info('[cmspro.dailydivine][draw] 起课成功', [
+            'record_id' => $record->id,
+            'method_key' => $method->method_key,
+            'user_id' => $userId,
+            'is_free' => $isFree,
+            'point_cost' => $cost,
+        ]);
+
         return [
             'result' => $result,
             'is_free' => $isFree,
@@ -185,6 +233,13 @@ class DrawService
                 '每日一签续签'
             );
         } catch (RuntimeException $e) {
+            Log::warning('[cmspro.dailydivine][draw] 积分扣减失败', [
+                'user_id' => $userId,
+                'cost' => $cost,
+                'quota_key' => $quotaKey,
+                'reason' => $e->getMessage(),
+            ]);
+
             throw new RuntimeException($e->getMessage());
         } catch (\Throwable $e) {
             throw new RuntimeException('积分扣除失败，请稍后再试');

@@ -29,10 +29,7 @@ class HomeController extends Controller
         $userId = (int) Auth::guard('web')->id();
 
         $methods = Method::enabled()->orderBy('sort')->orderBy('id')->get();
-        $quotaMap = [];
-        foreach ($methods as $method) {
-            $quotaMap[$method->method_key] = $this->drawService->quota($method, $userId, $visitorId);
-        }
+        $quotaMap = $this->drawService->quotaMap($methods->all(), $userId, $visitorId);
 
         return view('cmspro.dailydivine::Home.index', [
             'methods' => $methods,

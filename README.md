@@ -1,0 +1,67 @@
+# 每日一签（cmspro.dailydivine）
+
+CmsPro 应用商店应用：内置周易卦签、数字卦、抽签、小六壬、梅花易数、六爻、掷杯筊、塔罗牌八种卜卦玩法，面向 C 端访客免登录起课，登录后可按积分续签并沉淀个人签运记录。
+
+- 应用标识：`cmspro.dailydivine`
+- 当前版本：`1.0.1`
+- 官方地址：<https://www.cmspro.cn/apps/cmspro.dailydivine>
+- 依赖应用：`points`（积分应用，仅在超出免费次数续签时使用）
+- 运行要求：PHP >= 8.3、CmsPro >= 5.0.0
+
+## 功能概览
+
+| 玩法 | 标识 | 起课方式 |
+| --- | --- | --- |
+| 周易卦签 | `zhouyi` | 随机取六十四卦之一并起一爻为动 |
+| 数字卦 | `number` | 报三个数：上卦数、下卦数、动爻数 |
+| 抽签 | `qian` | 观音签库随机，可指定签号 |
+| 小六壬 | `liuren` | 月、日、时辰自大安顺数三宫 |
+| 梅花易数 | `meihua` | 时间起卦或两个数字起卦，出互卦与体用 |
+| 六爻 | `liuyao` | 三枚铜钱摇六次，三背老阳、零背老阴为动（简式） |
+| 掷杯筊 | `beijiao` | 一掷定允否，或三掷看连断 |
+| 塔罗牌 | `tarot` | 单张或三张（过去／现在／未来），含正逆位 |
+
+## 入口
+
+| 终端 | 路径 |
+| --- | --- |
+| 前台 H5 | `/cmspro/dailydivine`（首页）、`/method/{key}`（起课）、`/history`（我的签运） |
+| 公开 API | `/api/cmspro/dailydivine` |
+| 后台页面 | `/admin/cmspro/dailydivine`（玩法、签文库、记录、统计、设置） |
+| 后台 API | `/api/admin/cmspro/dailydivine`（按 5 个权限码分组鉴权） |
+| 用户中心 | `/user/cmspro/dailydivine/history` |
+
+## 目录结构
+
+```
+CmsproDailydivine/
+├── Assets/             # 前台 CSS / JS（水墨金色风）
+├── Controllers/        # Admin（后台）、Home（前台）、HomeApi（公开 API）、User（用户中心）
+├── Http/Middleware/    # RequireAppPermission：后台 API 权限兜底
+├── Migrations/         # 4 张业务表 + status 字段补丁
+├── Models/             # Method / Text / Record / QuotaLog
+├── Routes/             # admin.php、admin-api.php、home.php、home-api.php、user.php
+├── Services/           # DrawService（额度与积分）、DivinationService（八种算法）、HexagramService
+├── Tests/              # 应用测试（php artisan test app/Apps/CmsproDailydivine/Tests）
+├── Views/              # Admin / Home / User 三端视图
+├── Install.php         # 安装、卸载与默认内容导入
+├── ServiceProvider.php
+├── manifest.json
+└── doc/
+```
+
+## 文档
+
+- [特性清单](doc/CmsPro-每日一签-特性清单.md)
+- [使用指南](doc/CmsPro-每日一签-使用指南.md)
+- [扩展指南](doc/CmsPro-每日一签-扩展指南.md)
+
+## 测试
+
+```bash
+php artisan test app/Apps/CmsproDailydivine/Tests
+```
+
+## 已知限制
+
+未做公历转农历（小六壬／梅花按公历月日近似）；六爻为简式（不排纳甲六亲）；签文与塔罗牌义为通行本整理，上线前建议业务校对。

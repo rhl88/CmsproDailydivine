@@ -17,7 +17,7 @@
             <i class="fa fa-angle-left" aria-hidden="true"></i>
         </a>
         <div class="dd-brand">
-            <span class="dd-brand-mark">☯</span>
+            <span class="dd-brand-mark"><i class="fa fa-magic" aria-hidden="true"></i></span>
             <span class="dd-brand-text">{{ $siteTitle ?? '每日一签' }}</span>
         </div>
         <a class="dd-history-link" href="{{ cmspro_dailydivine_url('history') }}" aria-label="我的签运">
