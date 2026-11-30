@@ -260,11 +260,18 @@
 
     function ritualMarkup(key) {
         switch (key) {
-            case 'zhouyi':
+            case 'zhouyi': {
+                var gu = '';
+                for (var g = 0; g < 4; g++) {
+                    gu += '<b class="dd-gu" style="--g:' + g + ';--i:' + g + '"></b>';
+                }
                 return '<div class="dd-ritual dd-ritual-yao">' +
+                    '<div class="dd-bagua">' + gu + '</div>' +
+                    '<div class="dd-yao-set">' +
                     ritualYao(0, true) + ritualYao(1, false) + ritualYao(2, false) +
                     ritualYao(3, true) + ritualYao(4, false) + ritualYao(5, true) +
-                    '</div>';
+                    '</div></div>';
+            }
 
             case 'number':
                 return '<div class="dd-ritual dd-ritual-number">' +
@@ -275,10 +282,13 @@
                     '</div>' +
                     '<div class="dd-casts">' +
                     '<i style="--j:0"></i><i style="--j:1"></i>' +
-                    '</div></div>';
+                    '</div>' +
+                    '<span class="dd-seal">卦</span>' +
+                    '</div>';
 
             case 'qian':
                 return '<div class="dd-ritual dd-ritual-qian"><div class="dd-tube">' +
+                    '<span class="dd-tube-glow"></span>' +
                     '<span class="dd-stick" style="--i:0"></span>' +
                     '<span class="dd-stick" style="--i:1"></span>' +
                     '<span class="dd-stick" style="--i:2"></span>' +
@@ -287,20 +297,22 @@
                     '</div></div>';
 
             case 'liuren':
-                return '<div class="dd-ritual dd-ritual-liuren"><div class="dd-palace">' +
-                    '<span class="dd-gate" style="--r:0;--i:0"></span>' +
-                    '<span class="dd-gate" style="--r:1;--i:1"></span>' +
-                    '<span class="dd-gate" style="--r:2;--i:2"></span>' +
-                    '<span class="dd-gate" style="--r:3;--i:3"></span>' +
-                    '<span class="dd-gate" style="--r:4;--i:4"></span>' +
-                    '<span class="dd-gate" style="--r:5;--i:5"></span>' +
-                    '<b class="dd-sweep"></b><b class="dd-core"></b>' +
+                return '<div class="dd-ritual dd-ritual-liuren"><div class="dd-palm">' +
+                    '<span class="dd-gate">留连</span>' +
+                    '<span class="dd-gate">空亡</span>' +
+                    '<span class="dd-gate is-hit" style="--i:2"><b>小吉</b><i class="dd-finger"></i></span>' +
+                    '<span class="dd-gate is-hit" style="--i:0"><b>大安</b><i class="dd-finger"></i></span>' +
+                    '<span class="dd-gate is-hit" style="--i:1"><b>速喜</b><i class="dd-finger"></i></span>' +
+                    '<span class="dd-gate">赤口</span>' +
                     '</div></div>';
 
-            case 'meihua':
+            case 'meihua': {
+                var petals = '';
+                for (var p = 0; p < 5; p++) {
+                    petals += '<i class="dd-petal" style="--p:' + p + '"></i>';
+                }
                 return '<div class="dd-ritual dd-ritual-meihua">' +
-                    '<span class="dd-orbit"></span>' +
-                    '<span class="dd-orbit is-inner"></span>' +
+                    '<div class="dd-plum">' + petals + '<b class="dd-plum-core"></b></div>' +
                     '<div class="dd-mh-yao">' +
                     '<span class="dd-yao" style="--i:2"></span>' +
                     '<span class="dd-yao is-yin" style="--i:1"></span>' +
@@ -308,13 +320,17 @@
                     '</div>' +
                     '<div class="dd-tiyong"><i>体</i><i>用</i></div>' +
                     '</div>';
+            }
 
             case 'liuyao':
                 return '<div class="dd-ritual dd-ritual-liuyao">' +
-                    '<div class="dd-coins">' +
+                    '<div class="dd-shell">' +
                     '<span class="dd-coin" style="--i:0"></span>' +
                     '<span class="dd-coin" style="--i:1"></span>' +
                     '<span class="dd-coin" style="--i:2"></span>' +
+                    '<em class="dd-spark" style="--s:0"></em>' +
+                    '<em class="dd-spark" style="--s:1"></em>' +
+                    '<em class="dd-spark" style="--s:2"></em>' +
                     '</div>' +
                     '<div class="dd-yao-mini">' +
                     ritualYao(0, false) + ritualYao(1, true) + ritualYao(2, false) +
@@ -323,15 +339,17 @@
 
             case 'beijiao':
                 return '<div class="dd-ritual dd-ritual-beijiao">' +
+                    '<span class="dd-ripple"></span>' +
+                    '<span class="dd-ripple is-second"></span>' +
                     '<span class="dd-jiao" style="--i:0"></span>' +
                     '<span class="dd-jiao is-second" style="--i:1"></span>' +
                     '</div>';
 
             case 'tarot':
                 return '<div class="dd-ritual dd-ritual-tarot">' +
-                    '<span class="dd-card-back" style="--i:0"></span>' +
-                    '<span class="dd-card-back" style="--i:1"></span>' +
-                    '<span class="dd-card-back" style="--i:2"></span>' +
+                    '<span class="dd-card-back" style="--i:0"><i class="dd-sheen"></i></span>' +
+                    '<span class="dd-card-back" style="--i:1"><i class="dd-sheen"></i></span>' +
+                    '<span class="dd-card-back" style="--i:2"><i class="dd-sheen"></i></span>' +
                     '</div>';
 
             default:
