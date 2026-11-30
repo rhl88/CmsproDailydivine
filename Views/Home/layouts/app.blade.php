@@ -32,6 +32,8 @@
     <footer class="dd-footer">
         <p>心诚则灵 · 签文仅供参考</p>
     </footer>
+
+    @include('cmspro.dailydivine::Home.partials.bottom-nav')
 </div>
 <script>
 window.DD = {

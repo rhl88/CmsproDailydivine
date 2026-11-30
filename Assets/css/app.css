@@ -62,7 +62,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
 }
 
 /* 顶栏 */
@@ -110,6 +110,52 @@ body {
     padding: var(--gap-md) 0 var(--gap-lg);
     letter-spacing: .1em;
 }
+
+/* 公共底部导航：首页 / 我的 */
+.dd-bottomnav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    max-width: 640px;
+    margin: 0 auto;
+    background: rgba(14, 21, 28, .96);
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    backdrop-filter: blur(8px);
+}
+.dd-nav-item {
+    position: relative;
+    flex: 1;
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--paper-dim);
+    font-size: var(--f-12);
+    letter-spacing: .06em;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--dur-fast) var(--ease-out);
+}
+.dd-nav-item i { font-size: 18px; line-height: 1; }
+.dd-nav-item.is-active { color: var(--gold-soft); }
+.dd-nav-item.is-active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 22px;
+    height: 2px;
+    margin-left: -11px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.dd-nav-item:active { background: rgba(200, 164, 92, .1); }
 
 /* 首页 */
 .dd-hero { text-align: center; padding: var(--gap-xl) 0 var(--gap-lg); }
@@ -1160,7 +1206,7 @@ body {
     position: fixed;
     left: 0;
     right: 0;
-    bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
     margin: 0 auto;
     width: max-content;
     max-width: 88vw;
@@ -1197,6 +1243,7 @@ body {
 /* 移动端关闭毛玻璃，避免 sticky 创建包含块导致 fixed 错位 */
 @media (max-width: 767px) {
     .dd-topbar { backdrop-filter: none; background: rgba(14, 21, 28, .98); }
+    .dd-bottomnav { backdrop-filter: none; background: rgba(14, 21, 28, .98); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -66,7 +66,12 @@ class PageRenderTest extends DailydivineTestCase
 
     public function test_前台页面全部可渲染(): void
     {
-        $this->get('/cmspro/dailydivine')->assertOk();
+        $this->get('/cmspro/dailydivine')
+            ->assertOk()
+            ->assertSee('dd-bottomnav')
+            ->assertSee('首页')
+            ->assertSee('我的');
+
         $this->get('/cmspro/dailydivine/method/qian')->assertOk();
         $this->get('/cmspro/dailydivine/history')->assertOk();
     }
