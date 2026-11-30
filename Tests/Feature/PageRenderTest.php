@@ -62,12 +62,20 @@ class PageRenderTest extends DailydivineTestCase
                 ->get($page)
                 ->assertOk();
         }
+
+        $this->actingAs($this->admin, 'admin')
+            ->get('/admin/cmspro/dailydivine/settings')
+            ->assertOk()
+            ->assertSee('色调风格')
+            ->assertSee('dd-tone-grid')
+            ->assertSee('宣纸');
     }
 
     public function test_前台页面全部可渲染(): void
     {
         $this->get('/cmspro/dailydivine')
             ->assertOk()
+            ->assertSee('data-theme="ink"', false)
             ->assertSee('dd-bottomnav')
             ->assertSee('首页')
             ->assertSee('我的');

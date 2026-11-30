@@ -91,6 +91,7 @@ $outcome = $draw->draw($method, $userId, $visitorId, $ip, $input);
 - `Text::enabledForMethod()` 一次性载入本玩法启用签文并转纯数组，按 `code` 为键；算法里直接用 `$texts[$code]`。
 - 新增表或字段要走 `Migrations/`，并在 `Install::runMigrations()` 的 glob 机制下自动执行；不要改框架 `database/`。
 - 新增配置项写进 `manifest.json` 的 `config_groups`，安装／升级会三向同步到 `config_items`。
+- 新增色调风格（1.0.2）：在 `SettingController::THEMES` 加一条（名称／描述／三色色块），`Assets/css/app.css` 追加 `html[data-theme="你的key"] { … }` 覆盖变量组（`--ink*`、`--gold*`、`--paper*`、`--jade*`、`--line`、`--stroke-a/b` 及 `--*-rgb`），同时把新 key 加进 `update()` 的 `theme` 校验白名单与前台布局的 `data-theme` 白名单；后台设置页的色块与文案由 `THEMES` 自动渲染。
 
 ## 四、扩展方向与落点
 
@@ -125,5 +126,6 @@ php artisan test app/Apps/CmsproDailydivine/Tests
 - `DivinationServiceTest`：八玩法均可起课、同种子结果一致、64 卦爻线唯一、数字卦定卦、小六壬落宫、杯筊三掷、塔罗三张不重复、指定签号命中。
 - `DrawServiceTest`：游客首签免费落库、额度用尽拒绝、每日固定回放、访客额度独立、玩法额度独立、扣分失败不落库。
 - `DivineApiTest`：玩法列表、起课、额度用尽提示、未知玩法、访客记录隔离、额度查询。
+- `AdminApiTest`：设置保存写回、非法值 40001、色调风格保存与旧库补建、非法主题拒绝。
 
 未覆盖：真实积分扣减（依赖 `points` 应用表与启用状态，测试环境以「积分应用未启用」分支代替验证）；后台页面的人工交互。

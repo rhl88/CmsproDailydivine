@@ -215,6 +215,29 @@ class AdminApiTest extends DailydivineTestCase
         $this->assertSame('3', (string) ConfigItem::where('code', 'app_cmspro_dailydivine_daily_free_limit')->value('value'));
     }
 
+    public function test_保存色调风格并写入配置项(): void
+    {
+        // 模拟旧版本库缺少 theme 行，保存时应自动补建
+        ConfigItem::where('code', 'app_cmspro_dailydivine_theme')->delete();
+
+        $response = $this->actingAs($this->super, 'admin')
+            ->postJson(self::BASE . '/settings/save', ['theme' => 'celadon']);
+
+        $response->assertOk()->assertJsonPath('code', 0);
+        $this->assertSame('celadon', (string) ConfigItem::where('code', 'app_cmspro_dailydivine_theme')->value('value'));
+
+        cmspro_dailydivine_forget_config_cache();
+        $this->assertSame('celadon', (string) cmspro_dailydivine_config('theme', 'ink'));
+    }
+
+    public function test_保存色调风格非法值返回40001(): void
+    {
+        $response = $this->actingAs($this->super, 'admin')
+            ->postJson(self::BASE . '/settings/save', ['theme' => 'neon']);
+
+        $this->assertSame(40001, $response->json('code'));
+    }
+
     public function test_保存设置非法值返回40001(): void
     {
         $response = $this->actingAs($this->super, 'admin')

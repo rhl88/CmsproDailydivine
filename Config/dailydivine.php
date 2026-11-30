@@ -14,4 +14,6 @@ return [
     'daily_fixed_result' => 1,
     'record_guest' => 1,
     'page_size' => 15,
+    // 前台色调风格：ink 墨金 / celadon 青瓷 / paper 宣纸 / dusk 暮蓝
+    'theme' => 'ink',
 ];

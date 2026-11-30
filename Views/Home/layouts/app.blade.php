@@ -1,5 +1,9 @@
+@php
+    $theme = (string) cmspro_dailydivine_config('theme', 'ink');
+    $theme = in_array($theme, ['ink', 'celadon', 'paper', 'dusk'], true) ? $theme : 'ink';
+@endphp
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="{{ $theme }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">

@@ -38,7 +38,7 @@ if (! function_exists('cmspro_dailydivine_forget_config_cache')) {
         if ($keys === []) {
             $keys = [
                 'site_title', 'daily_free_limit', 'extra_point_cost', 'point_type_id',
-                'daily_fixed_result', 'record_guest', 'page_size',
+                'daily_fixed_result', 'record_guest', 'page_size', 'theme',
             ];
         }
         foreach ($keys as $key) {

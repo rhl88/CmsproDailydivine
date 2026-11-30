@@ -28,6 +28,76 @@
             z-index: 100;
         }
         .dd-bottom-bar .layui-btn { margin-left: 5px; }
+
+        /* 色调风格卡片 */
+        .dd-tone-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            max-width: 620px;
+            margin: 6px 0 10px;
+        }
+        .dd-tone-card {
+            position: relative;
+            display: block;
+            padding: 12px 14px 11px;
+            border: 1px solid #e4e4e4;
+            border-radius: 4px;
+            background: #fff;
+            cursor: pointer;
+            transition: border-color .2s ease, background-color .2s ease;
+        }
+        .dd-tone-card:hover { border-color: #c8c8c8; }
+        .dd-tone-card.is-on {
+            border-color: #5fb878;
+            background: #f7fcf9;
+        }
+        .dd-tone-card input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+        /* 兼容 layui 自动渲染的单选框，卡片自身承担选中态 */
+        .dd-tone-card .layui-form-radio { display: none; }
+        .dd-tone-swatches { display: flex; gap: 6px; margin-bottom: 8px; }
+        .dd-tone-chip {
+            width: 18px;
+            height: 18px;
+            border-radius: 3px;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
+        }
+        .dd-tone-name {
+            display: block;
+            font-size: 14px;
+            color: #333;
+            letter-spacing: .04em;
+        }
+        .dd-tone-desc {
+            display: block;
+            margin-top: 3px;
+            font-size: 12px;
+            color: #999;
+            line-height: 1.5;
+        }
+        .dd-tone-flag {
+            display: none;
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            font-size: 12px;
+            color: #5fb878;
+        }
+        .dd-tone-card.is-on .dd-tone-flag { display: block; }
+        .dd-tone-tip {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+        @media (max-width: 640px) {
+            .dd-tone-grid { grid-template-columns: 1fr; }
+        }
     </style>
     @include('admin.partials.permission-script')
 </head>
@@ -45,6 +115,7 @@
                 <li class="layui-this">基础设置</li>
                 <li>额度与积分</li>
                 <li>展示与分页</li>
+                <li>色调风格</li>
             </ul>
             <div class="layui-tab-content">
 
@@ -134,6 +205,37 @@
                     </div>
                 </div>
 
+                <div class="layui-tab-item">
+                    <div class="layui-form" lay-filter="dd-form-tone" autocomplete="off">
+                        <div class="layui-form-item" style="margin-bottom: 6px;">
+                            <label class="layui-form-label">色调风格</label>
+                            <div class="layui-input-block">
+                                <div class="dd-tone-grid">
+                                    @foreach($themes as $key => $tone)
+                                        <label class="dd-tone-card {{ $currentTheme === $key ? 'is-on' : '' }}" data-dd-tone="{{ $key }}">
+                                            <input type="radio" name="theme" value="{{ $key }}" lay-ignore @if($currentTheme === $key) checked @endif>
+                                            <span class="dd-tone-flag">已选</span>
+                                            <span class="dd-tone-swatches">
+                                                @foreach($tone['colors'] as $color)
+                                                    <span class="dd-tone-chip" style="background: {{ $color }};"></span>
+                                                @endforeach
+                                            </span>
+                                            <span class="dd-tone-name">{{ $tone['name'] }}</span>
+                                            <span class="dd-tone-desc">{{ $tone['desc'] }}</span>
+                                        </label>
+                                    @endforeach
+                                </div>
+                                <p class="dd-tone-tip">只影响每日一签前台页面（首页、起课页、我的签运）的配色与纸感纹理，不改动后台。保存后刷新前台即可看到效果。</p>
+                            </div>
+                        </div>
+
+                        <div class="dd-bottom-bar">
+                            <button type="button" class="layui-btn layui-btn-primary" data-dd-reset="dd-form-tone">重置</button>
+                            <button class="layui-btn" lay-submit lay-filter="dd-save-tone" data-permission="cmspro.dailydivine.setting.manage">保存色调风格</button>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
@@ -176,6 +278,26 @@ layui.use(['form', 'layer', 'jquery', 'element'], function () {
     form.on('submit(dd-save-basic)', function (data) { saveField(data.field); return false; });
     form.on('submit(dd-save-quota)', function (data) { saveField(data.field); return false; });
     form.on('submit(dd-save-display)', function (data) { saveField(data.field); return false; });
+    form.on('submit(dd-save-tone)', function (data) {
+        data.field.theme = $('input[name=theme]:checked').val() || 'ink';
+        saveField(data.field);
+        return false;
+    });
+
+    // 色调风格：卡片选中态与 radios 同步
+    var TONE_INIT = $('[data-dd-tone].is-on').data('dd-tone') || 'ink';
+    function syncTone() {
+        var current = $('input[name=theme]:checked').val() || 'ink';
+        $('[data-dd-tone]').each(function () {
+            var node = $(this);
+            node.toggleClass('is-on', node.data('dd-tone') === current);
+        });
+    }
+    $(document).on('click', '[data-dd-tone]', function () {
+        var key = $(this).data('dd-tone');
+        $('input[name=theme][value="' + key + '"]').prop('checked', true);
+        syncTone();
+    });
 
     // 记录初始值，供各 Tab 重置
     $('.dd-settings .layui-form').each(function () {
@@ -192,6 +314,10 @@ layui.use(['form', 'layer', 'jquery', 'element'], function () {
             if (node.attr('type') === 'checkbox' || node.attr('type') === 'radio') { return; }
             node.val(node.data('init'));
         });
+        if (panel.attr('lay-filter') === 'dd-form-tone') {
+            $('input[name=theme][value="' + TONE_INIT + '"]').prop('checked', true);
+            syncTone();
+        }
         form.render(null, panel.attr('lay-filter'));
     });
 });
