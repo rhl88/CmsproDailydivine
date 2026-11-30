@@ -314,9 +314,12 @@ body {
 }
 .dd-quota-line strong { color: var(--gold-soft); font-weight: normal; }
 
-/* 起课中：静态骨架屏，无无限循环动效 */
-.dd-loading { display: none; text-align: center; padding: var(--gap-xl) 0; }
+/* 起课中：骨架屏（历史页复用）与八玩法仪式动画
+   仪式动画为一次性序列（非 infinite），单段 ≤0.5s、整段 ≤1.1s，
+   设计说明见 doc/CmsPro-每日一签-特性清单.md 第九节 */
+.dd-loading { display: none; text-align: center; padding: var(--gap-lg) 0; }
 .dd-loading.is-on { display: block; }
+.dd-loading p { color: var(--paper-dim); font-size: var(--f-12); letter-spacing: .2em; text-align: center; margin: var(--gap-sm) 0 0; }
 .dd-skeleton {
     border: 1px solid var(--line);
     border-radius: 14px;
@@ -333,7 +336,389 @@ body {
 .dd-skeleton-line.is-title { width: 40%; height: 20px; }
 .dd-skeleton-line.is-text { width: 100%; }
 .dd-skeleton-line.is-short { width: 70%; }
-.dd-skeleton p { color: var(--paper-dim); font-size: var(--f-12); letter-spacing: .2em; text-align: center; margin: var(--gap-sm) 0 0; }
+
+/* ---------- 仪式共用 ---------- */
+.dd-ritual-slot {
+    min-height: 132px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.dd-ritual {
+    position: relative;
+    width: 200px;
+    height: 132px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: ddRitualIn .22s var(--ease-out) both;
+}
+@keyframes ddRitualIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* 爻条：阴爻用中段镂空表达 */
+.dd-yao {
+    display: block;
+    width: 128px;
+    height: 14px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #f1dfb4, #a57b3a);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+    animation: ddYaoIn .32s var(--ease-out) both;
+    animation-delay: calc(var(--i) * .085s);
+}
+.dd-yao.is-yin {
+    background: linear-gradient(90deg, var(--gold-soft) 0 38%, transparent 38% 62%, var(--gold-soft) 62% 100%);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+}
+@keyframes ddYaoIn {
+    from { opacity: 0; transform: translateY(10px) scaleX(.35); }
+    to { opacity: 1; transform: none; }
+}
+
+/* 周易卦签：六爻自下而上落定 */
+.dd-ritual-yao {
+    flex-direction: column-reverse;
+    gap: 8px;
+}
+
+/* 数字卦：三数依次点亮，上下卦合拢 */
+.dd-ritual-number {
+    flex-direction: column;
+    gap: var(--gap-md);
+}
+.dd-nums { display: flex; gap: var(--gap-sm); }
+.dd-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--gold-soft);
+    border: 1px solid var(--line);
+    background: rgba(200, 164, 92, .08);
+    animation: ddNumLit .3s var(--ease-out) both;
+    animation-delay: calc(var(--i) * .16s);
+}
+@keyframes ddNumLit {
+    0% { opacity: .25; transform: translateY(6px) scale(.9); box-shadow: none; }
+    60% { opacity: 1; transform: translateY(0) scale(1.06); box-shadow: 0 0 12px rgba(200, 164, 92, .45); }
+    100% { opacity: 1; transform: none; box-shadow: 0 0 5px rgba(200, 164, 92, .2); }
+}
+.dd-casts { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.dd-casts i {
+    display: block;
+    width: 116px;
+    height: 10px;
+    border-radius: 5px;
+    background: linear-gradient(180deg, #f1dfb4, #a57b3a);
+    animation: ddCastIn .3s var(--ease-out) both;
+    animation-delay: calc(.55s + var(--j) * .1s);
+}
+@keyframes ddCastIn {
+    from { opacity: 0; transform: scaleX(.3); }
+    to { opacity: 1; transform: none; }
+}
+
+/* 抽签：签筒摆动着，一支签被抽出 */
+.dd-ritual-qian { padding-top: 10px; }
+.dd-tube {
+    position: relative;
+    width: 58px;
+    height: 92px;
+    border: 1px solid var(--line);
+    border-radius: 10px 10px 14px 14px;
+    background: linear-gradient(180deg, rgba(200, 164, 92, .18), rgba(200, 164, 92, .04) 45%, rgba(0, 0, 0, .28));
+    box-shadow: inset 0 -8px 14px rgba(0, 0, 0, .3);
+    animation: ddTubeShake .4s ease-in-out both;
+}
+@keyframes ddTubeShake {
+    0% { transform: rotate(0); }
+    25% { transform: rotate(-4deg); }
+    55% { transform: rotate(4deg); }
+    80% { transform: rotate(-2deg); }
+    100% { transform: rotate(0); }
+}
+.dd-stick {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    width: 8px;
+    height: calc(56px + var(--i) * 4px);
+    margin-left: -4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #f1dfb4, #b98f49);
+    transform-origin: 50% 100%;
+    opacity: 0;
+    animation: ddStickRise .28s var(--ease-out) both;
+    animation-delay: calc(.18s + var(--i) * .05s);
+}
+@keyframes ddStickRise {
+    from { opacity: 0; transform: translateX(calc((var(--i) - 1.5) * 11px)) translateY(14px) rotate(calc((var(--i) - 1.5) * 5deg)); }
+    to { opacity: 1; transform: translateX(calc((var(--i) - 1.5) * 11px)) translateY(0) rotate(calc((var(--i) - 1.5) * 5deg)); }
+}
+.dd-stick.is-draw {
+    height: 76px;
+    background: linear-gradient(180deg, #fff2cf, #d3ac60 60%, #a57b3a);
+    box-shadow: 0 0 10px rgba(224, 200, 147, .45);
+    opacity: 1;
+    animation: ddStickDraw .42s var(--ease-out) both;
+    animation-delay: .35s;
+}
+.dd-stick.is-draw::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 3px;
+    height: 12px;
+    border-radius: 4px 4px 2px 2px;
+    background: linear-gradient(180deg, var(--cinnabar), #8f3a2a);
+}
+@keyframes ddStickDraw {
+    from { transform: translateY(0) rotate(0); }
+    to { transform: translateY(-24px) rotate(5deg); }
+}
+
+/* 小六壬：六宫顺数依次点亮，指针扫过 */
+.dd-ritual-liuren { padding-top: 4px; }
+.dd-palace {
+    position: relative;
+    width: 116px;
+    height: 116px;
+}
+.dd-palace::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 92px;
+    height: 92px;
+    margin: -46px 0 0 -46px;
+    border: 1px solid rgba(200, 164, 92, .16);
+    border-radius: 50%;
+}
+.dd-gate {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin: -4.5px 0 0 -4.5px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: .18;
+    transform: rotate(calc(var(--r) * 60deg)) translateY(-46px);
+    animation: ddGate .24s ease-out both;
+    animation-delay: calc(var(--i) * .1s);
+}
+@keyframes ddGate {
+    0% { opacity: .18; }
+    50% { opacity: 1; box-shadow: 0 0 12px rgba(224, 200, 147, .85); transform: rotate(calc(var(--r) * 60deg)) translateY(-46px) scale(1.55); }
+    100% { opacity: .8; box-shadow: 0 0 6px rgba(224, 200, 147, .35); transform: rotate(calc(var(--r) * 60deg)) translateY(-46px) scale(1); }
+}
+.dd-sweep {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1.5px;
+    height: 46px;
+    margin-left: -.75px;
+    transform-origin: 50% 100%;
+    background: linear-gradient(0deg, rgba(200, 164, 92, .85), rgba(200, 164, 92, 0));
+    animation: ddSweep .72s linear both;
+}
+@keyframes ddSweep {
+    from { transform: translateY(-46px) rotate(0); }
+    to { transform: translateY(-46px) rotate(360deg); }
+}
+.dd-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    border: 1px solid rgba(200, 164, 92, .5);
+    background: rgba(200, 164, 92, .1);
+    animation: ddCore .4s var(--ease-out) both;
+    animation-delay: .45s;
+}
+@keyframes ddCore {
+    0% { opacity: .2; transform: scale(.6); }
+    60% { opacity: 1; transform: scale(1.2); }
+    100% { opacity: .7; transform: scale(1); }
+}
+
+/* 梅花易数：双环反向旋转，体用分离 */
+.dd-orbit {
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    border: 1px solid rgba(200, 164, 92, .35);
+    border-radius: 50%;
+    animation: ddOrbit .9s linear both;
+}
+.dd-orbit.is-inner {
+    width: 64px;
+    height: 64px;
+    border-color: rgba(200, 164, 92, .22);
+    animation-direction: reverse;
+    animation-duration: .8s;
+}
+@keyframes ddOrbit {
+    from { transform: rotate(0); }
+    to { transform: rotate(180deg); }
+}
+.dd-mh-yao {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.dd-mh-yao .dd-yao {
+    width: 88px;
+    height: 12px;
+    box-shadow: none;
+    animation-name: ddMeihuaIn;
+    animation-delay: calc(.3s + var(--i) * .08s);
+}
+.dd-mh-yao .dd-yao:first-child { --dir: -1; }
+.dd-mh-yao .dd-yao:last-child { --dir: 1; }
+@keyframes ddMeihuaIn {
+    from { opacity: 0; transform: translateY(calc(var(--dir, 0) * 8px)) scaleX(.4); }
+    to { opacity: 1; transform: none; }
+}
+.dd-tiyong {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 26px;
+    font-size: 11px;
+    color: var(--paper-dim);
+    letter-spacing: .1em;
+    opacity: 0;
+    animation: ddFadeIn .3s var(--ease-out) both;
+    animation-delay: .6s;
+}
+@keyframes ddFadeIn {
+    from { opacity: 0; }
+    to { opacity: .85; }
+}
+
+/* 六爻：三枚铜钱抛起翻转，六爻渐现 */
+.dd-ritual-liuyao {
+    flex-direction: column;
+    gap: 8px;
+}
+.dd-coins { display: flex; gap: 12px; }
+.dd-coin {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f7e7c2, #c8a45c 58%, #8a6a33);
+    border: 1px solid rgba(255, 255, 255, .25);
+    animation: ddCoinToss .5s var(--ease-out) both;
+    animation-delay: calc(var(--i) * .1s);
+}
+.dd-coin::after {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border: 2px solid rgba(18, 24, 30, .55);
+    border-radius: 2px;
+}
+@keyframes ddCoinToss {
+    0% { opacity: 0; transform: translateY(-14px) rotateX(0) scale(.8); }
+    55% { opacity: 1; transform: translateY(-26px) rotateX(300deg) scale(1); }
+    100% { opacity: 1; transform: translateY(0) rotateX(540deg) scale(1); }
+}
+.dd-yao-mini {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+}
+.dd-yao-mini .dd-yao {
+    width: 96px;
+    height: 9px;
+    border-radius: 5px;
+    box-shadow: none;
+    animation-delay: calc(.4s + var(--i) * .06s);
+}
+
+/* 掷杯筊：两片筊杯抛起翻转落地 */
+.dd-ritual-beijiao { gap: var(--gap-md); }
+.dd-jiao {
+    width: 64px;
+    height: 30px;
+    border-radius: 50% 50% 50% 50% / 100% 100% 0 0;
+    background: linear-gradient(180deg, #f7e7c2, #c8a45c 62%, #8a6a33);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, .4), inset 0 -7px 9px rgba(0, 0, 0, .22);
+    animation: ddJiaoToss .5s var(--ease-out) both;
+    animation-delay: calc(var(--i) * .12s);
+}
+.dd-jiao.is-second {
+    animation-name: ddJiaoTossAlt;
+}
+@keyframes ddJiaoToss {
+    0% { opacity: 0; transform: translateY(12px) rotateX(0); }
+    45% { opacity: 1; transform: translateY(-30px) rotateX(200deg); }
+    100% { opacity: 1; transform: translateY(0) rotateX(360deg); }
+}
+@keyframes ddJiaoTossAlt {
+    0% { opacity: 0; transform: translateY(12px) rotateX(0) scaleX(-1); }
+    45% { opacity: 1; transform: translateY(-30px) rotateX(200deg) scaleX(-1); }
+    100% { opacity: 1; transform: translateY(0) rotateX(360deg) scaleX(-1); }
+}
+
+/* 塔罗：三张牌背洗牌后依次翻开 */
+.dd-ritual-tarot { perspective: 640px; }
+.dd-card-back {
+    position: absolute;
+    width: 46px;
+    height: 70px;
+    border-radius: 7px;
+    border: 1px solid rgba(200, 164, 92, .45);
+    background: linear-gradient(160deg, #1f2e3a, #0d151c);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .5);
+    transform-style: preserve-3d;
+    animation: ddTarotShuffle .9s var(--ease-out) both;
+    animation-delay: calc(var(--i) * .05s);
+}
+.dd-card-back::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(200, 164, 92, .22);
+    border-radius: 4px;
+    background: repeating-linear-gradient(45deg, rgba(200, 164, 92, .07) 0 3px, transparent 3px 9px);
+}
+@keyframes ddTarotShuffle {
+    0% { transform: translateX(0) rotateY(0); }
+    30% { transform: translateX(calc((var(--i) - 1) * 18px)) rotateY(0); }
+    65% { transform: translateX(calc((var(--i) - 1) * 26px)) rotateY(180deg); }
+    100% { transform: translateX(calc((var(--i) - 1) * 26px)) rotateY(180deg); }
+}
+
+/* 结果块入场：杯筊依序弹入、塔罗逐张翻出 */
+.dd-throw,
+.dd-card-item {
+    animation: ddBlockIn .32s var(--ease-out) both;
+    animation-delay: calc(var(--i) * .07s);
+}
+@keyframes ddBlockIn {
+    from { opacity: 0; transform: translateY(8px) scale(.98); }
+    to { opacity: 1; transform: none; }
+}
 
 /* 结果 */
 .dd-result { display: none; }

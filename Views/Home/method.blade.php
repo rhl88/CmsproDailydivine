@@ -151,14 +151,9 @@
         {!! $quotaHtml !!}
     </div>
 
-    <div class="dd-loading" id="dd-loading">
-        <div class="dd-skeleton" aria-hidden="true">
-            <div class="dd-skeleton-line is-title"></div>
-            <div class="dd-skeleton-line is-text"></div>
-            <div class="dd-skeleton-line is-text"></div>
-            <div class="dd-skeleton-line is-short"></div>
-        </div>
-        <p>正在起课…</p>
+    <div class="dd-loading" id="dd-loading" aria-live="polite">
+        <div class="dd-ritual-slot" id="dd-ritual-slot" aria-hidden="true"></div>
+        <p id="dd-ritual-text">正在起课…</p>
     </div>
 
     <div class="dd-result" id="dd-result" aria-live="polite"></div>

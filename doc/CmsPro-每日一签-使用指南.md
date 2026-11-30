@@ -106,5 +106,5 @@ php artisan app:install cmspro.dailydivine
 
 ## 十、版本记录
 
-- 1.0.1（2026-11-30）：按验收报告整改——后台接口补齐权限校验与 40001 校验错误码、列表响应统一 ApiResponse 分页结构、时间字段统一 Y-m-d H:i:s、去掉 Unicode 图标、前台断点/触控/安全区/动效降级/骨架屏整改、设置页按 Tab 拆分并固定保存栏、补 README 与 records/quota_logs 的 status 字段。
+- 1.0.1（2026-11-30）：按验收报告整改——后台接口补齐权限校验与 40001 校验错误码、列表响应统一 ApiResponse 分页结构、时间字段统一 Y-m-d H:i:s、去掉 Unicode 图标、前台断点/触控/安全区/动效降级/骨架屏整改、设置页按 Tab 拆分并固定保存栏、补 README 与 records/quota_logs 的 status 字段；同版新增八玩法「起课仪式」交互动画（一次性序列，最短展示 1.1s，`prefers-reduced-motion` 下自动跳过）。
 - 1.0.0：首个版本，八种玩法与后台管理。
