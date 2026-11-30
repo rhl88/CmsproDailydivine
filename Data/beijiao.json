@@ -1,0 +1,104 @@
+{
+  "method_key": "beijiao",
+  "items": [
+    {
+      "code": "beijiao_sheng",
+      "title": "圣杯",
+      "subtitle": "一平一凸 · 一阴一阳",
+      "level": "吉",
+      "content": "一杯平面朝上，一杯凸面朝上，一阴一阳相合，神明应允。",
+      "detail": "所问之事可成，可行。若为请示，即得许可；若为决策，方向正确，可放手去做。",
+      "extra": {"key": "sheng", "ratio": "50%"}
+    },
+    {
+      "code": "beijiao_xiao",
+      "title": "笑杯",
+      "subtitle": "两平面朝上",
+      "level": "中平",
+      "content": "两杯平面皆朝上，神明笑而不答，事有未明。",
+      "detail": "所问不明或问法有误，宜重新表述再问，或改日再掷。不可强解为允，亦不必视为不允。",
+      "extra": {"key": "xiao", "ratio": "25%"}
+    },
+    {
+      "code": "beijiao_yin",
+      "title": "阴杯",
+      "subtitle": "两凸面朝上",
+      "level": "凶",
+      "content": "两杯凸面皆朝上，神明不允，宜止。",
+      "detail": "所问之事不宜行，强行必有阻。宜另寻他法、改期再议，或反省所求是否合宜。",
+      "extra": {"key": "yin", "ratio": "25%"}
+    },
+    {
+      "code": "beijiao_triple_sheng_sheng_sheng",
+      "title": "三圣杯",
+      "subtitle": "连得三允",
+      "level": "大吉",
+      "content": "三掷皆圣杯，神明连允，所求之事大可放心。",
+      "detail": "三圣为最吉之兆，事在必成。宜果断行事，勿再迟疑。",
+      "extra": {"throws": ["sheng", "sheng", "sheng"]}
+    },
+    {
+      "code": "beijiao_triple_yin_yin_yin",
+      "title": "三阴杯",
+      "subtitle": "连得三拒",
+      "level": "大凶",
+      "content": "三掷皆阴杯，神明连拒，此事不可行。",
+      "detail": "三阴为最凶之兆，宜彻底止步，另作他图。强行必受大挫。",
+      "extra": {"throws": ["yin", "yin", "yin"]}
+    },
+    {
+      "code": "beijiao_triple_xiao_xiao_xiao",
+      "title": "三笑杯",
+      "subtitle": "连得三笑",
+      "level": "中平",
+      "content": "三掷皆笑杯，神明始终未答，事理未明。",
+      "detail": "所问不清或时机不合，宜重新梳理问题，或换日再问。此刻不宜决断。",
+      "extra": {"throws": ["xiao", "xiao", "xiao"]}
+    },
+    {
+      "code": "beijiao_triple_sheng_sheng_yin",
+      "title": "先允后拒",
+      "subtitle": "圣 · 圣 · 阴",
+      "level": "吉",
+      "content": "前两掷圣杯，末掷阴杯，事可成而有后顾。",
+      "detail": "大体可行，但尾段有阻。宜先做、留后手，收尾阶段格外谨慎。",
+      "extra": {"throws": ["sheng", "sheng", "yin"]}
+    },
+    {
+      "code": "beijiao_triple_sheng_yin_yin",
+      "title": "初允后阻",
+      "subtitle": "圣 · 阴 · 阴",
+      "level": "中平",
+      "content": "首掷圣杯，后两掷阴杯，起头可而后路难。",
+      "detail": "开局顺利但后劲不足，宜小做不宜大投入，见好就收。",
+      "extra": {"throws": ["sheng", "yin", "yin"]}
+    },
+    {
+      "code": "beijiao_triple_yin_sheng_sheng",
+      "title": "先阻后允",
+      "subtitle": "阴 · 圣 · 圣",
+      "level": "吉",
+      "content": "首掷阴杯，后两掷圣杯，先难后顺。",
+      "detail": "起步有阻但终得允准，宜坚持过初关，转机在后。",
+      "extra": {"throws": ["yin", "sheng", "sheng"]}
+    },
+    {
+      "code": "beijiao_triple_xiao_sheng_sheng",
+      "title": "先疑后允",
+      "subtitle": "笑 · 圣 · 圣",
+      "level": "吉",
+      "content": "首掷笑杯，后两掷圣杯，初有疑虑终得应允。",
+      "detail": "初时心下不定，问清后即可行。宜把顾虑说透再推进。",
+      "extra": {"throws": ["xiao", "sheng", "sheng"]}
+    },
+    {
+      "code": "beijiao_triple_mixed",
+      "title": "吉凶参半",
+      "subtitle": "三掷不一",
+      "level": "中平",
+      "content": "三掷结果不一，吉凶参半，事有变数。",
+      "detail": "此卦主事在人为、变数较多。宜按具体环节分别评估，不可一概而论；关键一步再单独请示。",
+      "extra": {"throws": []}
+    }
+  ]
+}

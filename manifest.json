@@ -1,0 +1,177 @@
+{
+    "id": "cmspro.dailydivine",
+    "name": "每日一签",
+    "description": "每日一签：内置周易卦签、数字卦、抽签、小六壬、梅花易数、六爻、掷杯筊、塔罗牌八种卜卦玩法。支持每日免费起课、积分续签、签文库后台维护、抽签记录与每日统计。",
+    "version": "1.0.0",
+    "author": "CmsPro",
+    "author_url": "https://www.cmspro.cn",
+    "icon": "fa fa-magic",
+    "require": {
+        "php": ">=8.3",
+        "cmspro": ">=5.0.0"
+    },
+    "dependencies": {
+        "app_ids": [
+            "points"
+        ],
+        "versions": []
+    },
+    "providers": [
+        "ServiceProvider"
+    ],
+    "install": "Install",
+    "menus": [
+        {
+            "title": "每日一签",
+            "icon": "fa fa-magic",
+            "code": "admin_cmspro_dailydivine",
+            "order": 210,
+            "children": [
+                {
+                    "title": "玩法管理",
+                    "icon": "fa fa-th-large",
+                    "path": "/admin/cmspro/dailydivine/methods",
+                    "code": "admin_cmspro_dailydivine_methods",
+                    "order": 1
+                },
+                {
+                    "title": "签文库",
+                    "icon": "fa fa-book",
+                    "path": "/admin/cmspro/dailydivine/texts",
+                    "code": "admin_cmspro_dailydivine_texts",
+                    "order": 2
+                },
+                {
+                    "title": "抽签记录",
+                    "icon": "fa fa-list",
+                    "path": "/admin/cmspro/dailydivine/records",
+                    "code": "admin_cmspro_dailydivine_records",
+                    "order": 3
+                },
+                {
+                    "title": "每日统计",
+                    "icon": "fa fa-bar-chart",
+                    "path": "/admin/cmspro/dailydivine/stats",
+                    "code": "admin_cmspro_dailydivine_stats",
+                    "order": 4
+                },
+                {
+                    "title": "应用设置",
+                    "icon": "fa fa-cog",
+                    "path": "/admin/cmspro/dailydivine/settings",
+                    "code": "admin_cmspro_dailydivine_settings",
+                    "order": 5
+                }
+            ]
+        }
+    ],
+    "user_menus": [
+        {
+            "title": "每日一签",
+            "icon": "fa fa-magic",
+            "code": "user_cmspro_dailydivine",
+            "order": 210,
+            "children": [
+                {
+                    "title": "我的签运",
+                    "icon": "fa fa-history",
+                    "path": "/user/cmspro/dailydivine/history",
+                    "code": "user_cmspro_dailydivine_history",
+                    "order": 1
+                }
+            ]
+        }
+    ],
+    "home_menus": [
+        {
+            "title": "每日一签",
+            "code": "home_cmspro_dailydivine_index",
+            "path": "/cmspro/dailydivine",
+            "order": 1
+        }
+    ],
+    "home_routes": {
+        "/cmspro/dailydivine": "每日一签首页",
+        "/cmspro/dailydivine/method/{key}": "起课抽签页",
+        "/cmspro/dailydivine/history": "我的签运"
+    },
+    "config_groups": [
+        {
+            "name": "basic",
+            "title": "每日一签基础设置",
+            "items": [
+                {
+                    "name": "site_title",
+                    "title": "前端站点标题",
+                    "type": "text",
+                    "value": "每日一签",
+                    "tips": "H5页面浏览器标签与页头显示的标题"
+                },
+                {
+                    "name": "daily_free_limit",
+                    "title": "每日免费次数",
+                    "type": "number",
+                    "value": "1",
+                    "tips": "每种玩法每日免费起课次数，0表示全部按积分"
+                },
+                {
+                    "name": "extra_point_cost",
+                    "title": "续签消耗积分",
+                    "type": "number",
+                    "value": "10",
+                    "tips": "超出免费次数后，每次起课消耗的积分数量"
+                },
+                {
+                    "name": "point_type_id",
+                    "title": "积分类型ID",
+                    "type": "number",
+                    "value": "1",
+                    "tips": "扣除积分的积分类型，需先在积分应用中确认类型ID"
+                },
+                {
+                    "name": "daily_fixed_result",
+                    "title": "首签当天固定",
+                    "type": "number",
+                    "value": "1",
+                    "tips": "1-免费首签结果按日期固定，当天重复进入不变；0-每次都随机"
+                },
+                {
+                    "name": "record_guest",
+                    "title": "记录游客抽签",
+                    "type": "number",
+                    "value": "1",
+                    "tips": "1-游客抽签也入库用于统计；0-仅记录登录用户"
+                },
+                {
+                    "name": "page_size",
+                    "title": "列表每页条数",
+                    "type": "number",
+                    "value": "15",
+                    "tips": "后台列表与前端历史默认分页大小，建议10-50"
+                }
+            ]
+        }
+    ],
+    "permissions": [
+        {
+            "code": "cmspro.dailydivine.method.manage",
+            "name": "每日一签-玩法管理"
+        },
+        {
+            "code": "cmspro.dailydivine.text.manage",
+            "name": "每日一签-签文库管理"
+        },
+        {
+            "code": "cmspro.dailydivine.record.view",
+            "name": "每日一签-抽签记录查看"
+        },
+        {
+            "code": "cmspro.dailydivine.stat.view",
+            "name": "每日一签-每日统计查看"
+        },
+        {
+            "code": "cmspro.dailydivine.setting.manage",
+            "name": "每日一签-应用设置管理"
+        }
+    ]
+}

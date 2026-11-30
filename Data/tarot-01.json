@@ -1,0 +1,203 @@
+{
+  "method_key": "tarot",
+  "items": [
+    {
+      "code": "tarot_00",
+      "title": "愚人",
+      "subtitle": "The Fool · 大阿卡纳 0",
+      "level": "",
+      "content": "正位：新的开始、冒险、纯真与自由，带着信任踏出第一步。",
+      "detail": "愚人代表一切归零的勇气。此时适合尝试新事物、放开束缚，但也要接受不确定。逆位时提醒你：冲动与逃避会带来代价，先把脚下的路看清。",
+      "extra": {"upright": "新的开始、冒险、纯真、自由，带着信任踏出第一步。", "reversed": "鲁莽、逃避现实、轻率决定，理想脱离实际。", "group": "major", "no": 0}
+    },
+    {
+      "code": "tarot_01",
+      "title": "魔术师",
+      "subtitle": "The Magician · 大阿卡纳 1",
+      "level": "",
+      "content": "正位：创造力、行动力、资源整合，你有能力把想法变成现实。",
+      "detail": "魔术师主「我能」。手边工具已齐，关键在是否动手。逆位则提示：能力用错方向、言过其实，或有人以巧言相欺。",
+      "extra": {"upright": "创造力、行动力、资源整合，把想法落地。", "reversed": "欺瞒、空谈、才能用错地方。", "group": "major", "no": 1}
+    },
+    {
+      "code": "tarot_02",
+      "title": "女祭司",
+      "subtitle": "The High Priestess · 大阿卡纳 2",
+      "level": "",
+      "content": "正位：直觉、内省、尚未揭开的知识，答案在你心里。",
+      "detail": "女祭司主静观。此刻不宜外求，宜向内听。逆位时提示：忽视直觉、信息被隐瞒，或流于表面。",
+      "extra": {"upright": "直觉、内省、隐藏的真相，答案在内心。", "reversed": "忽视直觉、秘密泄露、表面化。", "group": "major", "no": 2}
+    },
+    {
+      "code": "tarot_03",
+      "title": "皇后",
+      "subtitle": "The Empress · 大阿卡纳 3",
+      "level": "",
+      "content": "正位：丰饶、滋养、母性、感官与创造力旺盛。",
+      "detail": "皇后主孕育与丰收。适合滋养关系、经营生活、让事物自然生长。逆位提示：过度付出、依赖，或创造力被压抑。",
+      "extra": {"upright": "丰饶、滋养、母性、创造力旺盛。", "reversed": "依赖、过度付出、创造受阻。", "group": "major", "no": 3}
+    },
+    {
+      "code": "tarot_04",
+      "title": "皇帝",
+      "subtitle": "The Emperor · 大阿卡纳 4",
+      "level": "",
+      "content": "正位：权威、秩序、稳定与结构，靠规则与担当立身。",
+      "detail": "皇帝主掌控与建立秩序。适合定规矩、担责任、稳住局面。逆位提示：专断、僵化或失控，强硬反致反弹。",
+      "extra": {"upright": "权威、秩序、稳定、责任感。", "reversed": "专断、失控、结构僵化。", "group": "major", "no": 4}
+    },
+    {
+      "code": "tarot_05",
+      "title": "教皇",
+      "subtitle": "The Hierophant · 大阿卡纳 5",
+      "level": "",
+      "content": "正位：传统、教导、信仰与体制内的正当路径。",
+      "detail": "教皇主循正统。此时宜请教前辈、走公认路径、守规矩。逆位提示：教条、形式主义，或需要打破旧框架。",
+      "extra": {"upright": "传统、教导、信仰、正统路径。", "reversed": "反叛、教条、形式主义。", "group": "major", "no": 5}
+    },
+    {
+      "code": "tarot_06",
+      "title": "恋人",
+      "subtitle": "The Lovers · 大阿卡纳 6",
+      "level": "",
+      "content": "正位：结合、选择、价值观一致，心与心的相契。",
+      "detail": "恋人主选择与结合。感情上多吉，也常指需要做出重要抉择。逆位提示：分歧、错误选择或诱惑干扰。",
+      "extra": {"upright": "结合、选择、价值观一致。", "reversed": "分歧、错误选择、诱惑。", "group": "major", "no": 6}
+    },
+    {
+      "code": "tarot_07",
+      "title": "战车",
+      "subtitle": "The Chariot · 大阿卡纳 7",
+      "level": "",
+      "content": "正位：意志、胜利、掌控方向，靠决心冲破阻力。",
+      "detail": "战车主前进与掌控。目标明确、意志坚定则可成。逆位提示：方向不明、内耗、失控翻车。",
+      "extra": {"upright": "意志、胜利、掌控、前进。", "reversed": "失控、方向不明、内耗。", "group": "major", "no": 7}
+    },
+    {
+      "code": "tarot_08",
+      "title": "力量",
+      "subtitle": "Strength · 大阿卡纳 8",
+      "level": "",
+      "content": "正位：勇气、耐心、以柔克刚，内在的强大胜过蛮力。",
+      "detail": "力量主温柔而坚定。以耐心驯服冲动，比强硬更有效。逆位提示：自我怀疑、情绪失控、外强中干。",
+      "extra": {"upright": "勇气、耐心、以柔克刚。", "reversed": "自我怀疑、失控、软弱。", "group": "major", "no": 8}
+    },
+    {
+      "code": "tarot_09",
+      "title": "隐士",
+      "subtitle": "The Hermit · 大阿卡纳 9",
+      "level": "",
+      "content": "正位：独处、内省、寻求真理，退一步看清自己。",
+      "detail": "隐士主向内探求。此刻宜独处、复盘、慢下来。逆位提示：孤立、逃避、固执己见。",
+      "extra": {"upright": "独处、内省、寻求真理。", "reversed": "孤立、逃避、固执。", "group": "major", "no": 9}
+    },
+    {
+      "code": "tarot_10",
+      "title": "命运之轮",
+      "subtitle": "Wheel of Fortune · 大阿卡纳 10",
+      "level": "",
+      "content": "正位：转机、循环、时机流转，运势正在转动。",
+      "detail": "命运之轮主变化与机遇，顺其势则得。逆位提示：厄运、抗拒变化、抓不住时机。",
+      "extra": {"upright": "转机、循环、时机。", "reversed": "厄运、抗拒变化、失控感。", "group": "major", "no": 10}
+    },
+    {
+      "code": "tarot_11",
+      "title": "正义",
+      "subtitle": "Justice · 大阿卡纳 11",
+      "level": "",
+      "content": "正位：公正、因果、权衡，付出与回报终将相称。",
+      "detail": "正义主公平与责任。宜依理而行、承担后果。逆位提示：不公、失衡、推卸责任。",
+      "extra": {"upright": "公正、因果、权衡。", "reversed": "不公、失衡、推卸责任。", "group": "major", "no": 11}
+    },
+    {
+      "code": "tarot_12",
+      "title": "倒吊人",
+      "subtitle": "The Hanged Man · 大阿卡纳 12",
+      "level": "",
+      "content": "正位：暂停、换位思考、必要的牺牲，静待时机。",
+      "detail": "倒吊人主「以退为进」。眼下停滞并非坏事，换个角度看会有答案。逆位提示：徒劳等待、拖延、执迷不悟。",
+      "extra": {"upright": "暂停、换视角、牺牲。", "reversed": "徒劳等待、拖延、执迷。", "group": "major", "no": 12}
+    },
+    {
+      "code": "tarot_13",
+      "title": "死神",
+      "subtitle": "Death · 大阿卡纳 13",
+      "level": "",
+      "content": "正位：终结、转化、告别旧阶段，为新事物腾出空间。",
+      "detail": "死神不是凶兆，而是蜕变。结束一段关系、一份工作或一种状态，才有新生。逆位提示：抗拒改变、停滞、旧事纠缠。",
+      "extra": {"upright": "终结、转化、告别。", "reversed": "抗拒改变、停滞、旧事纠缠。", "group": "major", "no": 13}
+    },
+    {
+      "code": "tarot_14",
+      "title": "节制",
+      "subtitle": "Temperance · 大阿卡纳 14",
+      "level": "",
+      "content": "正位：平衡、调和、耐心，适度是长久之道。",
+      "detail": "节制主中道。不过度、不急躁，慢慢调好比例。逆位提示：失衡、极端、缺乏耐心。",
+      "extra": {"upright": "平衡、调和、耐心。", "reversed": "失衡、极端、缺乏耐心。", "group": "major", "no": 14}
+    },
+    {
+      "code": "tarot_15",
+      "title": "恶魔",
+      "subtitle": "The Devil · 大阿卡纳 15",
+      "level": "",
+      "content": "正位：束缚、欲望、执念，看清自己被什么绑住。",
+      "detail": "恶魔主诱惑与依赖，枷锁往往是自己戴上的。逆位提示：觉察与解脱，正在斩断依赖。",
+      "extra": {"upright": "束缚、欲望、执念。", "reversed": "解脱、觉察、斩断依赖。", "group": "major", "no": 15}
+    },
+    {
+      "code": "tarot_16",
+      "title": "塔",
+      "subtitle": "The Tower · 大阿卡纳 16",
+      "level": "",
+      "content": "正位：突变、崩塌、被迫觉醒，旧结构被打破。",
+      "detail": "塔主突然的破坏，痛但必要，之后才能重建。逆位提示：延后的崩坏、逃避危机，问题被拖延。",
+      "extra": {"upright": "突变、崩塌、觉醒。", "reversed": "延后的崩坏、逃避危机。", "group": "major", "no": 16}
+    },
+    {
+      "code": "tarot_17",
+      "title": "星星",
+      "subtitle": "The Star · 大阿卡纳 17",
+      "level": "",
+      "content": "正位：希望、疗愈、指引，风雨之后见星光。",
+      "detail": "星星主希望与复原，宜信任未来、温柔以待。逆位提示：失望、信心动摇、迷惘。",
+      "extra": {"upright": "希望、疗愈、指引。", "reversed": "失望、失去信心、迷惘。", "group": "major", "no": 17}
+    },
+    {
+      "code": "tarot_18",
+      "title": "月亮",
+      "subtitle": "The Moon · 大阿卡纳 18",
+      "level": "",
+      "content": "正位：潜意识、幻象、不安，事情未必如表面所见。",
+      "detail": "月亮主迷离与不确定，宜谨慎求证、勿凭猜想。逆位提示：真相浮现、恐惧消散。",
+      "extra": {"upright": "潜意识、幻觉、不安。", "reversed": "真相浮现、恐惧消散。", "group": "major", "no": 18}
+    },
+    {
+      "code": "tarot_19",
+      "title": "太阳",
+      "subtitle": "The Sun · 大阿卡纳 19",
+      "level": "",
+      "content": "正位：成功、活力、清晰，光明正大地得偿所愿。",
+      "detail": "太阳为大吉之牌，主顺遂、曝光、喜悦。逆位提示：暂时受挫、乐观不足，但基调仍向好。",
+      "extra": {"upright": "成功、活力、清晰。", "reversed": "暂时受挫、乐观不足。", "group": "major", "no": 19}
+    },
+    {
+      "code": "tarot_20",
+      "title": "审判",
+      "subtitle": "Judgement · 大阿卡纳 20",
+      "level": "",
+      "content": "正位：觉醒、召唤、重生，听见内心的号角。",
+      "detail": "审判主重大觉悟与重新出发，宜顺应召唤、了结旧案。逆位提示：自我怀疑、逃避责任。",
+      "extra": {"upright": "觉醒、召唤、重生。", "reversed": "自我怀疑、逃避责任。", "group": "major", "no": 20}
+    },
+    {
+      "code": "tarot_21",
+      "title": "世界",
+      "subtitle": "The World · 大阿卡纳 21",
+      "level": "",
+      "content": "正位：完成、圆满、整合，一段旅程走到了闭环。",
+      "detail": "世界为大阿卡纳终点，主功成圆满。逆位提示：未竟、停滞、缺少闭环，需补上最后一步。",
+      "extra": {"upright": "完成、圆满、整合。", "reversed": "未竟、停滞、缺乏闭环。", "group": "major", "no": 21}
+    }
+  ]
+}

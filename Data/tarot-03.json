@@ -1,0 +1,173 @@
+{
+  "method_key": "tarot",
+  "items": [
+    {
+      "code": "tarot_50", "title": "宝剑首牌", "subtitle": "Ace of Swords · 宝剑", "level": "",
+      "content": "正位：清晰、突破、一剑劈开迷雾。",
+      "detail": "思路豁然开朗，宜果断决策。逆位提示：混乱、误判。",
+      "extra": {"upright": "清晰、突破、决断。", "reversed": "混乱、误判。", "group": "swords", "no": 1}
+    },
+    {
+      "code": "tarot_51", "title": "宝剑二", "subtitle": "Two of Swords · 宝剑", "level": "",
+      "content": "正位：僵持、逃避抉择、蒙眼不看。",
+      "detail": "僵局源于不肯面对，宜先做选择。逆位提示：打破僵局、直面。",
+      "extra": {"upright": "僵持、逃避抉择。", "reversed": "打破僵局、面对。", "group": "swords", "no": 2}
+    },
+    {
+      "code": "tarot_52", "title": "宝剑三", "subtitle": "Three of Swords · 宝剑", "level": "",
+      "content": "正位：心碎、伤痛、言语伤人。",
+      "detail": "痛是真实的，宜允许自己难过。逆位提示：疗愈、释怀。",
+      "extra": {"upright": "心碎、伤痛、刺伤。", "reversed": "疗愈、释怀。", "group": "swords", "no": 3}
+    },
+    {
+      "code": "tarot_53", "title": "宝剑四", "subtitle": "Four of Swords · 宝剑", "level": "",
+      "content": "正位：休整、静养、暂停思考。",
+      "detail": "宜休息、宜沉淀，不必强撑。逆位提示：被迫复出、焦虑。",
+      "extra": {"upright": "休整、静养、暂停。", "reversed": "被迫复出、焦虑。", "group": "swords", "no": 4}
+    },
+    {
+      "code": "tarot_54", "title": "宝剑五", "subtitle": "Five of Swords · 宝剑", "level": "",
+      "content": "正位：争执、胜之不武、各有所失。",
+      "detail": "赢了场面输了关系，宜止损。逆位提示：和解、放下。",
+      "extra": {"upright": "争执、胜之不武。", "reversed": "和解、放下。", "group": "swords", "no": 5}
+    },
+    {
+      "code": "tarot_55", "title": "宝剑六", "subtitle": "Six of Swords · 宝剑", "level": "",
+      "content": "正位：过渡、离开困境、驶向平静。",
+      "detail": "宜迁移、宜转换环境。逆位提示：停滞、旧事拖累。",
+      "extra": {"upright": "过渡、离开困境。", "reversed": "停滞、旧事拖累。", "group": "swords", "no": 6}
+    },
+    {
+      "code": "tarot_56", "title": "宝剑七", "subtitle": "Seven of Swords · 宝剑", "level": "",
+      "content": "正位：策略、隐瞒、暗中行事。",
+      "detail": "防被人算计，亦勿自作聪明。逆位提示：真相暴露、坦白。",
+      "extra": {"upright": "策略、隐瞒、暗行。", "reversed": "真相暴露、坦白。", "group": "swords", "no": 7}
+    },
+    {
+      "code": "tarot_57", "title": "宝剑八", "subtitle": "Eight of Swords · 宝剑", "level": "",
+      "content": "正位：自我设限、困局、动弹不得。",
+      "detail": "束缚多由心生，宜看清出口。逆位提示：解脱、看清。",
+      "extra": {"upright": "自我设限、困局。", "reversed": "解脱、看清。", "group": "swords", "no": 8}
+    },
+    {
+      "code": "tarot_58", "title": "宝剑九", "subtitle": "Nine of Swords · 宝剑", "level": "",
+      "content": "正位：焦虑、失眠、心中难安。",
+      "detail": "多是过度担忧，宜求助、宜放下。逆位提示：走出阴霾。",
+      "extra": {"upright": "焦虑、失眠、不安。", "reversed": "走出阴霾、求助。", "group": "swords", "no": 9}
+    },
+    {
+      "code": "tarot_59", "title": "宝剑十", "subtitle": "Ten of Swords · 宝剑", "level": "",
+      "content": "正位：终结、谷底、不能再坏。",
+      "detail": "到了最低点，也意味着只能往上。逆位提示：触底反弹、复原。",
+      "extra": {"upright": "终结、谷底、了结。", "reversed": "触底反弹、复原。", "group": "swords", "no": 10}
+    },
+    {
+      "code": "tarot_60", "title": "宝剑侍从", "subtitle": "Page of Swords · 宝剑", "level": "",
+      "content": "正位：好奇、敏锐、求知欲强。",
+      "detail": "宜收集信息、学习新知。逆位提示：口舌、轻率。",
+      "extra": {"upright": "好奇、敏锐、求知。", "reversed": "口舌、轻率。", "group": "swords", "no": 11}
+    },
+    {
+      "code": "tarot_61", "title": "宝剑骑士", "subtitle": "Knight of Swords · 宝剑", "level": "",
+      "content": "正位：果断、冲刺、快刀斩乱麻。",
+      "detail": "速度快、力度大，注意分寸。逆位提示：莽撞、冲突。",
+      "extra": {"upright": "果断、冲刺、高效。", "reversed": "莽撞、冲突。", "group": "swords", "no": 12}
+    },
+    {
+      "code": "tarot_62", "title": "宝剑王后", "subtitle": "Queen of Swords · 宝剑", "level": "",
+      "content": "正位：理性、独立、看得透。",
+      "detail": "以清醒立身，宜直言但留余地。逆位提示：冷酷、刻薄。",
+      "extra": {"upright": "理性、独立、清醒。", "reversed": "冷酷、刻薄。", "group": "swords", "no": 13}
+    },
+    {
+      "code": "tarot_63", "title": "宝剑国王", "subtitle": "King of Swords · 宝剑", "level": "",
+      "content": "正位：权威、公正判断、以理服人。",
+      "detail": "宜讲规则、讲道理。逆位提示：专断、苛刻。",
+      "extra": {"upright": "权威、公正、理性。", "reversed": "专断、苛刻。", "group": "swords", "no": 14}
+    },
+    {
+      "code": "tarot_64", "title": "星币首牌", "subtitle": "Ace of Pentacles · 星币", "level": "",
+      "content": "正位：新财源、务实开端、机会落地。",
+      "detail": "宜把机会变成实实在在的收益。逆位提示：机会流失、投机。",
+      "extra": {"upright": "新财源、务实开端。", "reversed": "机会流失、投机。", "group": "pentacles", "no": 1}
+    },
+    {
+      "code": "tarot_65", "title": "星币二", "subtitle": "Two of Pentacles · 星币", "level": "",
+      "content": "正位：平衡、灵活、多线兼顾。",
+      "detail": "宜灵活调度资源。逆位提示：失衡、分身乏术。",
+      "extra": {"upright": "平衡、灵活、多线。", "reversed": "失衡、分身乏术。", "group": "pentacles", "no": 2}
+    },
+    {
+      "code": "tarot_66", "title": "星币三", "subtitle": "Three of Pentacles · 星币", "level": "",
+      "content": "正位：协作、专业、各展所长。",
+      "detail": "宜团队配合、打磨质量。逆位提示：配合不佳、质量堪忧。",
+      "extra": {"upright": "协作、专业、各展所长。", "reversed": "配合不佳、质量堪忧。", "group": "pentacles", "no": 3}
+    },
+    {
+      "code": "tarot_67", "title": "星币四", "subtitle": "Four of Pentacles · 星币", "level": "",
+      "content": "正位：守财、稳固、攥得太紧。",
+      "detail": "守成可以，但过度则僵。逆位提示：吝啬、僵化。",
+      "extra": {"upright": "守财、稳固、掌控。", "reversed": "吝啬、僵化。", "group": "pentacles", "no": 4}
+    },
+    {
+      "code": "tarot_68", "title": "星币五", "subtitle": "Five of Pentacles · 星币", "level": "",
+      "content": "正位：匮乏、困顿、求助无门。",
+      "detail": "眼下拮据，但援手就在身边。逆位提示：转机、获得援助。",
+      "extra": {"upright": "匮乏、困顿、孤立。", "reversed": "转机、获援。", "group": "pentacles", "no": 5}
+    },
+    {
+      "code": "tarot_69", "title": "星币六", "subtitle": "Six of Pentacles · 星币", "level": "",
+      "content": "正位：施与受、公平、资源流动。",
+      "detail": "有给有得，宜量力而行。逆位提示：失衡、施舍带条件。",
+      "extra": {"upright": "施与受、公平。", "reversed": "失衡、条件性施舍。", "group": "pentacles", "no": 6}
+    },
+    {
+      "code": "tarot_70", "title": "星币七", "subtitle": "Seven of Pentacles · 星币", "level": "",
+      "content": "正位：耕耘、等待收获、评估投入。",
+      "detail": "该算账了，看投入是否值得继续。逆位提示：徒劳、急功近利。",
+      "extra": {"upright": "耕耘、等待、评估。", "reversed": "徒劳、急功。", "group": "pentacles", "no": 7}
+    },
+    {
+      "code": "tarot_71", "title": "星币八", "subtitle": "Eight of Pentacles · 星币", "level": "",
+      "content": "正位：精进、专注、打磨手艺。",
+      "detail": "宜沉下心练本事。逆位提示：敷衍、技艺停滞。",
+      "extra": {"upright": "精进、专注、手艺。", "reversed": "敷衍、停滞。", "group": "pentacles", "no": 8}
+    },
+    {
+      "code": "tarot_72", "title": "星币九", "subtitle": "Nine of Pentacles · 星币", "level": "",
+      "content": "正位：自足、享受成果、独立富足。",
+      "detail": "可安心享受自己的积累。逆位提示：虚耗、依赖。",
+      "extra": {"upright": "自足、享受成果。", "reversed": "虚耗、依赖。", "group": "pentacles", "no": 9}
+    },
+    {
+      "code": "tarot_73", "title": "星币十", "subtitle": "Ten of Pentacles · 星币", "level": "",
+      "content": "正位：家业、长久富足、传承。",
+      "detail": "宜布局长期、重视家族与根基。逆位提示：家产纠纷、根基松动。",
+      "extra": {"upright": "家业、富足、传承。", "reversed": "家产纠纷、根基松动。", "group": "pentacles", "no": 10}
+    },
+    {
+      "code": "tarot_74", "title": "星币侍从", "subtitle": "Page of Pentacles · 星币", "level": "",
+      "content": "正位：学习、务实起步、打好基础。",
+      "detail": "从头学起，宜踏实。逆位提示：拖延、眼高手低。",
+      "extra": {"upright": "学习、务实、起步。", "reversed": "拖延、眼高手低。", "group": "pentacles", "no": 11}
+    },
+    {
+      "code": "tarot_75", "title": "星币骑士", "subtitle": "Knight of Pentacles · 星币", "level": "",
+      "content": "正位：稳健、可靠、按部就班。",
+      "detail": "慢但稳，宜长期主义。逆位提示：保守、停滞。",
+      "extra": {"upright": "稳健、可靠、按部就班。", "reversed": "保守、停滞。", "group": "pentacles", "no": 12}
+    },
+    {
+      "code": "tarot_76", "title": "星币王后", "subtitle": "Queen of Pentacles · 星币", "level": "",
+      "content": "正位：丰足、务实持家、慷慨有度。",
+      "detail": "宜经营生活、照顾身边人。逆位提示：过度操劳、物质焦虑。",
+      "extra": {"upright": "丰足、务实、持家。", "reversed": "过劳、物质焦虑。", "group": "pentacles", "no": 13}
+    },
+    {
+      "code": "tarot_77", "title": "星币国王", "subtitle": "King of Pentacles · 星币", "level": "",
+      "content": "正位：成就、稳健掌财、可托付。",
+      "detail": "宜布局资产、稳住基本盘。逆位提示：固执、唯利。",
+      "extra": {"upright": "成就、稳健、掌财。", "reversed": "固执、唯利。", "group": "pentacles", "no": 14}
+    }
+  ]
+}

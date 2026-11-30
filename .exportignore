@@ -1,0 +1,18 @@
+# CmsproDailydivine 应用导出排除规则（目录项必须带尾部斜杠）
+
+# 版本控制（必须排除）
+.git/
+
+# 测试用例（开发期产物，必须排除）
+Tests/
+
+# 版本控制与本地配置
+.gitignore
+.env
+.env.example
+
+# 运行产物
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

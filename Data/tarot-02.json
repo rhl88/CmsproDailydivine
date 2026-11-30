@@ -1,0 +1,173 @@
+{
+  "method_key": "tarot",
+  "items": [
+    {
+      "code": "tarot_22", "title": "权杖首牌", "subtitle": "Ace of Wands · 权杖", "level": "",
+      "content": "正位：灵感迸发、新的机会与行动力。",
+      "detail": "一簇火苗点燃，适合启动新项目、抓住新机会。逆位提示：动力不足、机会流失。",
+      "extra": {"upright": "灵感迸发、新机会、行动力。", "reversed": "动力不足、错失机会。", "group": "wands", "no": 1}
+    },
+    {
+      "code": "tarot_23", "title": "权杖二", "subtitle": "Two of Wands · 权杖", "level": "",
+      "content": "正位：规划、抉择、望向更远的地方。",
+      "detail": "站在门口做选择，宜谋定而后动。逆位提示：计划落空、犹豫不决。",
+      "extra": {"upright": "规划、抉择、远见。", "reversed": "计划落空、犹豫。", "group": "wands", "no": 2}
+    },
+    {
+      "code": "tarot_24", "title": "权杖三", "subtitle": "Three of Wands · 权杖", "level": "",
+      "content": "正位：扩张、远见、初步成果已现。",
+      "detail": "局面正在打开，宜继续推进。逆位提示：延迟、视野受限。",
+      "extra": {"upright": "扩张、远见、成果初现。", "reversed": "延迟、视野受限。", "group": "wands", "no": 3}
+    },
+    {
+      "code": "tarot_25", "title": "权杖四", "subtitle": "Four of Wands · 权杖", "level": "",
+      "content": "正位：庆祝、稳定、阶段性的安稳。",
+      "detail": "宜庆功、宜安家、宜稳固成果。逆位提示：不稳定、庆典延后。",
+      "extra": {"upright": "庆祝、稳定、阶段性安稳。", "reversed": "不稳定、庆典延后。", "group": "wands", "no": 4}
+    },
+    {
+      "code": "tarot_26", "title": "权杖五", "subtitle": "Five of Wands · 权杖", "level": "",
+      "content": "正位：竞争、冲突、多方角力。",
+      "detail": "人多嘴杂、各执一词，宜先定规则。逆位提示：避免冲突、内耗。",
+      "extra": {"upright": "竞争、冲突、角力。", "reversed": "避免冲突、内耗。", "group": "wands", "no": 5}
+    },
+    {
+      "code": "tarot_27", "title": "权杖六", "subtitle": "Six of Wands · 权杖", "level": "",
+      "content": "正位：胜利、认可、众望所归。",
+      "detail": "努力被看见，宜借势而上。逆位提示：失宠、成果被夺。",
+      "extra": {"upright": "胜利、认可、荣耀。", "reversed": "失宠、成果被夺。", "group": "wands", "no": 6}
+    },
+    {
+      "code": "tarot_28", "title": "权杖七", "subtitle": "Seven of Wands · 权杖", "level": "",
+      "content": "正位：防守、坚持、守住你的位置。",
+      "detail": "遭挑战时宜站稳立场。逆位提示：防线崩溃、力竭。",
+      "extra": {"upright": "防守、坚持、守住立场。", "reversed": "防线崩溃、疲惫。", "group": "wands", "no": 7}
+    },
+    {
+      "code": "tarot_29", "title": "权杖八", "subtitle": "Eight of Wands · 权杖", "level": "",
+      "content": "正位：快速进展、消息传来、势如破竹。",
+      "detail": "事情加速，宜果断跟上。逆位提示：延误、阻滞。",
+      "extra": {"upright": "快速进展、消息、势头。", "reversed": "延误、阻滞。", "group": "wands", "no": 8}
+    },
+    {
+      "code": "tarot_30", "title": "权杖九", "subtitle": "Nine of Wands · 权杖", "level": "",
+      "content": "正位：韧性、戒备、最后一道防线。",
+      "detail": "虽疲惫但仍能守，宜休整后再战。逆位提示：力竭、固执。",
+      "extra": {"upright": "韧性、戒备、坚持。", "reversed": "力竭、固执。", "group": "wands", "no": 9}
+    },
+    {
+      "code": "tarot_31", "title": "权杖十", "subtitle": "Ten of Wands · 权杖", "level": "",
+      "content": "正位：重担、责任、负荷过重。",
+      "detail": "扛得太多，宜分权减负。逆位提示：卸下重担、过劳。",
+      "extra": {"upright": "重担、责任、负荷过重。", "reversed": "卸担、过劳。", "group": "wands", "no": 10}
+    },
+    {
+      "code": "tarot_32", "title": "权杖侍从", "subtitle": "Page of Wands · 权杖", "level": "",
+      "content": "正位：热忱、探索、跃跃欲试。",
+      "detail": "新人新事，宜鼓励尝试。逆位提示：浮躁、三分钟热度。",
+      "extra": {"upright": "热忱、探索、新意。", "reversed": "浮躁、三分钟热度。", "group": "wands", "no": 11}
+    },
+    {
+      "code": "tarot_33", "title": "权杖骑士", "subtitle": "Knight of Wands · 权杖", "level": "",
+      "content": "正位：行动、冒险、说走就走。",
+      "detail": "冲劲十足，宜趁热打铁。逆位提示：鲁莽、半途而废。",
+      "extra": {"upright": "行动、冒险、冲劲。", "reversed": "鲁莽、半途而废。", "group": "wands", "no": 12}
+    },
+    {
+      "code": "tarot_34", "title": "权杖王后", "subtitle": "Queen of Wands · 权杖", "level": "",
+      "content": "正位：自信、魅力、热情有度。",
+      "detail": "以人格魅力聚人，宜主动。逆位提示：专横、嫉妒。",
+      "extra": {"upright": "自信、魅力、热情。", "reversed": "专横、嫉妒。", "group": "wands", "no": 13}
+    },
+    {
+      "code": "tarot_35", "title": "权杖国王", "subtitle": "King of Wands · 权杖", "level": "",
+      "content": "正位：领导、远见、敢作敢当。",
+      "detail": "宜担纲主导、定方向。逆位提示：独断、急躁。",
+      "extra": {"upright": "领导、远见、担当。", "reversed": "独断、急躁。", "group": "wands", "no": 14}
+    },
+    {
+      "code": "tarot_36", "title": "圣杯首牌", "subtitle": "Ace of Cups · 圣杯", "level": "",
+      "content": "正位：新的感情、心灵满足、情感涌动。",
+      "detail": "心门打开，宜接纳与表达。逆位提示：情感空虚、压抑。",
+      "extra": {"upright": "新感情、心灵满足。", "reversed": "情感空虚、压抑。", "group": "cups", "no": 1}
+    },
+    {
+      "code": "tarot_37", "title": "圣杯二", "subtitle": "Two of Cups · 圣杯", "level": "",
+      "content": "正位：结合、互信、平等的关系。",
+      "detail": "两心相映，宜坦诚相待。逆位提示：关系失衡、分离。",
+      "extra": {"upright": "结合、互信、平等。", "reversed": "关系失衡、分离。", "group": "cups", "no": 2}
+    },
+    {
+      "code": "tarot_38", "title": "圣杯三", "subtitle": "Three of Cups · 圣杯", "level": "",
+      "content": "正位：欢聚、友谊、分享喜悦。",
+      "detail": "宜聚会、宜联结人脉。逆位提示：社交消耗、三角关系。",
+      "extra": {"upright": "欢聚、友谊、分享。", "reversed": "社交消耗、三角关系。", "group": "cups", "no": 3}
+    },
+    {
+      "code": "tarot_39", "title": "圣杯四", "subtitle": "Four of Cups · 圣杯", "level": "",
+      "content": "正位：倦怠、错失、对眼前不满足。",
+      "detail": "心不在焉，白白错过机会。逆位提示：重燃兴趣、愿意接受。",
+      "extra": {"upright": "倦怠、错失、不满足。", "reversed": "重燃兴趣、接受。", "group": "cups", "no": 4}
+    },
+    {
+      "code": "tarot_40", "title": "圣杯五", "subtitle": "Five of Cups · 圣杯", "level": "",
+      "content": "正位：失落、遗憾、盯着失去的看。",
+      "detail": "伤痛难免，但仍有余杯在手。逆位提示：走出伤痛、释怀。",
+      "extra": {"upright": "失落、遗憾、伤痛。", "reversed": "走出伤痛、释怀。", "group": "cups", "no": 5}
+    },
+    {
+      "code": "tarot_41", "title": "圣杯六", "subtitle": "Six of Cups · 圣杯", "level": "",
+      "content": "正位：怀旧、纯真、旧人旧事的温暖。",
+      "detail": "宜念旧情、宜回忆取暖。逆位提示：沉溺过去、成长受阻。",
+      "extra": {"upright": "怀旧、纯真、温暖。", "reversed": "沉溺过去、成长受阻。", "group": "cups", "no": 6}
+    },
+    {
+      "code": "tarot_42", "title": "圣杯七", "subtitle": "Seven of Cups · 圣杯", "level": "",
+      "content": "正位：幻想、选择过多、雾里看花。",
+      "detail": "选项太多反而看不清，宜去掉虚的。逆位提示：聚焦、认清。",
+      "extra": {"upright": "幻想、选择过多、迷离。", "reversed": "聚焦、认清。", "group": "cups", "no": 7}
+    },
+    {
+      "code": "tarot_43", "title": "圣杯八", "subtitle": "Eight of Cups · 圣杯", "level": "",
+      "content": "正位：离开、追寻、放下已不满足的。",
+      "detail": "该走就走，去寻找更合适的。逆位提示：难以割舍、回头。",
+      "extra": {"upright": "离开、追寻、放下。", "reversed": "难以割舍、回头。", "group": "cups", "no": 8}
+    },
+    {
+      "code": "tarot_44", "title": "圣杯九", "subtitle": "Nine of Cups · 圣杯", "level": "",
+      "content": "正位：满足、如愿、心满意足。",
+      "detail": "所求已得，宜知足。逆位提示：自满、表面圆满而内空。",
+      "extra": {"upright": "满足、如愿、得意。", "reversed": "自满、空虚。", "group": "cups", "no": 9}
+    },
+    {
+      "code": "tarot_45", "title": "圣杯十", "subtitle": "Ten of Cups · 圣杯", "level": "",
+      "content": "正位：圆满、家庭幸福、情感交融。",
+      "detail": "感情与家庭的大吉之牌。逆位提示：家庭失和、期望落差。",
+      "extra": {"upright": "圆满、家庭幸福。", "reversed": "家庭失和、落差。", "group": "cups", "no": 10}
+    },
+    {
+      "code": "tarot_46", "title": "圣杯侍从", "subtitle": "Page of Cups · 圣杯", "level": "",
+      "content": "正位：感性、灵感、心怀善意。",
+      "detail": "宜用心感受、温柔表达。逆位提示：情绪化、不成熟。",
+      "extra": {"upright": "感性、灵感、善意。", "reversed": "情绪化、不成熟。", "group": "cups", "no": 11}
+    },
+    {
+      "code": "tarot_47", "title": "圣杯骑士", "subtitle": "Knight of Cups · 圣杯", "level": "",
+      "content": "正位：浪漫、追求、带着诚意而来。",
+      "detail": "宜表白、宜示好。逆位提示：虚幻承诺、逃避。",
+      "extra": {"upright": "浪漫、追求、诚意。", "reversed": "虚幻承诺、逃避。", "group": "cups", "no": 12}
+    },
+    {
+      "code": "tarot_48", "title": "圣杯王后", "subtitle": "Queen of Cups · 圣杯", "level": "",
+      "content": "正位：共情、温柔、情绪成熟。",
+      "detail": "以柔待人、以心相通。逆位提示：情绪泛滥、依赖。",
+      "extra": {"upright": "共情、温柔、成熟。", "reversed": "情绪泛滥、依赖。", "group": "cups", "no": 13}
+    },
+    {
+      "code": "tarot_49", "title": "圣杯国王", "subtitle": "King of Cups · 圣杯", "level": "",
+      "content": "正位：情绪成熟、包容、稳得住。",
+      "detail": "以稳制情，宜做他人的定海针。逆位提示：情感操控、压抑。",
+      "extra": {"upright": "情绪成熟、包容、稳重。", "reversed": "情感操控、压抑。", "group": "cups", "no": 14}
+    }
+  ]
+}

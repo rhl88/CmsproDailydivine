@@ -1,0 +1,74 @@
+[
+  {
+    "method_key": "zhouyi",
+    "name": "周易卦签",
+    "subtitle": "六十四卦 · 一爻动",
+    "icon": "fa fa-circle-o-notch",
+    "description": "随机起一卦，另起一爻为动，得本卦与变卦，看卦辞与断语。",
+    "intro": "静心默念所求，点击起卦。《周易》六十四卦随心而现，一爻发动，本卦示当下，变卦示去向。",
+    "sort": 1
+  },
+  {
+    "method_key": "number",
+    "name": "数字卦",
+    "subtitle": "报三个数 · 即刻成卦",
+    "icon": "fa fa-hashtag",
+    "description": "心中默想三个数字，前两数定上下卦，第三数定动爻，梅花数理随报随起。",
+    "intro": "默念所问之事，随口报三个 1-999 的数字。第一个数定上卦，第二个数定下卦，第三个数定动爻。",
+    "sort": 2
+  },
+  {
+    "method_key": "qian",
+    "name": "抽签",
+    "subtitle": "签筒一摇 · 吉凶自现",
+    "icon": "fa fa-ticket",
+    "description": "摇动签筒抽取一支签，看签等、签诗与解签，涵盖事业、财运、姻缘、健康。",
+    "intro": "双手合十，默念所求，摇动签筒，一支签落地即是今日之签。",
+    "sort": 3
+  },
+  {
+    "method_key": "liuren",
+    "name": "小六壬",
+    "subtitle": "掐指一算 · 六神定吉凶",
+    "icon": "fa fa-hand-pointer-o",
+    "description": "以农历月、日、时辰从大安顺数，落宫定吉凶，断事快而直。",
+    "intro": "传统掐指课：从大安起月，落宫起日，再落宫起时。三宫连推，以时宫为断。",
+    "sort": 4
+  },
+  {
+    "method_key": "meihua",
+    "name": "梅花易数",
+    "subtitle": "时间或数字 · 体用生克",
+    "icon": "fa fa-leaf",
+    "description": "以时间或所报数字起卦，得本卦、互卦、变卦，以体用五行生克断吉凶。",
+    "intro": "梅花易数重体用：动爻所在为用，另一卦为体。体用生克，断事之成败与得失。",
+    "sort": 5
+  },
+  {
+    "method_key": "liuyao",
+    "name": "六爻",
+    "subtitle": "三枚铜钱 · 摇六次",
+    "icon": "fa fa-circle-thin",
+    "description": "三枚铜钱摇六次，得本卦与动爻，老阳老阴发动，变卦示结果。",
+    "intro": "每次摇三枚铜钱，掷六次成一卦。三背为老阳、三字为老阴，皆为动爻。",
+    "sort": 6
+  },
+  {
+    "method_key": "beijiao",
+    "name": "掷杯筊",
+    "subtitle": "一掷问允 · 三掷看连断",
+    "icon": "fa fa-hand-o-up",
+    "description": "掷一对筊杯问神明允否，圣杯为允、笑杯为未定、阴杯为不允。",
+    "intro": "心中默念所问之事，掷筊一次定允否；大事可掷三次，看前后连断。",
+    "sort": 7
+  },
+  {
+    "method_key": "tarot",
+    "name": "塔罗牌",
+    "subtitle": "七十八张 · 正逆位",
+    "icon": "fa fa-star-o",
+    "description": "抽一张看当下，抽三张看过去、现在、未来，含正位与逆位解读。",
+    "intro": "默念所问，抽取一张或三张牌。三张牌阵依次为过去、现在、未来，正逆位含义不同。",
+    "sort": 8
+  }
+]
