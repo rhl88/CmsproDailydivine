@@ -38,7 +38,9 @@
         <p>心诚则灵 · 签文仅供参考</p>
     </footer>
 
-    @include('cmspro.dailydivine::Home.partials.bottom-nav')
+    @unless(!empty($hideNav))
+        @include('cmspro.dailydivine::Home.partials.bottom-nav')
+    @endunless
 </div>
 <script>
 window.DD = {
@@ -47,7 +49,7 @@ window.DD = {
     methodKey: '{{ $method->method_key ?? '' }}',
     pointCost: {{ (int) ($quota['point_cost'] ?? 0) }},
     needLogin: {{ (isset($needLogin) && $needLogin) ? 'true' : 'false' }},
-    loginUrl: '{{ url('/login') }}'
+    loginUrl: @json(cmspro_dailydivine_url('login') . '?redirect=' . urlencode(request()->getRequestUri()))
 };
 </script>
 <script src="{{ cmspro_dailydivine_asset('js/app.js') }}"></script>

@@ -65,7 +65,7 @@
 
 | 终端 | 路径 | 说明 |
 | --- | --- | --- |
-| 前台 H5 | `/cmspro/dailydivine` | 首页、`/method/{key}` 起课页、`/history` 我的签运 |
+| 前台 H5 | `/cmspro/dailydivine` | 首页、`/method/{key}` 起课、`/history` 记录、`/me` 我的、`/login` 登录、`/register` 注册 |
 | 公开 API | `/api/cmspro/dailydivine` | 玩法列表、额度、起课、结果回看、历史 |
 | 后台页面 | `/admin/cmspro/dailydivine` | 玩法管理、签文库、抽签记录、每日统计、应用设置 |
 | 后台 API | `/api/admin/cmspro/dailydivine` | 上述页面的 JSON 接口 |
@@ -110,7 +110,7 @@
   - 塔罗牌：三张带星纹牌背洗牌错位、扇形展开后依次翻开，并各扫过一道光
 - 结果区入场：杯筊三项与塔罗牌阵按序弹入／逐张翻出（每项间隔 0.07s）。
 - 全局微交互（一次性，≤0.5s）：首页玩法卡图标悬停上浮＋光晕（仅 `hover: hover` 设备）、起课按钮按下中心涟漪、结果标题入场扫过一道光带。
-- 公共底部导航：首页 / 我的 两项（`Views/Home/partials/bottom-nav.blade.php`，在 `Home.layouts.app` 引入，前台首页、起课页、历史页、用户中心页共用）；`position:fixed` 底部贴合、单项触控高 52px、叠加 `env(safe-area-inset-bottom)`、活动项金色高亮并在顶部显示 2px 光条；页面容器预留 56px 底部内边距避免遮挡内容，Toast 位置同步上移。当前页判定：路径含 `history` 高亮「我的」，其余高亮「首页」。
+- 公共底部导航：首页 / 记录 / 我的 三项（`Views/Home/partials/bottom-nav.blade.php`，在 `Home.layouts.app` 引入，前台首页、起课页、记录页共用；登录／注册页隐藏）；`position:fixed` 底部贴合、单项触控高 52px、叠加 `env(safe-area-inset-bottom)`、活动项金色高亮并在顶部显示 2px 光条；页面容器预留 56px 底部内边距避免遮挡内容，Toast 位置同步上移。当前页判定：路径含 `history` 高亮「记录」，`/me`、`/login`、`/register` 高亮「我的」，其余高亮「首页」。
 - 图标全部改用 Font Awesome 或汉字文案（圣／笑／阴），不使用 Unicode 卦象符号作图标。
 - 应用图标 `icon.svg`：512 视框、墨蓝圆角底 + 金属金渐变三爻（上阴、中阳、下阳）+ 双环与签头菱形，缩放到 128/48/32 仍保留识别特征。
 
@@ -129,6 +129,16 @@
 - 色板推导：`helpers.php` 的 `cmspro_dailydivine_custom_theme_palette()` 由三色推出 `--ink-2/--ink-3`（抬高卡片层）、`--paper-dim`（副文字）、`--gold-soft`、`--line`、`--stroke-a/b` 与 RGB 通道；原始三色保持用户选择。
 - 深浅判定：按相对亮度判断底色，浅色底自动追加 `data-tone-light="1"`，启用纸纤维横纹并收敛卡片阴影；前台 `<html>` 直接内联这组变量，无需额外样式表。
 - 非法/缺失配置回退：读取时统一归一化十六进制，异常值回退墨金默认色，避免前台出现不可读配色。
+
+### 前台账号与登录（1.0.3）
+
+- 三项底部导航：首页 / 记录 / 我的；「记录」指向 `/history`，「我的」指向 `/me`。
+- 应用独立页面：`/login`、`/register`、`/me`，均复用前台布局、主题与 CSS 变量；登录／注册页通过 `$hideNav` 隐藏底部导航，避免游客在登录页反复点「我的」。
+- `/me`：展示头像（无头像时显示昵称首字）、昵称、用户名、用户组、个性签名、邮箱、手机号、最近登录时间，以及累计起课／今日起课／加入时间三项统计；提供记录、账号资料、修改密码、退出登录入口。统计数据按当前 `user_id` 与 `draw_date` 聚合，不混入游客记录。
+- 游客拦截：未登录访问 `/me` 时 302 到 `/login?redirect=/cmspro/dailydivine/me`；回跳地址只接受站内相对路径（以 `/` 开头且不以 `//` 开头），防止开放重定向。登录成功或注册成功（框架注册接口自动登录）后回到该地址。
+- 认证复用框架公开接口，不改框架文件：登录 `POST /api/user/login`（账号按内容分流为 username／email／phone，携带 `remember`、按需 `captcha`）；注册 `POST /api/user/register`（用户名、邮箱／手机至少一项、密码确认，站点配置邮件时附 `email_code`）；邮箱验证码 `POST /api/user/register/email-code`；退出 `POST /api/user/logout`。
+- 验证码：登录页由 `LoginSecurityService::issueCaptcha($request, 'user')` 注入 `captcha_enabled` / `captcha_image`，仅启用时渲染，点击图片刷新 `GET /api/login-security/user`；注册页按 `mail_configured()` 决定是否显示邮箱验证码与「发送验证码」按钮（60 秒倒计时）。
+- 表单提交统一走 `Assets/js/auth.js`：CSRF 取 `meta[name=csrf-token]`，422 校验错误取 `errors` 第一项展示；登录失败后自动刷新验证码。退出登录由 `Assets/js/me.js` 二次确认后调用接口，成功回首页。
 
 ## 十、已知限制（务请知悉）
 

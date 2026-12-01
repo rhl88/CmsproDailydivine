@@ -84,4 +84,37 @@ class HomeController extends Controller
             'needLogin' => $userId <= 0,
         ]);
     }
+
+    /**
+     * 我的：当前账号信息（未登录跳转应用登录页）
+     */
+    public function me(Request $request)
+    {
+        $user = Auth::guard('web')->user();
+
+        if ($user === null) {
+            return redirect(cmspro_dailydivine_url('login') . '?redirect=' . urlencode(cmspro_dailydivine_url('me')));
+        }
+
+        $userId = (int) $user->id;
+        $today = now()->toDateString();
+
+        $stats = [
+            'total' => Record::where('user_id', $userId)->where('status', 1)->count(),
+            'today' => Record::where('user_id', $userId)->where('status', 1)->where('draw_date', $today)->count(),
+        ];
+
+        $avatar = trim((string) $user->avatar);
+        $avatarUrl = null;
+        if ($avatar !== '') {
+            $avatarUrl = preg_match('#^https?://#i', $avatar) ? $avatar : asset(ltrim($avatar, '/'));
+        }
+
+        return view('cmspro.dailydivine::Home.me', [
+            'user' => $user,
+            'stats' => $stats,
+            'avatarUrl' => $avatarUrl,
+            'siteTitle' => (string) cmspro_dailydivine_config('site_title', '每日一签'),
+        ]);
+    }
 }

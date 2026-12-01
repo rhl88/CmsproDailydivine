@@ -1,7 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Apps\CmsproDailydivine\Controllers\Home\AuthController;
 use App\Apps\CmsproDailydivine\Controllers\Home\HomeController;
+use Illuminate\Support\Facades\Route;
 
 // 首页：八种玩法入口
 Route::get('/', [HomeController::class, 'index'])->name('index');
@@ -11,3 +12,10 @@ Route::get('/method/{key}', [HomeController::class, 'method'])->name('method');
 
 // 我的签运（免登录按访客标识，登录后按账号）
 Route::get('/history', [HomeController::class, 'history'])->name('history');
+
+// 我的：当前账号信息（未登录跳转登录页）
+Route::get('/me', [HomeController::class, 'me'])->name('me');
+
+// 应用独立登录 / 注册页（认证走框架 /api/user/*）
+Route::get('/login', [AuthController::class, 'login'])->name('login');
+Route::get('/register', [AuthController::class, 'register'])->name('register');

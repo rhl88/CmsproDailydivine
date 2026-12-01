@@ -11,6 +11,7 @@ use App\Models\AdminRole;
 use App\Models\AdminUser;
 use App\Models\AppModel;
 use App\Models\ConfigItem;
+use App\Models\User;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -122,10 +123,66 @@ class PageRenderTest extends DailydivineTestCase
             ->assertSee('data-theme="ink"', false)
             ->assertSee('dd-bottomnav')
             ->assertSee('首页')
+            ->assertSee('记录')
             ->assertSee('我的');
 
         $this->get('/cmspro/dailydivine/method/qian')->assertOk();
         $this->get('/cmspro/dailydivine/history')->assertOk();
+    }
+
+    public function test_登录注册页可渲染且我的未登录跳转登录页(): void
+    {
+        $this->get('/cmspro/dailydivine/login')
+            ->assertOk()
+            ->assertSee('dd-login-form', false)
+            ->assertSee('用户名 / 邮箱 / 手机号');
+
+        $this->get('/cmspro/dailydivine/register')
+            ->assertOk()
+            ->assertSee('dd-register-form', false)
+            ->assertSee('邮箱和手机号至少填写一个');
+
+        $this->get('/cmspro/dailydivine/me')
+            ->assertRedirect('/cmspro/dailydivine/login?redirect=' . urlencode('/cmspro/dailydivine/me'));
+    }
+
+    public function test_应用登录页依赖的框架登录接口可用(): void
+    {
+        $user = User::create([
+            'username' => 'login_' . uniqid(),
+            'password' => bcrypt('password'),
+            'status' => 1,
+        ]);
+
+        $this->postJson('/api/user/login', [
+            'username' => $user->username,
+            'password' => 'password',
+        ])->assertOk()
+            ->assertJsonPath('code', 0);
+
+        $this->assertAuthenticatedAs($user, 'web');
+    }
+
+    public function test_登录后我的页展示账号信息(): void
+    {        $user = User::create([
+            'username' => 'dailydivine_' . uniqid(),
+            'password' => bcrypt('password'),
+            'nickname' => '签友',
+            'status' => 1,
+        ]);
+
+        $this->actingAs($user, 'web')
+            ->get('/cmspro/dailydivine/me')
+            ->assertOk()
+            ->assertSee('签友')
+            ->assertSee($user->username)
+            ->assertSee('累计起课')
+            ->assertSee('今日起课')
+            ->assertSee('dd-logout', false);
+
+        $this->actingAs($user, 'web')
+            ->get('/cmspro/dailydivine/login')
+            ->assertRedirect('/cmspro/dailydivine/me');
     }
 
     public function test_自定义色调输出内联变量并识别浅色底(): void
