@@ -14,6 +14,10 @@ return [
     'daily_fixed_result' => 1,
     'record_guest' => 1,
     'page_size' => 15,
-    // 前台色调风格：ink 墨金 / celadon 青瓷 / paper 宣纸 / dusk 暮蓝
+    // 前台色调风格：ink 墨金 / celadon 青瓷 / paper 宣纸 / dusk 暮蓝 / custom 自定义
     'theme' => 'ink',
+    // 自定义色调的三个基础色（theme=custom 时生效，其余变量由 helpers 推导）
+    'theme_custom_ink' => '#0e151c',
+    'theme_custom_gold' => '#c8a45c',
+    'theme_custom_paper' => '#e9e3d5',
 ];

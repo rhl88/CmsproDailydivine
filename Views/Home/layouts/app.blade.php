@@ -1,9 +1,10 @@
 @php
     $theme = (string) cmspro_dailydivine_config('theme', 'ink');
-    $theme = in_array($theme, ['ink', 'celadon', 'paper', 'dusk'], true) ? $theme : 'ink';
+    $theme = in_array($theme, ['ink', 'celadon', 'paper', 'dusk', 'custom'], true) ? $theme : 'ink';
+    $customPalette = $theme === 'custom' ? cmspro_dailydivine_custom_theme_palette() : null;
 @endphp
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="{{ $theme }}">
+<html lang="zh-CN" data-theme="{{ $theme }}"@if($customPalette && $customPalette['is_light']) data-tone-light="1"@endif @if($customPalette) style="{{ $customPalette['style'] }}"@endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">

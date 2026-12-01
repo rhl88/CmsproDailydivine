@@ -95,8 +95,69 @@
             font-size: 12px;
             line-height: 1.8;
         }
+        /* 自定义色调面板 */
+        .dd-tone-card-custom { grid-column: span 2; }
+        .dd-tone-custom {
+            display: none;
+            max-width: 620px;
+            margin: 2px 0 12px;
+            padding: 14px 14px 6px;
+            border: 1px dashed #dcdcdc;
+            border-radius: 4px;
+            background: #fcfcfc;
+        }
+        .dd-tone-custom .layui-form-item { margin-bottom: 8px; }
+        .dd-tone-custom .layui-form-label {
+            width: 56px;
+            padding: 9px 0 0;
+            text-align: left;
+        }
+        .dd-tone-custom .layui-input-inline { width: 150px; margin-left: 56px; }
+        .dd-tone-custom .layui-form-mid { margin-left: 8px; }
+        .dd-color-field { display: flex; align-items: center; gap: 6px; }
+        .dd-color-field .layui-input { flex: 1; min-width: 0; }
+        .dd-color-pick {
+            width: 38px;
+            height: 38px;
+            padding: 2px;
+            border: 1px solid #dcdcdc;
+            border-radius: 2px;
+            background: #fff;
+            cursor: pointer;
+            flex: none;
+        }
+        .dd-color-pick::-webkit-color-swatch-wrapper { padding: 1px; }
+        .dd-color-pick::-webkit-color-swatch { border: 0; border-radius: 1px; }
+        .dd-tone-preview {
+            margin: 2px 0 10px;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #0e151c;
+            color: #e9e3d5;
+            transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+        }
+        .dd-tone-preview-mark {
+            display: block;
+            font-size: 16px;
+            letter-spacing: .2em;
+        }
+        .dd-tone-preview-sub {
+            display: block;
+            margin-top: 6px;
+            font-size: 12px;
+            letter-spacing: .08em;
+            opacity: .85;
+        }
+        .dd-tone-warn {
+            display: none;
+            margin: 0 0 8px;
+            font-size: 12px;
+            color: #d9534f;
+        }
         @media (max-width: 640px) {
             .dd-tone-grid { grid-template-columns: 1fr; }
+            .dd-tone-card-custom { grid-column: span 1; }
         }
     </style>
     @include('admin.partials.permission-script')
@@ -239,6 +300,9 @@
                         <div class="layui-form-item" style="margin-bottom: 6px;">
                             <label class="layui-form-label">色调风格</label>
                             <div class="layui-input-block">
+                                @php
+                                    $customTheme = $customTheme ?? ['ink' => '#0e151c', 'gold' => '#c8a45c', 'paper' => '#e9e3d5'];
+                                @endphp
                                 <div class="dd-tone-grid">
                                     @foreach($themes as $key => $tone)
                                         <label class="dd-tone-card {{ $currentTheme === $key ? 'is-on' : '' }}" data-dd-tone="{{ $key }}">
@@ -253,7 +317,57 @@
                                             <span class="dd-tone-desc">{{ $tone['desc'] }}</span>
                                         </label>
                                     @endforeach
+                                    <label class="dd-tone-card dd-tone-card-custom {{ $currentTheme === 'custom' ? 'is-on' : '' }}" data-dd-tone="custom">
+                                        <input type="radio" name="theme" value="custom" lay-ignore @if($currentTheme === 'custom') checked @endif>
+                                        <span class="dd-tone-flag">已选</span>
+                                        <span class="dd-tone-swatches" data-dd-custom-swatches>
+                                            <span class="dd-tone-chip" data-swatch="ink" style="background: {{ $customTheme['ink'] }};"></span>
+                                            <span class="dd-tone-chip" data-swatch="gold" style="background: {{ $customTheme['gold'] }};"></span>
+                                            <span class="dd-tone-chip" data-swatch="paper" style="background: {{ $customTheme['paper'] }};"></span>
+                                        </span>
+                                        <span class="dd-tone-name">自定义</span>
+                                        <span class="dd-tone-desc">自选底色、主色与文字色，下方实时预览</span>
+                                    </label>
                                 </div>
+
+                                <div class="dd-tone-custom" id="dd-tone-custom">
+                                    <div class="layui-form-item">
+                                        <label class="layui-form-label">底色</label>
+                                        <div class="layui-input-inline">
+                                            <div class="dd-color-field">
+                                                <input type="text" id="dd-custom-ink" name="theme_custom_ink" value="{{ $customTheme['ink'] }}" class="layui-input" maxlength="7" autocomplete="off" placeholder="#0e151c">
+                                                <input type="color" class="dd-color-pick" data-color-for="ink" value="{{ $customTheme['ink'] }}" aria-label="选择底色">
+                                            </div>
+                                        </div>
+                                        <div class="layui-form-mid layui-word-aux">页面背景，深底配浅字、浅底配深字</div>
+                                    </div>
+                                    <div class="layui-form-item">
+                                        <label class="layui-form-label">主色</label>
+                                        <div class="layui-input-inline">
+                                            <div class="dd-color-field">
+                                                <input type="text" id="dd-custom-gold" name="theme_custom_gold" value="{{ $customTheme['gold'] }}" class="layui-input" maxlength="7" autocomplete="off" placeholder="#c8a45c">
+                                                <input type="color" class="dd-color-pick" data-color-for="gold" value="{{ $customTheme['gold'] }}" aria-label="选择主色">
+                                            </div>
+                                        </div>
+                                        <div class="layui-form-mid layui-word-aux">用于标题、描边、图标与选中态</div>
+                                    </div>
+                                    <div class="layui-form-item">
+                                        <label class="layui-form-label">文字色</label>
+                                        <div class="layui-input-inline">
+                                            <div class="dd-color-field">
+                                                <input type="text" id="dd-custom-paper" name="theme_custom_paper" value="{{ $customTheme['paper'] }}" class="layui-input" maxlength="7" autocomplete="off" placeholder="#e9e3d5">
+                                                <input type="color" class="dd-color-pick" data-color-for="paper" value="{{ $customTheme['paper'] }}" aria-label="选择文字色">
+                                            </div>
+                                        </div>
+                                        <div class="layui-form-mid layui-word-aux">正文与标题颜色，需与底色保持对比</div>
+                                    </div>
+                                    <div class="dd-tone-preview" id="dd-tone-preview" style="background: {{ $customTheme['ink'] }}; border-color: {{ $customTheme['gold'] }}; color: {{ $customTheme['paper'] }};">
+                                        <span class="dd-tone-preview-mark">每日一签</span>
+                                        <span class="dd-tone-preview-sub">心有所问，签有所应</span>
+                                    </div>
+                                    <div class="dd-tone-warn" id="dd-tone-warn">底色与文字色对比度偏低，阅读会比较吃力</div>
+                                </div>
+
                                 <p class="dd-tone-tip">只影响每日一签前台页面（首页、起课页、我的签运）的配色与纸感纹理，不改动后台。保存后刷新前台即可看到效果。</p>
                             </div>
                         </div>
@@ -280,6 +394,7 @@ layui.use(['form', 'layer', 'jquery', 'element'], function () {
     element.render('tab', 'dd-setting-tabs');
 
     var INT_FIELDS = ['daily_free_limit', 'extra_point_cost', 'point_type_id', 'page_size'];
+    var HEX_RE = /^#[0-9a-fA-F]{6}$/;
 
     function saveField(field) {
         INT_FIELDS.forEach(function (key) {
@@ -308,25 +423,122 @@ layui.use(['form', 'layer', 'jquery', 'element'], function () {
     form.on('submit(dd-save-quota)', function (data) { saveField(data.field); return false; });
     form.on('submit(dd-save-display)', function (data) { saveField(data.field); return false; });
     form.on('submit(dd-save-tone)', function (data) {
-        data.field.theme = $('input[name=theme]:checked').val() || 'ink';
+        var theme = $('input[name=theme]:checked').val() || 'ink';
+        data.field.theme = theme;
+
+        if (theme === 'custom') {
+            var valid = true;
+            ['ink', 'gold', 'paper'].forEach(function (key) {
+                var input = $('#dd-custom-' + key);
+                var value = $.trim(input.val() || '').toLowerCase();
+                if (!HEX_RE.test(value)) {
+                    valid = false;
+                    return;
+                }
+                input.val(value);
+                CUSTOM_COLORS[key] = value;
+                data.field['theme_custom_' + key] = value;
+            });
+            if (!valid) {
+                layer.msg('颜色需为 #RRGGBB 格式', { icon: 2 });
+                return false;
+            }
+            paintCustom();
+        } else {
+            ['ink', 'gold', 'paper'].forEach(function (key) {
+                delete data.field['theme_custom_' + key];
+            });
+        }
+
         saveField(data.field);
         return false;
     });
 
     // 色调风格：卡片选中态与 radios 同步
     var TONE_INIT = $('[data-dd-tone].is-on').data('dd-tone') || 'ink';
+    var CUSTOM_INIT = {
+        ink: '{{ $customTheme['ink'] }}',
+        gold: '{{ $customTheme['gold'] }}',
+        paper: '{{ $customTheme['paper'] }}'
+    };
+    var CUSTOM_COLORS = $.extend({}, CUSTOM_INIT);
+
+    function hexRgb(hex) {
+        return [
+            parseInt(hex.substr(1, 2), 16),
+            parseInt(hex.substr(3, 2), 16),
+            parseInt(hex.substr(5, 2), 16)
+        ];
+    }
+    function mixHex(a, b, weight) {
+        var ca = hexRgb(a), cb = hexRgb(b), out = '#';
+        for (var i = 0; i < 3; i++) {
+            var v = Math.round(ca[i] + (cb[i] - ca[i]) * weight);
+            out += (v < 16 ? '0' : '') + v.toString(16);
+        }
+        return out;
+    }
+    function luma(hex) {
+        var rgb = hexRgb(hex).map(function (c) {
+            var v = c / 255;
+            return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    }
+    function contrast(a, b) {
+        var la = luma(a), lb = luma(b);
+        return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+    }
+
+    function paintCustom() {
+        var preview = $('#dd-tone-preview');
+        preview.css({ backgroundColor: CUSTOM_COLORS.ink, borderColor: CUSTOM_COLORS.gold });
+        preview.find('.dd-tone-preview-mark').css('color', CUSTOM_COLORS.paper);
+        preview.find('.dd-tone-preview-sub').css('color', mixHex(CUSTOM_COLORS.paper, CUSTOM_COLORS.ink, 0.35));
+        $('[data-dd-custom-swatches] [data-swatch="ink"]').css('backgroundColor', CUSTOM_COLORS.ink);
+        $('[data-dd-custom-swatches] [data-swatch="gold"]').css('backgroundColor', CUSTOM_COLORS.gold);
+        $('[data-dd-custom-swatches] [data-swatch="paper"]').css('backgroundColor', CUSTOM_COLORS.paper);
+        $('#dd-tone-warn').toggle(contrast(CUSTOM_COLORS.ink, CUSTOM_COLORS.paper) < 3);
+    }
+
     function syncTone() {
         var current = $('input[name=theme]:checked').val() || 'ink';
         $('[data-dd-tone]').each(function () {
             var node = $(this);
             node.toggleClass('is-on', node.data('dd-tone') === current);
         });
+        $('#dd-tone-custom').toggle(current === 'custom');
     }
     $(document).on('click', '[data-dd-tone]', function () {
         var key = $(this).data('dd-tone');
         $('input[name=theme][value="' + key + '"]').prop('checked', true);
         syncTone();
     });
+
+    // 自定义取色：原生取色器与十六进制手输双向同步
+    ['ink', 'gold', 'paper'].forEach(function (key) {
+        var text = $('#dd-custom-' + key);
+        var pick = $('[data-color-for="' + key + '"]');
+
+        pick.on('input change', function () {
+            var value = ($(this).val() || '').toLowerCase();
+            if (!HEX_RE.test(value)) { return; }
+            CUSTOM_COLORS[key] = value;
+            text.val(value);
+            paintCustom();
+        });
+
+        text.on('input change', function () {
+            var value = $.trim($(this).val() || '').toLowerCase();
+            if (!HEX_RE.test(value)) { return; }
+            CUSTOM_COLORS[key] = value;
+            pick.val(value);
+            paintCustom();
+        });
+    });
+
+    syncTone();
+    paintCustom();
 
     // 记录初始值，供各 Tab 重置
     $('.dd-settings .layui-form').each(function () {
@@ -345,6 +557,12 @@ layui.use(['form', 'layer', 'jquery', 'element'], function () {
         });
         if (panel.attr('lay-filter') === 'dd-form-tone') {
             $('input[name=theme][value="' + TONE_INIT + '"]').prop('checked', true);
+            ['ink', 'gold', 'paper'].forEach(function (key) {
+                $('#dd-custom-' + key).val(CUSTOM_INIT[key]);
+                $('[data-color-for="' + key + '"]').val(CUSTOM_INIT[key]);
+                CUSTOM_COLORS[key] = CUSTOM_INIT[key];
+            });
+            paintCustom();
             syncTone();
         }
         form.render(null, panel.attr('lay-filter'));

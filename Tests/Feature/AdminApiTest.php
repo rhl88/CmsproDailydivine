@@ -263,6 +263,43 @@ class AdminApiTest extends DailydivineTestCase
         $this->assertSame(40001, $response->json('code'));
     }
 
+    public function test_保存自定义色调写入三色配置(): void
+    {
+        $response = $this->actingAs($this->super, 'admin')
+            ->postJson(self::BASE . '/settings/save', [
+                'theme' => 'custom',
+                'theme_custom_ink' => '#EFE7D6',
+                'theme_custom_gold' => '#9a7a3f',
+                'theme_custom_paper' => '#302b23',
+            ]);
+
+        $response->assertOk()->assertJsonPath('code', 0);
+        $this->assertSame('custom', (string) ConfigItem::where('code', 'app_cmspro_dailydivine_theme')->value('value'));
+        $this->assertSame('#EFE7D6', (string) ConfigItem::where('code', 'app_cmspro_dailydivine_theme_custom_ink')->value('value'));
+        $this->assertSame('#9a7a3f', (string) ConfigItem::where('code', 'app_cmspro_dailydivine_theme_custom_gold')->value('value'));
+    }
+
+    public function test_自定义色调缺少颜色返回40001(): void
+    {
+        $response = $this->actingAs($this->super, 'admin')
+            ->postJson(self::BASE . '/settings/save', ['theme' => 'custom']);
+
+        $this->assertSame(40001, $response->json('code'));
+    }
+
+    public function test_自定义色调颜色格式非法返回40001(): void
+    {
+        $response = $this->actingAs($this->super, 'admin')
+            ->postJson(self::BASE . '/settings/save', [
+                'theme' => 'custom',
+                'theme_custom_ink' => 'red',
+                'theme_custom_gold' => '#9a7a3f',
+                'theme_custom_paper' => '#302b23',
+            ]);
+
+        $this->assertSame(40001, $response->json('code'));
+    }
+
     public function test_保存设置非法值返回40001(): void
     {
         $response = $this->actingAs($this->super, 'admin')

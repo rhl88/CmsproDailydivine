@@ -59,6 +59,7 @@ class SettingController extends Controller
             'settings' => $settings,
             'themes' => self::THEMES,
             'currentTheme' => array_key_exists($current, self::THEMES) ? $current : 'ink',
+            'customTheme' => cmspro_dailydivine_custom_theme(),
             'pointsInstalled' => $pointsInstalled,
             'pointsEnabled' => $pointsEnabled,
             'pointTypes' => $pointTypes,
@@ -124,7 +125,10 @@ class SettingController extends Controller
             'daily_fixed_result' => ['nullable', 'integer', 'in:0,1'],
             'record_guest' => ['nullable', 'integer', 'in:0,1'],
             'page_size' => ['nullable', 'integer', 'min:1', 'max:100'],
-            'theme' => ['nullable', 'string', 'in:ink,celadon,paper,dusk'],
+            'theme' => ['nullable', 'string', 'in:ink,celadon,paper,dusk,custom'],
+            'theme_custom_ink' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'theme_custom_gold' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'theme_custom_paper' => ['nullable', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
         ];
 
         // 积分应用已安装（类型表存在）时，所选类型必须真实存在；未安装则跳过该规则
@@ -138,6 +142,14 @@ class SettingController extends Controller
         }
 
         $data = $validator->validated();
+
+        if (($data['theme'] ?? null) === 'custom') {
+            foreach (['ink', 'gold', 'paper'] as $key) {
+                if (empty($data['theme_custom_' . $key])) {
+                    return ApiResponse::error(40001, '自定义色调需要同时设置底色、主色和文字色');
+                }
+            }
+        }
         foreach ($data as $name => $value) {
             $this->saveItem($name, (string) $value);
         }

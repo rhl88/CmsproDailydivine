@@ -10,6 +10,7 @@ use App\Enums\Status;
 use App\Models\AdminRole;
 use App\Models\AdminUser;
 use App\Models\AppModel;
+use App\Models\ConfigItem;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -74,6 +75,8 @@ class PageRenderTest extends DailydivineTestCase
             ->assertSee('色调风格')
             ->assertSee('dd-tone-grid')
             ->assertSee('宣纸')
+            ->assertSee('自定义')
+            ->assertSee('dd-custom-ink')
             ->assertSee('未安装积分应用');
     }
 
@@ -123,6 +126,28 @@ class PageRenderTest extends DailydivineTestCase
 
         $this->get('/cmspro/dailydivine/method/qian')->assertOk();
         $this->get('/cmspro/dailydivine/history')->assertOk();
+    }
+
+    public function test_自定义色调输出内联变量并识别浅色底(): void
+    {
+        $values = [
+            'theme' => 'custom',
+            'theme_custom_ink' => '#efe7d6',
+            'theme_custom_gold' => '#9a7a3f',
+            'theme_custom_paper' => '#302b23',
+        ];
+        foreach ($values as $name => $value) {
+            ConfigItem::where('code', 'app_cmspro_dailydivine_' . $name)->update(['value' => $value]);
+        }
+        cmspro_dailydivine_forget_config_cache();
+
+        $this->get('/cmspro/dailydivine')
+            ->assertOk()
+            ->assertSee('data-theme="custom"', false)
+            ->assertSee('data-tone-light="1"', false)
+            ->assertSee('--ink:#efe7d6', false)
+            ->assertSee('--gold:#9a7a3f', false)
+            ->assertSee('--paper:#302b23', false);
     }
 
     public function test_用户中心页面可渲染(): void

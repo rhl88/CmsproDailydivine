@@ -154,7 +154,28 @@
                     "title": "前台色调风格",
                     "type": "select",
                     "value": "ink",
-                    "tips": "只影响每日一签前台配色：ink墨金 / celadon青瓷 / paper宣纸 / dusk暮蓝"
+                    "tips": "只影响每日一签前台配色：ink墨金 / celadon青瓷 / paper宣纸 / dusk暮蓝 / custom自定义"
+                },
+                {
+                    "name": "theme_custom_ink",
+                    "title": "自定义-底色",
+                    "type": "text",
+                    "value": "#0e151c",
+                    "tips": "theme=custom 时生效，#RRGGBB 格式；深底配浅字、浅底配深字"
+                },
+                {
+                    "name": "theme_custom_gold",
+                    "title": "自定义-主色",
+                    "type": "text",
+                    "value": "#c8a45c",
+                    "tips": "theme=custom 时生效，用于文字高亮、描边、图标与勾选态"
+                },
+                {
+                    "name": "theme_custom_paper",
+                    "title": "自定义-文字色",
+                    "type": "text",
+                    "value": "#e9e3d5",
+                    "tips": "theme=custom 时生效，正文与标题色，需与底色保持对比"
                 }
             ]
         }

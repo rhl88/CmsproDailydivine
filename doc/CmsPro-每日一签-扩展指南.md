@@ -93,6 +93,7 @@ $outcome = $draw->draw($method, $userId, $visitorId, $ip, $input);
 - 新增配置项写进 `manifest.json` 的 `config_groups`，安装／升级会三向同步到 `config_items`。
 - 新增色调风格（1.0.2）：在 `SettingController::THEMES` 加一条（名称／描述／三色色块），`Assets/css/app.css` 追加 `html[data-theme="你的key"] { … }` 覆盖变量组（`--ink*`、`--gold*`、`--paper*`、`--jade*`、`--line`、`--stroke-a/b` 及 `--*-rgb`），同时把新 key 加进 `update()` 的 `theme` 校验白名单与前台布局的 `data-theme` 白名单；后台设置页的色块与文案由 `THEMES` 自动渲染。
 - 积分类型下拉（1.0.2）：`SettingController::pointsContext()` 通过 `apps` 表判断积分应用安装状态、`cmspro_dailydivine_app_enabled('points')` 判断启用状态，再读 `app_points_types` 生成选项；积分应用若调整类型表结构，只需同步该方法。保存时当 `app_points_types` 表存在，会追加 `exists` 校验。
+- 自定义色调（1.0.2）：三色存 `theme_custom_ink/gold/paper`，由 `helpers.php` 的 `cmspro_dailydivine_custom_theme_palette()` 推导其余变量并在 `<html>` 内联输出；若要增加可调色（如朱砂印色、玉色），需同时改该方法、`Config/dailydivine.php`、manifest、设置页表单与保存校验。
 
 ## 四、扩展方向与落点
 
