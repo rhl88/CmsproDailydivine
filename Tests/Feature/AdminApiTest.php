@@ -10,6 +10,9 @@ use App\Enums\Status;
 use App\Models\AdminRole;
 use App\Models\AdminUser;
 use App\Models\ConfigItem;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * 后台 API：权限、错误码、列表结构与写接口校验
@@ -234,6 +237,28 @@ class AdminApiTest extends DailydivineTestCase
     {
         $response = $this->actingAs($this->super, 'admin')
             ->postJson(self::BASE . '/settings/save', ['theme' => 'neon']);
+
+        $this->assertSame(40001, $response->json('code'));
+    }
+
+    public function test_积分类型不存在时保存返回40001(): void
+    {
+        Schema::create('app_points_types', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('name', 30);
+            $table->string('code', 20)->unique();
+            $table->string('unit', 10);
+            $table->integer('sort')->default(0);
+            $table->unsignedTinyInteger('status')->default(1);
+            $table->timestamp('create_time')->nullable();
+            $table->timestamp('update_time')->nullable();
+        });
+        DB::table('app_points_types')->insert([
+            ['id' => 1, 'name' => '基础积分', 'code' => 'base', 'unit' => '分', 'sort' => 0, 'status' => 1],
+        ]);
+
+        $response = $this->actingAs($this->super, 'admin')
+            ->postJson(self::BASE . '/settings/save', ['point_type_id' => 99]);
 
         $this->assertSame(40001, $response->json('code'));
     }

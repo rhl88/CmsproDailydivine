@@ -5,9 +5,14 @@ namespace App\Apps\CmsproDailydivine\Tests\Feature;
 use App\Apps\CmsproDailydivine\Models\Method;
 use App\Apps\CmsproDailydivine\Models\Text;
 use App\Apps\CmsproDailydivine\Tests\DailydivineTestCase;
+use App\Enums\AppStatus;
 use App\Enums\Status;
 use App\Models\AdminRole;
 use App\Models\AdminUser;
+use App\Models\AppModel;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * 页面渲染冒烟：三端视图可正常出页面（Blade 语法、局部视图、命名空间）
@@ -68,7 +73,43 @@ class PageRenderTest extends DailydivineTestCase
             ->assertOk()
             ->assertSee('色调风格')
             ->assertSee('dd-tone-grid')
-            ->assertSee('宣纸');
+            ->assertSee('宣纸')
+            ->assertSee('未安装积分应用');
+    }
+
+    public function test_积分类型下拉读取积分应用类型(): void
+    {
+        Schema::create('app_points_types', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('name', 30);
+            $table->string('code', 20)->unique();
+            $table->string('unit', 10);
+            $table->integer('sort')->default(0);
+            $table->unsignedTinyInteger('status')->default(1);
+            $table->timestamp('create_time')->nullable();
+            $table->timestamp('update_time')->nullable();
+        });
+
+        DB::table('app_points_types')->insert([
+            ['id' => 1, 'name' => '基础积分', 'code' => 'base', 'unit' => '分', 'sort' => 0, 'status' => 1],
+            ['id' => 2, 'name' => '活动积分', 'code' => 'event', 'unit' => '分', 'sort' => 1, 'status' => 0],
+        ]);
+
+        AppModel::create([
+            'app_id' => 'points',
+            'name' => '积分',
+            'version' => '1.0.0',
+            'path' => 'app/Apps/Points',
+            'status' => AppStatus::ENABLED,
+        ]);
+
+        $this->actingAs($this->admin, 'admin')
+            ->get('/admin/cmspro/dailydivine/settings')
+            ->assertOk()
+            ->assertSee('基础积分')
+            ->assertSee('活动积分')
+            ->assertSee('已停用')
+            ->assertDontSee('未安装积分应用');
     }
 
     public function test_前台页面全部可渲染(): void

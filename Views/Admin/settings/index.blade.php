@@ -157,6 +157,14 @@
 
                 <div class="layui-tab-item">
                     <div class="layui-form" lay-filter="dd-form-quota" autocomplete="off">
+                        @php
+                            $pointTypes = $pointTypes ?? [];
+                            $pointsInstalled = $pointsInstalled ?? false;
+                            $pointsEnabled = $pointsEnabled ?? false;
+                            $currentTypeId = (string) $val('point_type_id', '1');
+                            $typeIds = array_map(function ($type) { return (string) $type['id']; }, $pointTypes);
+                            $hasCurrentType = in_array($currentTypeId, $typeIds, true);
+                        @endphp
                         <div class="layui-form-item">
                             <label class="layui-form-label">免费次数</label>
                             <div class="layui-input-inline">
@@ -176,9 +184,30 @@
                         <div class="layui-form-item">
                             <label class="layui-form-label">积分类型</label>
                             <div class="layui-input-inline">
-                                <input type="number" name="point_type_id" value="{{ $val('point_type_id', '1') }}" min="1" class="layui-input">
+                                @if($pointsInstalled && count($pointTypes))
+                                    <select name="point_type_id" lay-filter="dd-point-type">
+                                        @foreach($pointTypes as $type)
+                                            <option value="{{ $type['id'] }}" @if((string) $type['id'] === $currentTypeId) selected @endif>{{ $type['name'] }}（{{ $type['unit'] }}）@if(!$type['enabled']) · 已停用@endif</option>
+                                        @endforeach
+                                        @if(!$hasCurrentType)
+                                            <option value="{{ $currentTypeId }}" selected>{{ $currentTypeId }}（未找到对应类型）</option>
+                                        @endif
+                                    </select>
+                                @else
+                                    <input type="text" class="layui-input layui-disabled" disabled value="{{ $pointsInstalled ? '暂无积分类型' : '未安装积分应用' }}">
+                                @endif
                             </div>
-                            <div class="layui-form-mid layui-word-aux">对应积分应用中的积分类型，默认类型通常为 1</div>
+                            <div class="layui-form-mid layui-word-aux">
+                                @if(!$pointsInstalled)
+                                    积分应用未安装，续签不会扣积分；安装并启用积分应用后，这里会自动列出可用类型。
+                                @elseif(!$pointsEnabled)
+                                    积分应用已安装但未启用，续签扣积分暂不可用；启用后本设置才会生效。
+                                @elseif(!count($pointTypes))
+                                    积分应用暂无积分类型，请先到积分应用后台创建类型。
+                                @else
+                                    续签时按所选类型扣除积分，建议只选启用中的类型。
+                                @endif
+                            </div>
                         </div>
 
                         <div class="dd-bottom-bar">

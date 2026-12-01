@@ -4,10 +4,13 @@ namespace App\Apps\CmsproDailydivine\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Responses\ApiResponse;
+use App\Models\AppModel;
 use App\Models\ConfigGroup;
 use App\Models\ConfigItem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
 
 /**
@@ -50,12 +53,60 @@ class SettingController extends Controller
     {
         $settings = $this->readSettings();
         $current = (string) ($settings['theme'] ?? 'ink');
+        [$pointsInstalled, $pointsEnabled, $pointTypes] = $this->pointsContext();
 
         return view('cmspro.dailydivine::Admin.settings.index', [
             'settings' => $settings,
             'themes' => self::THEMES,
             'currentTheme' => array_key_exists($current, self::THEMES) ? $current : 'ink',
+            'pointsInstalled' => $pointsInstalled,
+            'pointsEnabled' => $pointsEnabled,
+            'pointTypes' => $pointTypes,
         ]);
+    }
+
+    /**
+     * 积分应用与积分类型上下文
+     *
+     * - 安装状态读框架 apps 表；启用状态复用 cmspro_dailydivine_app_enabled()
+     * - 类型列表直接读 app_points_types（积分应用未安装时表不存在，静默返回空列表）
+     *
+     * @return array{0: bool, 1: bool, 2: array<int, array{id:int,name:string,unit:string,enabled:bool}>}
+     */
+    protected function pointsContext(): array
+    {
+        $installed = false;
+        $enabled = false;
+
+        try {
+            $installed = AppModel::where('app_id', 'points')->exists();
+            $enabled = cmspro_dailydivine_app_enabled('points');
+        } catch (\Throwable $e) {
+            // 应用表不可用时按未安装处理
+        }
+
+        $types = [];
+        if (Schema::hasTable('app_points_types')) {
+            try {
+                $rows = DB::table('app_points_types')
+                    ->orderBy('sort')
+                    ->orderBy('id')
+                    ->get(['id', 'name', 'unit', 'status']);
+
+                foreach ($rows as $row) {
+                    $types[] = [
+                        'id' => (int) $row->id,
+                        'name' => (string) $row->name,
+                        'unit' => (string) $row->unit,
+                        'enabled' => (int) $row->status === 1,
+                    ];
+                }
+            } catch (\Throwable $e) {
+                $types = [];
+            }
+        }
+
+        return [$installed, $enabled, $types];
     }
 
     public function getSettings()
@@ -65,7 +116,7 @@ class SettingController extends Controller
 
     public function update(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        $rules = [
             'site_title' => ['nullable', 'string', 'max:50'],
             'daily_free_limit' => ['nullable', 'integer', 'min:0', 'max:100'],
             'extra_point_cost' => ['nullable', 'integer', 'min:0', 'max:10000'],
@@ -74,7 +125,14 @@ class SettingController extends Controller
             'record_guest' => ['nullable', 'integer', 'in:0,1'],
             'page_size' => ['nullable', 'integer', 'min:1', 'max:100'],
             'theme' => ['nullable', 'string', 'in:ink,celadon,paper,dusk'],
-        ]);
+        ];
+
+        // 积分应用已安装（类型表存在）时，所选类型必须真实存在；未安装则跳过该规则
+        if (Schema::hasTable('app_points_types')) {
+            $rules['point_type_id'][] = 'exists:app_points_types,id';
+        }
+
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             return ApiResponse::error(40001, (string) $validator->errors()->first());
         }
