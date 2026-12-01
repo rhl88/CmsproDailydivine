@@ -2,7 +2,7 @@
     "id": "cmspro.dailydivine",
     "name": "每日一签",
     "description": "每日一签：内置周易卦签、数字卦、抽签、小六壬、梅花易数、六爻、掷杯筊、塔罗牌八种卜卦玩法。支持每日免费起课、积分续签、签文库后台维护、抽签记录与每日统计。",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "author": "CmsPro",
     "author_url": "https://www.cmspro.cn",
     "icon": "fa fa-magic",
@@ -97,7 +97,8 @@
         "/cmspro/dailydivine/history": "我的签运",
         "/cmspro/dailydivine/me": "我的账号",
         "/cmspro/dailydivine/login": "应用登录页",
-        "/cmspro/dailydivine/register": "应用注册页"
+        "/cmspro/dailydivine/register": "应用注册页",
+        "/cmspro/dailydivine/password": "应用修改密码页"
     },
     "config_groups": [
         {

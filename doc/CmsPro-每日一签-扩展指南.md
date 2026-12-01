@@ -23,14 +23,14 @@ CmsproDailydivine/
 │   └── VisitorResolver.php       # 访客标识
 ├── Controllers/
 │   ├── Admin/                    # 玩法、签文、记录、统计、设置
-│   ├── Home/                     # 首页、起课页、记录、我的、登录、注册
+│   ├── Home/                     # 首页、起课页、记录、我的、登录、注册、修改密码
 │   ├── HomeApi/                  # 公开 API
 │   └── User/                     # 用户中心入口
 ├── Routes/                       # admin / admin-api / home / home-api / user
 ├── Views/
 │   ├── Admin/                    # 5 个后台页面 + 2 个表单页
-│   └── Home/                     # H5 布局与页面（含 login / register / me）
-├── Assets/                       # css/app.css、js/app.js、js/auth.js、js/me.js（安装时发布到 public/apps/cmspro.dailydivine）
+│   └── Home/                     # H5 布局与页面（含 login / register / password / me）
+├── Assets/                       # css/app.css、js/app.js、js/auth.js、js/password.js、js/me.js（安装时发布到 public/apps/cmspro.dailydivine）
 ├── Data/                         # 内置内容（methods.json + 各玩法 json）
 ├── Tests/                        # 应用级测试（basis + 3 个 Feature）
 └── doc/                          # 本文档三件套
@@ -94,7 +94,7 @@ $outcome = $draw->draw($method, $userId, $visitorId, $ip, $input);
 - 新增色调风格（1.0.2）：在 `SettingController::THEMES` 加一条（名称／描述／三色色块），`Assets/css/app.css` 追加 `html[data-theme="你的key"] { … }` 覆盖变量组（`--ink*`、`--gold*`、`--paper*`、`--jade*`、`--line`、`--stroke-a/b` 及 `--*-rgb`），同时把新 key 加进 `update()` 的 `theme` 校验白名单与前台布局的 `data-theme` 白名单；后台设置页的色块与文案由 `THEMES` 自动渲染。
 - 积分类型下拉（1.0.2）：`SettingController::pointsContext()` 通过 `apps` 表判断积分应用安装状态、`cmspro_dailydivine_app_enabled('points')` 判断启用状态，再读 `app_points_types` 生成选项；积分应用若调整类型表结构，只需同步该方法。保存时当 `app_points_types` 表存在，会追加 `exists` 校验。
 - 自定义色调（1.0.2）：三色存 `theme_custom_ink/gold/paper`，由 `helpers.php` 的 `cmspro_dailydivine_custom_theme_palette()` 推导其余变量并在 `<html>` 内联输出；若要增加可调色（如朱砂印色、玉色），需同时改该方法、`Config/dailydivine.php`、manifest、设置页表单与保存校验。
-- 前台账号入口（1.0.4）：`Routes/home.php` 注册 `/me`、`/login`、`/register`；登录复用框架 `POST /api/user/login`、退出 `POST /api/user/logout`。注册页「手机注册（默认）/ 邮箱注册」双 Tab，验证码发送调用统一登录 `POST /api/cmspro/sso/auth/phone/code`、`POST /api/cmspro/sso/auth/email/code`；注册提交走本应用 `POST /api/cmspro/dailydivine/auth/register/phone`、`POST /api/cmspro/dailydivine/auth/register/email`，由 `Controllers/HomeApi/AuthController.php` 调用统一登录验证码登录能力建号后写入密码。统一登录未安装／未启用或通道未开启时，`cmspro_dailydivine_sso_context()` 返回对应状态，注册页与后台「依赖应用」Tab 据此提示；要新增注册字段，同步 `Views/Home/register.blade.php`、`Assets/js/auth.js`、`Controllers/HomeApi/AuthController.php` 三处。要改账号页展示字段，改 `Views/Home/me.blade.php` 与 `HomeController::me()`。
+- 前台账号入口（1.0.5）：`Routes/home.php` 注册 `/me`、`/login`、`/register`、`/password`；登录复用框架 `POST /api/user/login`、退出 `POST /api/user/logout`。注册页「手机注册（默认）/ 邮箱注册」双 Tab，验证码发送调用统一登录 `POST /api/cmspro/sso/auth/phone/code`、`POST /api/cmspro/sso/auth/email/code`；注册提交走本应用 `POST /api/cmspro/dailydivine/auth/register/phone`、`POST /api/cmspro/dailydivine/auth/register/email`，由 `Controllers/HomeApi/AuthController.php` 调用统一登录验证码登录能力建号后写入密码。`/password` 为应用独立修改密码页，提交 `PUT /api/cmspro/dailydivine/auth/password`，由同一控制器校验原密码并更新；`/me` 的账号操作已移除框架「账号资料」，只保留查看记录、修改密码与退出。统一登录未安装／未启用或通道未开启时，`cmspro_dailydivine_sso_context()` 返回对应状态，注册页与后台「依赖应用」Tab 据此提示；要新增注册字段，同步 `Views/Home/register.blade.php`、`Assets/js/auth.js`、`Controllers/HomeApi/AuthController.php` 三处。要改账号页展示字段，改 `Views/Home/me.blade.php` 与 `HomeController::me()`；要改修改密码交互，同步 `Views/Home/password.blade.php`、`Assets/js/password.js` 与 `Controllers/HomeApi/AuthController::changePassword()`。
 - 新增前台页面时，若不想显示底部导航，在视图 `@extends` 后设置 `@php($hideNav = true)`；导航高亮判定集中在 `Views/Home/partials/bottom-nav.blade.php`，新增页面路径需同步该处。
 
 ## 四、扩展方向与落点
@@ -129,7 +129,8 @@ php artisan test app/Apps/CmsproDailydivine/Tests
 
 - `DivinationServiceTest`：八玩法均可起课、同种子结果一致、64 卦爻线唯一、数字卦定卦、小六壬落宫、杯筊三掷、塔罗三张不重复、指定签号命中。
 - `DrawServiceTest`：游客首签免费落库、额度用尽拒绝、每日固定回放、访客额度独立、玩法额度独立、扣分失败不落库。
-- `DivineApiTest`：玩法列表、起课、额度用尽提示、未知玩法、访客记录隔离、额度查询。
+- `DivineApiTest`：玩法列表、起课、额度用尽提示、未知玩法、访客记录隔离、额度查询、注册接口依赖与建号、修改密码鉴权与原密码校验。
 - `AdminApiTest`：设置保存写回、非法值 40001、色调风格保存与旧库补建、非法主题拒绝。
+- `PageRenderTest`：前后台页面渲染、登录/注册/修改密码页游客跳转、我的页账号操作入口。
 
 未覆盖：真实积分扣减（依赖 `points` 应用表与启用状态，测试环境以「积分应用未启用」分支代替验证）；后台页面的人工交互。

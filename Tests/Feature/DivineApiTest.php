@@ -235,6 +235,55 @@ class DivineApiTest extends DailydivineTestCase
         }
     }
 
+    public function test_修改密码需要登录(): void
+    {
+        $this->putJson('/api/cmspro/dailydivine/auth/password', [
+            'old_password' => 'password',
+            'password' => 'newsecret',
+            'password_confirmation' => 'newsecret',
+        ])->assertStatus(401)->assertJsonPath('code', 40003);
+    }
+
+    public function test_修改密码校验原密码并写入新密码(): void
+    {
+        $user = User::create([
+            'username' => 'pwd_' . uniqid(),
+            'password' => bcrypt('password'),
+            'status' => 1,
+        ]);
+
+        $this->actingAs($user, 'web')
+            ->putJson('/api/cmspro/dailydivine/auth/password', [
+                'old_password' => 'password',
+                'password' => 'newsecret',
+                'password_confirmation' => 'newsecret',
+            ])
+            ->assertOk()
+            ->assertJsonPath('code', 0)
+            ->assertJsonPath('message', '密码修改成功');
+
+        $this->assertTrue(Hash::check('newsecret', $user->fresh()->password));
+    }
+
+    public function test_修改密码原密码错误返回40001(): void
+    {
+        $user = User::create([
+            'username' => 'pwd_wrong_' . uniqid(),
+            'password' => bcrypt('password'),
+            'status' => 1,
+        ]);
+
+        $this->actingAs($user, 'web')
+            ->putJson('/api/cmspro/dailydivine/auth/password', [
+                'old_password' => 'wrong-password',
+                'password' => 'newsecret',
+                'password_confirmation' => 'newsecret',
+            ])
+            ->assertOk()
+            ->assertJsonPath('code', 40001)
+            ->assertJsonPath('message', '原密码错误');
+    }
+
     private function enableSso(): void
     {
         AppModel::create([

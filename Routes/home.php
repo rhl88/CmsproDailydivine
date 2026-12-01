@@ -16,6 +16,7 @@ Route::get('/history', [HomeController::class, 'history'])->name('history');
 // 我的：当前账号信息（未登录跳转登录页）
 Route::get('/me', [HomeController::class, 'me'])->name('me');
 
-// 应用独立登录 / 注册页（认证走框架 /api/user/*）
+// 应用独立登录 / 注册 / 修改密码页（登录复用框架 API，修改密码走本应用接口）
 Route::get('/login', [AuthController::class, 'login'])->name('login');
 Route::get('/register', [AuthController::class, 'register'])->name('register');
+Route::get('/password', [AuthController::class, 'password'])->name('password');

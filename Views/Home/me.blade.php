@@ -64,8 +64,7 @@
 
     <div class="dd-me-actions">
         <a class="dd-btn dd-btn-ghost" href="{{ cmspro_dailydivine_url('history') }}">查看我的记录</a>
-        <a class="dd-btn dd-btn-ghost" href="{{ url('/user/account') }}">账号资料</a>
-        <a class="dd-btn dd-btn-ghost" href="{{ url('/user/account/password') }}">修改密码</a>
+        <a class="dd-btn dd-btn-ghost" href="{{ cmspro_dailydivine_url('password') }}">修改密码</a>
         <button class="dd-btn dd-btn-ghost" type="button" id="dd-logout">退出登录</button>
     </div>
 </div>

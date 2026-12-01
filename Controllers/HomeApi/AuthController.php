@@ -77,6 +77,37 @@ class AuthController extends Controller
     }
 
     /**
+     * 修改当前登录账号密码（原密码校验 + 新密码确认）
+     */
+    public function changePassword(Request $request)
+    {
+        $user = Auth::guard('web')->user();
+        if ($user === null) {
+            return response()->json(ApiResponse::error(40003, '请先登录'), 401);
+        }
+
+        $validated = $request->validate([
+            'old_password' => 'required|string|max:100',
+            'password' => 'required|string|min:6|max:20|confirmed',
+        ], [
+            'old_password.required' => '请输入原密码',
+            'password.required' => '请输入新密码',
+            'password.min' => '密码至少 6 位',
+            'password.max' => '密码最多 20 位',
+            'password.confirmed' => '两次输入的新密码不一致',
+        ]);
+
+        if (! Hash::check($validated['old_password'], $user->password)) {
+            return ApiResponse::error(40001, '原密码错误');
+        }
+
+        $user->password = Hash::make($validated['password']);
+        $user->save();
+
+        return ApiResponse::success(null, '密码修改成功');
+    }
+
+    /**
      * 调用统一登录验证验证码并创建账号，再写入密码
      */
     protected function registerWithSso(Request $request, string $channel, string $password)

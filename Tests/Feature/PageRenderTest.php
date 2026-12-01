@@ -152,6 +152,9 @@ class PageRenderTest extends DailydivineTestCase
 
         $this->get('/cmspro/dailydivine/me')
             ->assertRedirect('/cmspro/dailydivine/login?redirect=' . urlencode('/cmspro/dailydivine/me'));
+
+        $this->get('/cmspro/dailydivine/password')
+            ->assertRedirect('/cmspro/dailydivine/login?redirect=' . urlencode('/cmspro/dailydivine/password'));
     }
 
     public function test_应用登录页依赖的框架登录接口可用(): void
@@ -186,7 +189,15 @@ class PageRenderTest extends DailydivineTestCase
             ->assertSee($user->username)
             ->assertSee('累计起课')
             ->assertSee('今日起课')
+            ->assertSee('/cmspro/dailydivine/password')
+            ->assertDontSee('账号资料')
             ->assertSee('dd-logout', false);
+
+        $this->actingAs($user, 'web')
+            ->get('/cmspro/dailydivine/password')
+            ->assertOk()
+            ->assertSee('dd-password-form', false)
+            ->assertDontSee('dd-bottomnav');
 
         $this->actingAs($user, 'web')
             ->get('/cmspro/dailydivine/login')

@@ -3,7 +3,7 @@
 CmsPro 应用商店应用：内置周易卦签、数字卦、抽签、小六壬、梅花易数、六爻、掷杯筊、塔罗牌八种卜卦玩法，面向 C 端访客免登录起课，登录后可按积分续签并沉淀个人签运记录。
 
 - 应用标识：`cmspro.dailydivine`
-- 当前版本：`1.0.4`
+- 当前版本：`1.0.5`
 - 官方地址：<https://www.cmspro.cn/apps/cmspro.dailydivine>
 - 依赖应用：`points`（积分应用，仅在超出免费次数续签时使用）、`cmspro.sso`（统一登录，提供注册用手机／邮箱验证码）
 - 运行要求：PHP >= 8.3、CmsPro >= 5.0.0
@@ -27,9 +27,11 @@ CmsPro 应用商店应用：内置周易卦签、数字卦、抽签、小六壬�
 
 后台「额度与积分」中的「积分类型」为下拉单选，选项读取积分应用已创建的积分类型（标注停用状态）；积分应用未安装时字段禁用并给出提示。
 
-## 前台导航与账号（1.0.3）
+## 前台导航与账号（1.0.5）
 
 前台底部导航为三项：**首页 / 记录 / 我的**。「记录」指向 `/history`；「我的」指向应用自己的账号页 `/me`，展示当前前台账号的头像、昵称、用户组、邮箱／手机、累计与今日起课数。登录页与注册页均落在应用目录内：登录调用框架公开接口 `/api/user/login`；注册页改为「手机注册（默认）/ 邮箱注册」双 Tab，验证码由「统一登录」（`cmspro.sso`）提供，本应用只负责校验后建号并写入密码。
+
+「我的」页的账号操作只保留「查看我的记录 / 修改密码 / 退出登录」，已移除框架「账号资料」入口。修改密码使用应用独立页 `/cmspro/dailydivine/password`，提交到 `PUT /api/cmspro/dailydivine/auth/password`，由本应用校验原密码并写入新密码，不跳转框架用户中心。
 
 ## 注册方式（1.0.4）
 
@@ -54,7 +56,7 @@ CmsPro 应用商店应用：内置周易卦签、数字卦、抽签、小六壬�
 
 | 终端 | 路径 |
 | --- | --- |
-| 前台 H5 | `/cmspro/dailydivine`（首页）、`/cmspro/dailydivine/method/{key}`（起课）、`/cmspro/dailydivine/history`（记录）、`/cmspro/dailydivine/me`（我的）、`/cmspro/dailydivine/login`（登录）、`/cmspro/dailydivine/register`（注册） |
+| 前台 H5 | `/cmspro/dailydivine`（首页）、`/cmspro/dailydivine/method/{key}`（起课）、`/cmspro/dailydivine/history`（记录）、`/cmspro/dailydivine/me`（我的）、`/cmspro/dailydivine/login`（登录）、`/cmspro/dailydivine/register`（注册）、`/cmspro/dailydivine/password`（修改密码） |
 | 公开 API | `/api/cmspro/dailydivine` |
 | 后台页面 | `/admin/cmspro/dailydivine`（玩法、签文库、记录、统计、设置） |
 | 后台 API | `/api/admin/cmspro/dailydivine`（按 5 个权限码分组鉴权） |

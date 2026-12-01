@@ -43,6 +43,18 @@ class AuthController extends Controller
     }
 
     /**
+     * 修改密码页（应用独立页面，提交走本应用 API）
+     */
+    public function password(Request $request)
+    {
+        if (! Auth::guard('web')->check()) {
+            return redirect(cmspro_dailydivine_url('login') . '?redirect=' . urlencode(cmspro_dailydivine_url('password')));
+        }
+
+        return view('cmspro.dailydivine::Home.password');
+    }
+
+    /**
      * 解析回跳地址，仅允许站内相对路径，避免开放重定向
      */
     protected function redirectTarget(Request $request): string

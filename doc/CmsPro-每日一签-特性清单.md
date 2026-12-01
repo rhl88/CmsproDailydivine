@@ -2,7 +2,7 @@
 
 > 应用标识：`cmspro.dailydivine`
 > 目录：`app/Apps/CmsproDailydivine`
-> 当前版本：1.0.4
+> 当前版本：1.0.5
 > 依赖：`points`（积分应用，超出免费次数续签时使用）、`cmspro.sso`（统一登录，提供注册用手机／邮箱验证码）
 
 ## 一、应用定位
@@ -65,7 +65,7 @@
 
 | 终端 | 路径 | 说明 |
 | --- | --- | --- |
-| 前台 H5 | `/cmspro/dailydivine` | 首页、`/method/{key}` 起课、`/history` 记录、`/me` 我的、`/login` 登录、`/register` 注册 |
+| 前台 H5 | `/cmspro/dailydivine` | 首页、`/method/{key}` 起课、`/history` 记录、`/me` 我的、`/login` 登录、`/register` 注册、`/password` 修改密码 |
 | 公开 API | `/api/cmspro/dailydivine` | 玩法列表、额度、起课、结果回看、历史 |
 | 后台页面 | `/admin/cmspro/dailydivine` | 玩法管理、签文库、抽签记录、每日统计、应用设置 |
 | 后台 API | `/api/admin/cmspro/dailydivine` | 上述页面的 JSON 接口 |
@@ -130,13 +130,14 @@
 - 深浅判定：按相对亮度判断底色，浅色底自动追加 `data-tone-light="1"`，启用纸纤维横纹并收敛卡片阴影；前台 `<html>` 直接内联这组变量，无需额外样式表。
 - 非法/缺失配置回退：读取时统一归一化十六进制，异常值回退墨金默认色，避免前台出现不可读配色。
 
-### 前台账号与登录（1.0.4）
+### 前台账号与登录（1.0.5）
 
 - 三项底部导航：首页 / 记录 / 我的；「记录」指向 `/history`，「我的」指向 `/me`。
-- 应用独立页面：`/login`、`/register`、`/me`，均复用前台布局、主题与 CSS 变量；登录／注册页通过 `$hideNav` 隐藏底部导航，避免游客在登录页反复点「我的」。
-- `/me`：展示头像（无头像时显示昵称首字）、昵称、用户名、用户组、个性签名、邮箱、手机号、最近登录时间，以及累计起课／今日起课／加入时间三项统计；提供记录、账号资料、修改密码、退出登录入口。统计数据按当前 `user_id` 与 `draw_date` 聚合，不混入游客记录。
-- 游客拦截：未登录访问 `/me` 时 302 到 `/login?redirect=/cmspro/dailydivine/me`；回跳地址只接受站内相对路径（以 `/` 开头且不以 `//` 开头），防止开放重定向。登录成功或注册成功后回到该地址。
+- 应用独立页面：`/login`、`/register`、`/password`、`/me`，均复用前台布局、主题与 CSS 变量；登录／注册／修改密码页通过 `$hideNav` 隐藏底部导航，避免游客在账号页反复切换。
+- `/me`：展示头像（无头像时显示昵称首字）、昵称、用户名、用户组、个性签名、邮箱、手机号、最近登录时间，以及累计起课／今日起课／加入时间三项统计；操作区仅保留查看记录、修改密码、退出登录，已移除框架「账号资料」入口。统计数据按当前 `user_id` 与 `draw_date` 聚合，不混入游客记录。
+- 游客拦截：未登录访问 `/me` 或 `/password` 时 302 到 `/login?redirect=...`；回跳地址只接受站内相对路径（以 `/` 开头且不以 `//` 开头），防止开放重定向。登录成功或注册成功后回到该地址。
 - 登录复用框架公开接口 `POST /api/user/login`（账号按内容分流为 username／email／phone，携带 `remember`、按需 `captcha`），退出 `POST /api/user/logout`。
+- 修改密码：`/password` 表单填写原密码、新密码、确认新密码，提交 `PUT /api/cmspro/dailydivine/auth/password`；服务端校验当前登录态、原密码与新密码长度，成功后就地更新密码，不跳转框架 `/user/account/password`。
 - 注册页为「手机注册（默认）/ 邮箱注册」双 Tab：手机填手机号、手机验证码、密码；邮箱填邮箱、邮箱验证码、密码。验证码发送调用统一登录 `POST /api/cmspro/sso/auth/phone/code`、`POST /api/cmspro/sso/auth/email/code`。
 - 注册提交调用本应用 `POST /api/cmspro/dailydivine/auth/register/phone`、`POST /api/cmspro/dailydivine/auth/register/email`；服务端确认账号不存在后，调用统一登录 `phoneLogin`／`emailLogin` 完成验证码校验、自动建号与登录，再写入用户填写的密码。
 - 依赖状态：`helpers.php` 的 `cmspro_dailydivine_sso_context()` 统一读取统一登录安装／启用、手机／邮箱登录开关、短信与邮件通道状态；注册页据此显示提示并禁用不可用通道，后台「依赖应用」Tab 展示同一状态。

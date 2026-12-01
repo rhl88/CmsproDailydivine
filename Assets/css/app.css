@@ -1568,3 +1568,10 @@ html[data-theme="custom"][data-tone-light="1"] .dd-skeleton {
     font-size: var(--f-12);
     line-height: 1.7;
 }
+
+.dd-auth-error.is-success {
+    border-color: rgba(var(--gold-rgb), .45);
+    background: rgba(var(--gold-rgb), .12);
+    color: var(--gold-soft);
+}
+.dd-auth-links.is-center { justify-content: center; }

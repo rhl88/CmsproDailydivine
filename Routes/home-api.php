@@ -8,6 +8,9 @@ use App\Apps\CmsproDailydivine\Controllers\HomeApi\DivineApiController;
 Route::post('/auth/register/phone', [AuthController::class, 'registerByPhone'])->name('auth.register.phone');
 Route::post('/auth/register/email', [AuthController::class, 'registerByEmail'])->name('auth.register.email');
 
+// 修改密码（应用独立实现，仅当前登录账号可操作）
+Route::put('/auth/password', [AuthController::class, 'changePassword'])->name('auth.password');
+
 // 玩法列表（含各玩法今日剩余次数）
 Route::get('/methods', [DivineApiController::class, 'methods'])->name('methods');
 
