@@ -54,6 +54,7 @@ class SettingController extends Controller
         $settings = $this->readSettings();
         $current = (string) ($settings['theme'] ?? 'ink');
         [$pointsInstalled, $pointsEnabled, $pointTypes] = $this->pointsContext();
+        $sso = cmspro_dailydivine_sso_context();
 
         return view('cmspro.dailydivine::Admin.settings.index', [
             'settings' => $settings,
@@ -63,6 +64,7 @@ class SettingController extends Controller
             'pointsInstalled' => $pointsInstalled,
             'pointsEnabled' => $pointsEnabled,
             'pointTypes' => $pointTypes,
+            'sso' => $sso,
         ]);
     }
 

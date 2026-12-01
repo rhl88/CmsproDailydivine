@@ -254,3 +254,60 @@ if (! function_exists('cmspro_dailydivine_custom_theme_palette')) {
         ];
     }
 }
+
+if (! function_exists('cmspro_dailydivine_sso_context')) {
+    /**
+     * 统一登录（CmsproSso）依赖状态
+     *
+     * 本应用前台注册的邮箱、手机验证码由统一登录应用提供，
+     * 这里集中读取安装/启用状态与两个验证码登录开关，供注册页与后台设置页复用。
+     *
+     * @return array{installed:bool,enabled:bool,phoneEnabled:bool,emailEnabled:bool,smsReady:bool,mailConfigured:bool}
+     */
+    function cmspro_dailydivine_sso_context(): array
+    {
+        $context = [
+            'installed' => false,
+            'enabled' => false,
+            'phoneEnabled' => false,
+            'emailEnabled' => false,
+            'smsReady' => false,
+            'mailConfigured' => false,
+        ];
+
+        try {
+            $context['installed'] = \App\Models\AppModel::where('app_id', 'cmspro.sso')->exists();
+        } catch (\Throwable $e) {
+            // 应用表不可用时按未安装处理
+        }
+
+        $context['enabled'] = cmspro_dailydivine_app_enabled('cmspro.sso');
+
+        try {
+            $phoneEnabled = \App\Models\ConfigItem::where('code', 'app_cmspro_sso_phone_login_enabled')->value('value');
+            $emailEnabled = \App\Models\ConfigItem::where('code', 'app_cmspro_sso_email_login_enabled')->value('value');
+            $context['phoneEnabled'] = $context['enabled'] && (string) $phoneEnabled === '1';
+            $context['emailEnabled'] = $context['enabled'] && (string) $emailEnabled === '1';
+        } catch (\Throwable $e) {
+            // 配置表不可用时按未启用处理
+        }
+
+        if (function_exists('mail_configured')) {
+            try {
+                $context['mailConfigured'] = (bool) mail_configured();
+            } catch (\Throwable $e) {
+                $context['mailConfigured'] = false;
+            }
+        }
+
+        if ($context['enabled'] && class_exists(\App\Apps\CmsproSso\Services\SmsService::class)) {
+            try {
+                $context['smsReady'] = (bool) app(\App\Apps\CmsproSso\Services\SmsService::class)->isConfigured();
+            } catch (\Throwable $e) {
+                $context['smsReady'] = false;
+            }
+        }
+
+        return $context;
+    }
+}

@@ -37,6 +37,7 @@ class AuthController extends Controller
 
         return view('cmspro.dailydivine::Home.register', [
             'mailConfigured' => mail_configured(),
+            'sso' => cmspro_dailydivine_sso_context(),
             'redirect' => $this->redirectTarget($request),
         ]);
     }

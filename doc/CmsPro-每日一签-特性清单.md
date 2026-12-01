@@ -2,8 +2,8 @@
 
 > 应用标识：`cmspro.dailydivine`
 > 目录：`app/Apps/CmsproDailydivine`
-> 当前版本：1.0.1
-> 依赖：`points`（积分应用，超出免费次数续签时使用）
+> 当前版本：1.0.4
+> 依赖：`points`（积分应用，超出免费次数续签时使用）、`cmspro.sso`（统一登录，提供注册用手机／邮箱验证码）
 
 ## 一、应用定位
 
@@ -130,15 +130,18 @@
 - 深浅判定：按相对亮度判断底色，浅色底自动追加 `data-tone-light="1"`，启用纸纤维横纹并收敛卡片阴影；前台 `<html>` 直接内联这组变量，无需额外样式表。
 - 非法/缺失配置回退：读取时统一归一化十六进制，异常值回退墨金默认色，避免前台出现不可读配色。
 
-### 前台账号与登录（1.0.3）
+### 前台账号与登录（1.0.4）
 
 - 三项底部导航：首页 / 记录 / 我的；「记录」指向 `/history`，「我的」指向 `/me`。
 - 应用独立页面：`/login`、`/register`、`/me`，均复用前台布局、主题与 CSS 变量；登录／注册页通过 `$hideNav` 隐藏底部导航，避免游客在登录页反复点「我的」。
 - `/me`：展示头像（无头像时显示昵称首字）、昵称、用户名、用户组、个性签名、邮箱、手机号、最近登录时间，以及累计起课／今日起课／加入时间三项统计；提供记录、账号资料、修改密码、退出登录入口。统计数据按当前 `user_id` 与 `draw_date` 聚合，不混入游客记录。
-- 游客拦截：未登录访问 `/me` 时 302 到 `/login?redirect=/cmspro/dailydivine/me`；回跳地址只接受站内相对路径（以 `/` 开头且不以 `//` 开头），防止开放重定向。登录成功或注册成功（框架注册接口自动登录）后回到该地址。
-- 认证复用框架公开接口，不改框架文件：登录 `POST /api/user/login`（账号按内容分流为 username／email／phone，携带 `remember`、按需 `captcha`）；注册 `POST /api/user/register`（用户名、邮箱／手机至少一项、密码确认，站点配置邮件时附 `email_code`）；邮箱验证码 `POST /api/user/register/email-code`；退出 `POST /api/user/logout`。
-- 验证码：登录页由 `LoginSecurityService::issueCaptcha($request, 'user')` 注入 `captcha_enabled` / `captcha_image`，仅启用时渲染，点击图片刷新 `GET /api/login-security/user`；注册页按 `mail_configured()` 决定是否显示邮箱验证码与「发送验证码」按钮（60 秒倒计时）。
-- 表单提交统一走 `Assets/js/auth.js`：CSRF 取 `meta[name=csrf-token]`，422 校验错误取 `errors` 第一项展示；登录失败后自动刷新验证码。退出登录由 `Assets/js/me.js` 二次确认后调用接口，成功回首页。
+- 游客拦截：未登录访问 `/me` 时 302 到 `/login?redirect=/cmspro/dailydivine/me`；回跳地址只接受站内相对路径（以 `/` 开头且不以 `//` 开头），防止开放重定向。登录成功或注册成功后回到该地址。
+- 登录复用框架公开接口 `POST /api/user/login`（账号按内容分流为 username／email／phone，携带 `remember`、按需 `captcha`），退出 `POST /api/user/logout`。
+- 注册页为「手机注册（默认）/ 邮箱注册」双 Tab：手机填手机号、手机验证码、密码；邮箱填邮箱、邮箱验证码、密码。验证码发送调用统一登录 `POST /api/cmspro/sso/auth/phone/code`、`POST /api/cmspro/sso/auth/email/code`。
+- 注册提交调用本应用 `POST /api/cmspro/dailydivine/auth/register/phone`、`POST /api/cmspro/dailydivine/auth/register/email`；服务端确认账号不存在后，调用统一登录 `phoneLogin`／`emailLogin` 完成验证码校验、自动建号与登录，再写入用户填写的密码。
+- 依赖状态：`helpers.php` 的 `cmspro_dailydivine_sso_context()` 统一读取统一登录安装／启用、手机／邮箱登录开关、短信与邮件通道状态；注册页据此显示提示并禁用不可用通道，后台「依赖应用」Tab 展示同一状态。
+- 验证码：登录页由 `LoginSecurityService::issueCaptcha($request, 'user')` 注入 `captcha_enabled` / `captcha_image`，仅启用时渲染，点击图片刷新 `GET /api/login-security/user`；注册页两个通道各自 60 秒倒计时。
+- 表单提交统一走 `Assets/js/auth.js`：CSRF 取 `meta[name=csrf-token]`，兼容 Laravel 422（`errors`）与统一登录 `{message}`／框架 `{data}` 错误结构；登录失败后自动刷新验证码。退出登录由 `Assets/js/me.js` 二次确认后调用接口，成功回首页。
 
 ## 十、已知限制（务请知悉）
 

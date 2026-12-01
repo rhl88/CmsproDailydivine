@@ -2,14 +2,7 @@
     'use strict';
 
     var cfg = window.DD_AUTH || {};
-    var form = document.getElementById(cfg.mode === 'register' ? 'dd-register-form' : 'dd-login-form');
-    if (!form) {
-        return;
-    }
-
     var errorEl = document.getElementById('dd-auth-error');
-    var submitBtn = form.querySelector('button[type="submit"]');
-    var submitting = false;
 
     function csrfToken() {
         var meta = document.querySelector('meta[name="csrf-token"]');
@@ -41,6 +34,16 @@
                 }
             }
         }
+        // 框架 API 把校验错误放在 data 字段（如 {data:{phone:["手机号格式不正确"]}}）
+        if (payload && payload.data && typeof payload.data === 'object') {
+            for (var key in payload.data) {
+                if (Object.prototype.hasOwnProperty.call(payload.data, key)
+                    && Array.isArray(payload.data[key]) && payload.data[key].length
+                    && typeof payload.data[key][0] === 'string') {
+                    return payload.data[key][0];
+                }
+            }
+        }
         return (payload && payload.message) || '操作失败，请稍后重试';
     }
 
@@ -65,14 +68,6 @@
                 return data;
             });
         });
-    }
-
-    function setBusy(busy) {
-        submitting = busy;
-        if (submitBtn) {
-            submitBtn.disabled = busy;
-            submitBtn.textContent = busy ? '请稍候…' : (cfg.mode === 'register' ? '注册' : '登录');
-        }
     }
 
     function go() {
@@ -106,21 +101,173 @@
         }).catch(function () {});
     }
 
+    function setSubmitBusy(form, busy) {
+        var button = form.querySelector('button[type="submit"]');
+        if (!button) {
+            return;
+        }
+        if (button.getAttribute('data-dd-locked') === '1') {
+            button.disabled = true;
+            return;
+        }
+        button.disabled = busy;
+        button.textContent = busy ? '请稍候…' : '注册';
+    }
+
+    function bindCodeButton(buttonId, inputId, endpoint, emptyMessage) {
+        var button = document.getElementById(buttonId);
+        var input = document.getElementById(inputId);
+        if (!button || !input) {
+            return;
+        }
+
+        var cooldown = 0;
+        var timer = null;
+
+        button.addEventListener('click', function () {
+            if (cooldown > 0) {
+                return;
+            }
+
+            clearError();
+            var value = input.value.trim();
+            if (!value) {
+                showError(emptyMessage);
+                input.focus();
+                return;
+            }
+
+            var payload = {};
+            payload[input.getAttribute('name') === 'email' ? 'email' : 'phone'] = value;
+
+            button.disabled = true;
+            request(endpoint, payload).then(function (data) {
+                if (!data || data.code !== 0) {
+                    throw data;
+                }
+                cooldown = 60;
+                button.textContent = cooldown + ' 秒后重发';
+                timer = window.setInterval(function () {
+                    cooldown -= 1;
+                    if (cooldown <= 0) {
+                        window.clearInterval(timer);
+                        button.disabled = false;
+                        button.textContent = '发送验证码';
+                        return;
+                    }
+                    button.textContent = cooldown + ' 秒后重发';
+                }, 1000);
+            }).catch(function (payloadError) {
+                button.disabled = false;
+                showError(firstError(payloadError));
+            });
+        });
+    }
+
+    function bindRegisterForm(formId, endpoint, type) {
+        var form = document.getElementById(formId);
+        if (!form) {
+            return;
+        }
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            clearError();
+
+            var password = (form.querySelector('[name="password"]') || {}).value || '';
+            var code = (form.querySelector('[name="code"]') || {}).value || '';
+            code = code.trim();
+
+            if (type === 'phone') {
+                var phone = (form.querySelector('[name="phone"]') || {}).value || '';
+                phone = phone.trim();
+                if (!/^1\d{10}$/.test(phone)) {
+                    showError('请输入 11 位手机号');
+                    return;
+                }
+                if (!/^\d{6}$/.test(code)) {
+                    showError('请输入 6 位手机验证码');
+                    return;
+                }
+                if (password.length < 6 || password.length > 20) {
+                    showError('密码长度需为 6–20 位');
+                    return;
+                }
+
+                setSubmitBusy(form, true);
+                request(endpoint, { phone: phone, code: code, password: password }).then(function (data) {
+                    if (data && data.code === 0) {
+                        go();
+                        return;
+                    }
+                    throw data;
+                }).catch(function (payloadError) {
+                    showError(firstError(payloadError));
+                    setSubmitBusy(form, false);
+                });
+                return;
+            }
+
+            var email = (form.querySelector('[name="email"]') || {}).value || '';
+            email = email.trim();
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+                showError('请输入正确的邮箱地址');
+                return;
+            }
+            if (!/^\d{6}$/.test(code)) {
+                showError('请输入 6 位邮箱验证码');
+                return;
+            }
+            if (password.length < 6 || password.length > 20) {
+                showError('密码长度需为 6–20 位');
+                return;
+            }
+
+            setSubmitBusy(form, true);
+            request(endpoint, { email: email, code: code, password: password }).then(function (data) {
+                if (data && data.code === 0) {
+                    go();
+                    return;
+                }
+                throw data;
+            }).catch(function (payloadError) {
+                showError(firstError(payloadError));
+                setSubmitBusy(form, false);
+            });
+        });
+    }
+
     if (cfg.mode === 'login') {
+        var loginForm = document.getElementById('dd-login-form');
+        if (!loginForm) {
+            return;
+        }
+
+        var submitBtn = loginForm.querySelector('button[type="submit"]');
+        var submitting = false;
+
+        function setLoginBusy(busy) {
+            submitting = busy;
+            if (submitBtn) {
+                submitBtn.disabled = busy;
+                submitBtn.textContent = busy ? '请稍候…' : '登录';
+            }
+        }
+
         var captchaImage = document.getElementById('dd-captcha-image');
         if (captchaImage) {
             captchaImage.addEventListener('click', refreshCaptcha);
         }
 
-        form.addEventListener('submit', function (event) {
+        loginForm.addEventListener('submit', function (event) {
             event.preventDefault();
             if (submitting) {
                 return;
             }
             clearError();
 
-            var account = (form.querySelector('[name="account"]') || {}).value || '';
-            var password = (form.querySelector('[name="password"]') || {}).value || '';
+            var account = (loginForm.querySelector('[name="account"]') || {}).value || '';
+            var password = (loginForm.querySelector('[name="password"]') || {}).value || '';
             account = account.trim();
 
             if (!account) {
@@ -134,10 +281,11 @@
 
             var payload = classifyAccount(account);
             payload.password = password;
-            payload.remember = form.querySelector('[name="remember"]') && form.querySelector('[name="remember"]').checked ? 1 : 0;
+            var remember = loginForm.querySelector('[name="remember"]');
+            payload.remember = remember && remember.checked ? 1 : 0;
 
             if (cfg.captchaEnabled) {
-                var captcha = (form.querySelector('[name="captcha"]') || {}).value || '';
+                var captcha = (loginForm.querySelector('[name="captcha"]') || {}).value || '';
                 if (!captcha.trim()) {
                     showError('请输入验证码');
                     return;
@@ -145,7 +293,7 @@
                 payload.captcha = captcha.trim();
             }
 
-            setBusy(true);
+            setLoginBusy(true);
             request(cfg.endpoints.login, payload).then(function (data) {
                 if (data && data.code === 0) {
                     go();
@@ -154,7 +302,7 @@
                 throw data;
             }).catch(function (payloadError) {
                 showError(firstError(payloadError));
-                setBusy(false);
+                setLoginBusy(false);
                 refreshCaptcha();
             });
         });
@@ -162,118 +310,28 @@
     }
 
     if (cfg.mode === 'register') {
-        var sendBtn = document.getElementById('dd-send-email-code');
-        var emailInput = document.getElementById('dd-register-email');
-        var cooldown = 0;
-        var timer = null;
+        var tabs = document.querySelectorAll('[data-dd-tab]');
+        var panes = document.querySelectorAll('[data-dd-pane]');
 
-        if (sendBtn) {
-            sendBtn.addEventListener('click', function () {
-                if (cooldown > 0) {
-                    return;
-                }
+        Array.prototype.forEach.call(tabs, function (tab) {
+            tab.addEventListener('click', function () {
+                var target = tab.getAttribute('data-dd-tab');
                 clearError();
-                var email = emailInput ? emailInput.value.trim() : '';
-                if (!email) {
-                    showError('请先填写邮箱');
-                    return;
-                }
 
-                sendBtn.disabled = true;
-                request(cfg.endpoints.emailCode, { email: email }).then(function (data) {
-                    if (!data || data.code !== 0) {
-                        throw data;
-                    }
-                    cooldown = 60;
-                    sendBtn.textContent = cooldown + ' 秒后重发';
-                    timer = window.setInterval(function () {
-                        cooldown -= 1;
-                        if (cooldown <= 0) {
-                            window.clearInterval(timer);
-                            sendBtn.disabled = false;
-                            sendBtn.textContent = '发送验证码';
-                            return;
-                        }
-                        sendBtn.textContent = cooldown + ' 秒后重发';
-                    }, 1000);
-                }).catch(function (payloadError) {
-                    sendBtn.disabled = false;
-                    showError(firstError(payloadError));
+                Array.prototype.forEach.call(tabs, function (item) {
+                    var on = item === tab;
+                    item.classList.toggle('is-active', on);
+                    item.setAttribute('aria-selected', on ? 'true' : 'false');
+                });
+                Array.prototype.forEach.call(panes, function (pane) {
+                    pane.classList.toggle('is-active', pane.getAttribute('data-dd-pane') === target);
                 });
             });
-        }
-
-        form.addEventListener('submit', function (event) {
-            event.preventDefault();
-            if (submitting) {
-                return;
-            }
-            clearError();
-
-            var username = (form.querySelector('[name="username"]') || {}).value || '';
-            var email = (form.querySelector('[name="email"]') || {}).value || '';
-            var phone = (form.querySelector('[name="phone"]') || {}).value || '';
-            var password = (form.querySelector('[name="password"]') || {}).value || '';
-            var confirm = (form.querySelector('[name="password_confirmation"]') || {}).value || '';
-            var emailCode = (form.querySelector('[name="email_code"]') || {}).value || '';
-
-            username = username.trim();
-            email = email.trim();
-            phone = phone.trim();
-
-            if (!/^[A-Za-z0-9_-]{1,50}$/.test(username)) {
-                showError('用户名仅支持字母、数字、下划线、短横线，最多 50 字');
-                return;
-            }
-            if (!email && !phone) {
-                showError('邮箱和手机号至少填写一个');
-                return;
-            }
-            if (password.length < 6 || password.length > 20) {
-                showError('密码长度需为 6–20 位');
-                return;
-            }
-            if (password !== confirm) {
-                showError('两次输入的密码不一致');
-                return;
-            }
-            if (cfg.mailConfigured) {
-                if (!email) {
-                    showError('当前站点已开启邮箱验证，请填写邮箱');
-                    return;
-                }
-                if (!/^\d{6}$/.test(emailCode.trim())) {
-                    showError('请输入 6 位邮箱验证码');
-                    return;
-                }
-            }
-
-            var payload = {
-                username: username,
-                password: password,
-                password_confirmation: confirm
-            };
-            if (email) {
-                payload.email = email;
-            }
-            if (phone) {
-                payload.phone = phone;
-            }
-            if (cfg.mailConfigured) {
-                payload.email_code = emailCode.trim();
-            }
-
-            setBusy(true);
-            request(cfg.endpoints.register, payload).then(function (data) {
-                if (data && data.code === 0) {
-                    go();
-                    return;
-                }
-                throw data;
-            }).catch(function (payloadError) {
-                showError(firstError(payloadError));
-                setBusy(false);
-            });
         });
+
+        bindCodeButton('dd-send-phone-code', 'dd-register-phone', cfg.endpoints.phoneCode, '请先填写手机号');
+        bindCodeButton('dd-send-email-code', 'dd-register-email', cfg.endpoints.emailCode, '请先填写邮箱');
+        bindRegisterForm('dd-phone-register-form', cfg.endpoints.phoneRegister, 'phone');
+        bindRegisterForm('dd-email-register-form', cfg.endpoints.emailRegister, 'email');
     }
 })();

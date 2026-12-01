@@ -78,7 +78,11 @@ class PageRenderTest extends DailydivineTestCase
             ->assertSee('宣纸')
             ->assertSee('自定义')
             ->assertSee('dd-custom-ink')
-            ->assertSee('未安装积分应用');
+            ->assertSee('未安装积分应用')
+            ->assertSee('依赖应用')
+            ->assertSee('统一登录')
+            ->assertSee('手机验证码服务')
+            ->assertSee('邮箱验证码服务');
     }
 
     public function test_积分类型下拉读取积分应用类型(): void
@@ -140,9 +144,11 @@ class PageRenderTest extends DailydivineTestCase
 
         $this->get('/cmspro/dailydivine/register')
             ->assertOk()
-            ->assertSee('dd-register-form', false)
-            ->assertDontSee('dd-bottomnav')
-            ->assertSee('邮箱和手机号至少填写一个');
+            ->assertSee('dd-phone-register-form', false)
+            ->assertSee('dd-email-register-form', false)
+            ->assertSee('手机注册')
+            ->assertSee('邮箱注册')
+            ->assertDontSee('dd-bottomnav');
 
         $this->get('/cmspro/dailydivine/me')
             ->assertRedirect('/cmspro/dailydivine/login?redirect=' . urlencode('/cmspro/dailydivine/me'));

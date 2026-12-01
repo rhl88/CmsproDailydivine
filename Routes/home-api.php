@@ -1,7 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Apps\CmsproDailydivine\Controllers\HomeApi\AuthController;
 use App\Apps\CmsproDailydivine\Controllers\HomeApi\DivineApiController;
+
+// 注册（验证码发送与校验由统一登录应用提供）
+Route::post('/auth/register/phone', [AuthController::class, 'registerByPhone'])->name('auth.register.phone');
+Route::post('/auth/register/email', [AuthController::class, 'registerByEmail'])->name('auth.register.email');
 
 // 玩法列表（含各玩法今日剩余次数）
 Route::get('/methods', [DivineApiController::class, 'methods'])->name('methods');

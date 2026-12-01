@@ -159,6 +159,91 @@
             .dd-tone-grid { grid-template-columns: 1fr; }
             .dd-tone-card-custom { grid-column: span 1; }
         }
+
+        /* 依赖应用 */
+        .dd-dependency {
+            max-width: 780px;
+            margin: 6px 0 10px;
+            padding: 18px 20px;
+            border: 1px solid #e4e4e4;
+            border-radius: 6px;
+            background: #fff;
+        }
+        .dd-dep-head {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .dd-dep-name {
+            font-size: 15px;
+            color: #333;
+            font-weight: 600;
+            letter-spacing: .04em;
+        }
+        .dd-dep-id {
+            font-size: 12px;
+            color: #999;
+            font-family: Consolas, monospace;
+        }
+        .dd-dep-badge {
+            display: inline-block;
+            padding: 1px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 18px;
+        }
+        .dd-dep-badge.is-on { color: #1e9f61; background: #eaf8f0; }
+        .dd-dep-badge.is-off { color: #c0392b; background: #fdecea; }
+        .dd-dep-badge.is-warn { color: #b7791f; background: #fdf6e3; }
+        .dd-dep-desc {
+            margin: 0 0 14px;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #666;
+        }
+        .dd-dep-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .dd-dep-item {
+            padding: 12px 14px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            background: #fafafa;
+        }
+        .dd-dep-item-label {
+            display: block;
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        .dd-dep-item-value {
+            display: block;
+            font-size: 13px;
+            color: #333;
+            line-height: 1.6;
+        }
+        .dd-dep-item-note {
+            display: block;
+            margin-top: 4px;
+            font-size: 12px;
+            color: #999;
+            line-height: 1.6;
+        }
+        .dd-dep-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .dd-dep-hint { font-size: 12px; color: #999; line-height: 1.7; }
+        @media (max-width: 900px) {
+            .dd-dep-grid { grid-template-columns: 1fr; }
+        }
     </style>
     @include('admin.partials.permission-script')
 </head>
@@ -168,6 +253,13 @@
     $val = function (string $key, string $default = '') use ($s) {
         return array_key_exists($key, $s) ? $s[$key] : $default;
     };
+    $sso = $sso ?? [];
+    $ssoInstalled = (bool) ($sso['installed'] ?? false);
+    $ssoEnabled = (bool) ($sso['enabled'] ?? false);
+    $ssoPhoneEnabled = (bool) ($sso['phoneEnabled'] ?? false);
+    $ssoEmailEnabled = (bool) ($sso['emailEnabled'] ?? false);
+    $ssoSmsReady = (bool) ($sso['smsReady'] ?? false);
+    $ssoMailConfigured = (bool) ($sso['mailConfigured'] ?? false);
 @endphp
 <div class="pear-container dd-settings">
     <div class="layui-card">
@@ -177,6 +269,7 @@
                 <li>额度与积分</li>
                 <li>展示与分页</li>
                 <li>色调风格</li>
+                <li>依赖应用</li>
             </ul>
             <div class="layui-tab-content">
 
@@ -375,6 +468,79 @@
                         <div class="dd-bottom-bar">
                             <button type="button" class="layui-btn layui-btn-primary" data-dd-reset="dd-form-tone">重置</button>
                             <button class="layui-btn" lay-submit lay-filter="dd-save-tone" data-permission="cmspro.dailydivine.setting.manage">保存色调风格</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="layui-tab-item">
+                    <div class="dd-dependency">
+                        <div class="dd-dep-head">
+                            <span class="dd-dep-name">统一登录</span>
+                            <span class="dd-dep-id">cmspro.sso · app/Apps/CmsproSso</span>
+                            @if(!$ssoInstalled)
+                                <span class="dd-dep-badge is-off">未安装</span>
+                            @elseif(!$ssoEnabled)
+                                <span class="dd-dep-badge is-warn">已安装 · 未启用</span>
+                            @else
+                                <span class="dd-dep-badge is-on">已启用</span>
+                            @endif
+                        </div>
+                        <p class="dd-dep-desc">
+                            每日一签前台注册页的<strong>手机验证码</strong>与<strong>邮箱验证码</strong>统一由「统一登录」应用发送并校验，本应用不再保存任何短信或邮件服务商凭证。
+                        </p>
+
+                        <div class="dd-dep-grid">
+                            <div class="dd-dep-item">
+                                <span class="dd-dep-item-label">手机验证码服务</span>
+                                <span class="dd-dep-item-value">
+                                    @if($ssoPhoneEnabled)
+                                        <span class="dd-dep-badge is-on">已开启</span>
+                                    @else
+                                        <span class="dd-dep-badge is-off">未开启</span>
+                                    @endif
+                                </span>
+                                <span class="dd-dep-item-note">
+                                    @if(!$ssoPhoneEnabled)
+                                        请到统一登录后台开启「手机验证码登录」
+                                    @elseif(!$ssoSmsReady)
+                                        短信发送通道尚未就绪，请检查短信模板标识
+                                    @else
+                                        短信通道已就绪，可用于注册验证
+                                    @endif
+                                </span>
+                            </div>
+                            <div class="dd-dep-item">
+                                <span class="dd-dep-item-label">邮箱验证码服务</span>
+                                <span class="dd-dep-item-value">
+                                    @if($ssoEmailEnabled)
+                                        <span class="dd-dep-badge is-on">已开启</span>
+                                    @else
+                                        <span class="dd-dep-badge is-off">未开启</span>
+                                    @endif
+                                </span>
+                                <span class="dd-dep-item-note">
+                                    @if(!$ssoEmailEnabled)
+                                        请到统一登录后台开启「邮箱验证码登录」
+                                    @elseif(!$ssoMailConfigured)
+                                        系统邮件尚未配置，验证码可能发送失败
+                                    @else
+                                        邮件通道已就绪，可用于注册验证
+                                    @endif
+                                </span>
+                            </div>
+                            <div class="dd-dep-item">
+                                <span class="dd-dep-item-label">注册页使用方式</span>
+                                <span class="dd-dep-item-value">手机注册（默认） / 邮箱注册</span>
+                                <span class="dd-dep-item-note">验证码发送与校验全部走统一登录 API</span>
+                            </div>
+                        </div>
+
+                        <div class="dd-dep-actions">
+                            @if($ssoInstalled)
+                                <a class="layui-btn layui-btn-normal" href="{{ url('/admin/cmspro/sso/setting') }}">前往统一登录设置</a>
+                            @else
+                                <span class="dd-dep-hint">请先在应用商店安装并启用「统一登录」应用，注册页的验证码功能才可使用。</span>
+                            @endif
                         </div>
                     </div>
                 </div>
