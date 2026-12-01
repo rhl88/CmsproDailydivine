@@ -1424,7 +1424,7 @@ html[data-theme="custom"][data-tone-light="1"] .dd-skeleton {
     border: 1px solid rgba(180, 85, 63, .45);
     border-radius: 10px;
     background: rgba(180, 85, 63, .12);
-    color: #e6a08c;
+    color: var(--paper);
     font-size: var(--f-12);
     line-height: 1.7;
 }
