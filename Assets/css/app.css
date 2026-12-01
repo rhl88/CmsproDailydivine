@@ -1503,6 +1503,7 @@ html[data-theme="custom"][data-tone-light="1"] .dd-skeleton {
     text-align: center;
 }
 .dd-me-stat strong { display: block; color: var(--gold-soft); font-size: var(--f-18); font-weight: 400; }
+.dd-me-stat strong.is-date { font-size: var(--f-14); letter-spacing: 0; }
 .dd-me-stat span { display: block; margin-top: var(--gap-xs); color: var(--paper-dim); font-size: var(--f-12); }
 .dd-me-list {
     margin-top: var(--gap-md);

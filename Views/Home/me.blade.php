@@ -42,7 +42,7 @@
             <span>今日起课</span>
         </div>
         <div class="dd-me-stat">
-            <strong>{{ $joinedAt }}</strong>
+            <strong class="is-date">{{ $joinedAt }}</strong>
             <span>加入时间</span>
         </div>
     </div>
