@@ -135,11 +135,13 @@ class PageRenderTest extends DailydivineTestCase
         $this->get('/cmspro/dailydivine/login')
             ->assertOk()
             ->assertSee('dd-login-form', false)
+            ->assertDontSee('dd-bottomnav')
             ->assertSee('用户名 / 邮箱 / 手机号');
 
         $this->get('/cmspro/dailydivine/register')
             ->assertOk()
             ->assertSee('dd-register-form', false)
+            ->assertDontSee('dd-bottomnav')
             ->assertSee('邮箱和手机号至少填写一个');
 
         $this->get('/cmspro/dailydivine/me')
